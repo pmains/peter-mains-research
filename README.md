@@ -6,7 +6,10 @@ and a record of local inference experiments.
 This project is isolated from the existing OrationMail site and the two
 business sites. Nothing here publishes, deploys, or changes those properties.
 
-## Local development
+## Seeing the site
+
+The built site is served at <http://127.0.0.1:4321/> while the preview server
+runs. If it is not running:
 
 ```bash
 npm install
@@ -14,7 +17,7 @@ npm run build
 python3 -m http.server 4321 --directory dist
 ```
 
-Open <http://127.0.0.1:4321/>. The site is static Astro output.
+Then open <http://127.0.0.1:4321/>. The site is static Astro output.
 
 ## Structure
 
