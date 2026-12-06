@@ -26,6 +26,20 @@ python3 -m http.server 4321 --directory dist
 
 Then open <http://127.0.0.1:4321/>. The site is static Astro output.
 
+## Publishing changes
+
+```bash
+npm run check     # type-check the Astro files
+npm run build     # verify the static build
+git add -A
+git commit -m "Describe the change"
+git push origin main
+```
+
+GitHub Pages rebuilds and deploys on every push to `main` (about 30–60
+seconds). To see the new build locally, run `npm run build` and reload
+<http://127.0.0.1:4321/>.
+
 ## Structure
 
 - `src/pages/index.astro` — homepage with the three main paths
