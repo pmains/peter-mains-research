@@ -139,15 +139,15 @@
       },
       {
         "level": 3,
+        "text": "Hexagon and Adreno: what the accelerator paths actually bought"
+      },
+      {
+        "level": 3,
         "text": "What should an accelerator agree with?"
       },
       {
         "level": 3,
         "text": "How a 20 ms pause changes a GPU benchmark"
-      },
-      {
-        "level": 3,
-        "text": "Hexagon and Adreno: what the accelerator paths actually bought"
       },
       {
         "level": 3,
@@ -275,15 +275,11 @@
       },
       {
         "level": 3,
-        "text": "How a 45-second model can still be useful in a voice app"
-      },
-      {
-        "level": 3,
         "text": "Inference speed is communication speed"
       },
       {
         "level": 3,
-        "text": "Speculative decoding: when a draft actually helps"
+        "text": "How a 45-second model can still be useful in a voice app"
       },
       {
         "level": 3,
@@ -295,11 +291,15 @@
       },
       {
         "level": 3,
+        "text": "Thermal policy is a scheduler"
+      },
+      {
+        "level": 3,
         "text": "Prefix caching beyond the KV cache"
       },
       {
         "level": 3,
-        "text": "Thermal policy is a scheduler"
+        "text": "Speculative decoding: when a draft actually helps"
       },
       {
         "level": 2,
@@ -307,7 +307,7 @@
       },
       {
         "level": 3,
-        "text": "Kimi Linear 48B on a 24 GB Mac: the cache is the machine"
+        "text": "Qwen4-35B-A3B on four phones: capability and its limits"
       },
       {
         "level": 3,
@@ -319,7 +319,7 @@
       },
       {
         "level": 3,
-        "text": "Qwen4-35B-A3B on four phones: capability and its limits"
+        "text": "Kimi Linear 48B on a 24 GB Mac: the cache is the machine"
       },
       {
         "level": 2,
@@ -327,11 +327,11 @@
       },
       {
         "level": 3,
-        "text": "When a page looks more complete than it is"
+        "text": "How do you verify a newsletter that synthesizes the week?"
       },
       {
         "level": 3,
-        "text": "How do you verify a newsletter that synthesizes the week?"
+        "text": "When a page looks more complete than it is"
       },
       {
         "level": 3,
@@ -343,15 +343,15 @@
       },
       {
         "level": 3,
+        "text": "Hexagon and Adreno: what the accelerator paths actually bought"
+      },
+      {
+        "level": 3,
         "text": "What should an accelerator agree with?"
       },
       {
         "level": 3,
         "text": "How a 20 ms pause changes a GPU benchmark"
-      },
-      {
-        "level": 3,
-        "text": "Hexagon and Adreno: what the accelerator paths actually bought"
       },
       {
         "level": 3,
@@ -1019,15 +1019,15 @@
       },
       {
         "level": 3,
+        "text": "Hexagon and Adreno: what the accelerator paths actually bought"
+      },
+      {
+        "level": 3,
         "text": "What should an accelerator agree with?"
       },
       {
         "level": 3,
         "text": "How a 20 ms pause changes a GPU benchmark"
-      },
-      {
-        "level": 3,
-        "text": "Hexagon and Adreno: what the accelerator paths actually bought"
       },
       {
         "level": 3,
@@ -1155,15 +1155,11 @@
       },
       {
         "level": 3,
-        "text": "How a 45-second model can still be useful in a voice app"
-      },
-      {
-        "level": 3,
         "text": "Inference speed is communication speed"
       },
       {
         "level": 3,
-        "text": "Speculative decoding: when a draft actually helps"
+        "text": "How a 45-second model can still be useful in a voice app"
       },
       {
         "level": 3,
@@ -1175,11 +1171,15 @@
       },
       {
         "level": 3,
+        "text": "Thermal policy is a scheduler"
+      },
+      {
+        "level": 3,
         "text": "Prefix caching beyond the KV cache"
       },
       {
         "level": 3,
-        "text": "Thermal policy is a scheduler"
+        "text": "Speculative decoding: when a draft actually helps"
       },
       {
         "level": 2,
@@ -1187,7 +1187,7 @@
       },
       {
         "level": 3,
-        "text": "Kimi Linear 48B on a 24 GB Mac: the cache is the machine"
+        "text": "Qwen4-35B-A3B on four phones: capability and its limits"
       },
       {
         "level": 3,
@@ -1199,7 +1199,7 @@
       },
       {
         "level": 3,
-        "text": "Qwen4-35B-A3B on four phones: capability and its limits"
+        "text": "Kimi Linear 48B on a 24 GB Mac: the cache is the machine"
       },
       {
         "level": 2,
@@ -1207,11 +1207,11 @@
       },
       {
         "level": 3,
-        "text": "When a page looks more complete than it is"
+        "text": "How do you verify a newsletter that synthesizes the week?"
       },
       {
         "level": 3,
-        "text": "How do you verify a newsletter that synthesizes the week?"
+        "text": "When a page looks more complete than it is"
       },
       {
         "level": 3,
@@ -1223,15 +1223,15 @@
       },
       {
         "level": 3,
+        "text": "Hexagon and Adreno: what the accelerator paths actually bought"
+      },
+      {
+        "level": 3,
         "text": "What should an accelerator agree with?"
       },
       {
         "level": 3,
         "text": "How a 20 ms pause changes a GPU benchmark"
-      },
-      {
-        "level": 3,
-        "text": "Hexagon and Adreno: what the accelerator paths actually bought"
       },
       {
         "level": 3,

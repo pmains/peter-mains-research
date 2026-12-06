@@ -8,7 +8,7 @@ interface Props {
   noindex?: boolean;
 }
 
-const { title, description, page = "", noindex = true } = Astro.props;
+const { title, description, page = "", noindex = false } = Astro.props;
 const siteTitle = "Peter Mains | Research & Projects";
 const fullTitle = title === siteTitle ? title : `${title} · Peter Mains`;
 
@@ -89,8 +89,8 @@ const navItems = [
           </nav>
         </div>
         <div class="footer__legal">
-          <span>Working preview · December 2026</span>
-          <span>Title and content subject to review</span>
+          <span>© 2026 Peter Mains</span>
+          <span>Built with Astro. No trackers.</span>
         </div>
       </div>
     </footer>

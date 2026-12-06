@@ -1,12 +1,12 @@
 # Peter Mains | Research & Projects
 
-A working preview of a responsive personal research site. The title and content
-are subject to Peter's review.
+A responsive personal research site: three project paths, a writing archive,
+and a record of local inference experiments.
 
 This project is isolated from the existing OrationMail site and the two
 business sites. Nothing here publishes, deploys, or changes those properties.
 
-## Preview
+## Local development
 
 ```bash
 npm install
@@ -62,7 +62,7 @@ RPC wait rather than assuming transport is the cause.
 
 ## Privacy and publication
 
-- Every page is `noindex, nofollow` while the title and copy are under review.
+- Pages are indexable; `robots.txt` allows the site.
 - No analytics, trackers, third-party embeds, or external font requests.
 - No private prompts, account data, internal addresses, or filesystem paths
   appear in the site output.
