@@ -326,19 +326,19 @@ a:hover { color: var(--rust); }
   list-style: none;
 }
 .hero__status li {
-  display: grid;
-  grid-template-columns: 0.45rem 1fr;
-  gap: 0.55rem;
-  align-items: start;
+  position: relative;
   margin: 0;
+  padding-inline-start: 0.95rem;
   font-size: 0.86rem;
   color: var(--ink-2);
 }
 .hero__status li::before {
   content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.55em;
   width: 0.4rem;
   height: 0.4rem;
-  margin-block-start: 0.55em;
   border-radius: 50%;
   background: var(--rust);
 }
