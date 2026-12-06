@@ -6,10 +6,17 @@ and a record of local inference experiments.
 This project is isolated from the existing OrationMail site and the two
 business sites. Nothing here publishes, deploys, or changes those properties.
 
-## Seeing the site
+## Where the site lives
 
-The built site is served at <http://127.0.0.1:4321/> while the preview server
-runs. If it is not running:
+- Live: <https://pmains.github.io/peter-mains-research/>
+- Local: <http://127.0.0.1:4321/> while the preview server runs
+
+Pushes to `main` deploy through `.github/workflows/deploy.yml`, which builds
+with `BASE_PATH=/peter-mains-research`. The base path is applied to authored
+root-relative links at build time by a small integration in
+`astro.config.mjs`.
+
+If the local server is not running:
 
 ```bash
 npm install
