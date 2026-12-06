@@ -8,13 +8,13 @@ business sites. Nothing here publishes, deploys, or changes those properties.
 
 ## Where the site lives
 
-- Live: <https://petemains.com/>
+- Live: <https://petermains.com/>
 - Fallback: <https://pmains.github.io/peter-mains-research/> redirects to the domain
 - Local: <http://127.0.0.1:4321/> while the preview server runs
 
 Pushes to `main` deploy through `.github/workflows/deploy.yml`. The site is
 served from the domain root, so `BASE_PATH` is unset; the build uses
-`SITE_URL=https://petemains.com`. `public/CNAME` pins the custom domain.
+`SITE_URL=https://petermains.com`. `public/CNAME` pins the custom domain.
 
 If the local server is not running:
 
