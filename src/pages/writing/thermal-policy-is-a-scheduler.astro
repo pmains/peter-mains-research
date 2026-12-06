@@ -1,0 +1,138 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import ProjectNote from "../../components/ProjectNote.astro";
+---
+
+<ArticleLayout
+  title="Thermal policy is a scheduler"
+  dek="Temperature limits are usually written as guardrails. In a sustained local-inference system they are part of the scheduling policy, whether or not anyone owns them."
+  date="30 Nov 2026"
+  reading="6 min read"
+  kind="Inference note"
+  sources={[
+    { label: "Android, PowerManager thermal status", href: "https://developer.android.com/reference/android/os/PowerManager" },
+    { label: "Apple, ProcessInfo.thermalState", href: "https://developer.apple.com/documentation/foundation/processinfo/thermalstate" },
+    { label: "Linux kernel, thermal sysfs API", href: "https://docs.kernel.org/driver-api/thermal/sysfs-api.html" }
+  ]}
+  prev={{ href: "/writing/prefix-caching-beyond-the-kv-cache/", label: "Prefix caching" }}
+  next={{ href: "/writing/kimi-linear-48b-on-a-24gb-mac/", label: "Kimi Linear 48B on a 24 GB Mac" }}
+>
+  <ProjectNote href="/writing/inkling-2-mini-on-four-phones/" linkText="Inkling 2 Mini study">
+    The phone measurements come from the four-phone Inkling 2 Mini cluster; the
+    study page has the testbed and the thermal history.
+  </ProjectNote>
+
+  <p>
+    A thermal limit looks like a safety rule: stop before the device is too
+    hot. In a local-inference system, it is also a scheduling decision. It
+    determines which requests start, how long they run, what gets retried, and
+    whether a benchmark measures the policy or the model.
+  </p>
+  <p>
+    The phone cluster used explicit guards rather than relying on the operating
+    system to throttle at the right moment. The exact thresholds matter less
+    than the structure: admission, banding, hysteresis, charge coupling, and a
+    record of rejected work.
+  </p>
+
+  <h2>Guardrails are part of the experiment</h2>
+  <p>
+    The full-agenda Inkling 2 Mini trial peaked at 74.2 °C against an 85 °C cutoff.
+    The postflight verified healthy nodes, released reservations, and the
+    existing 60% stop / 55% resume charging policy. In the shared-depth-view
+    comparison, one worker phone (Achilles) peaked at 65.9 °C in the candidate run and 58.0 °C in
+    the control. Those are different thermal histories, even though the token
+    outputs matched.
+  </p>
+  <p>
+    A separate Qualcomm Adreno GPU float run was rejected at 55.4 °C by the existing 55.0 °C
+    admission check. The cooled replacement completed. That is a policy
+    working as designed: it refused to start work that would have made the
+    measurement less interpretable. It is also a reminder that a rejected run
+    is data. The rejection, the cooling interval, and the replacement belong in
+    the record.
+  </p>
+
+  <h2>Admission is not the same as throttling</h2>
+  <p>
+    There are at least three different thermal policies, and they are often
+    conflated:
+  </p>
+  <ul>
+    <li><strong>Admission:</strong> do not start a request if the device is already above a threshold.</li>
+    <li><strong>Degradation:</strong> start the request, but reduce parallelism, clock, or batch size as temperature rises.</li>
+    <li><strong>Abort:</strong> stop a request that crosses a hard limit, then clean up and record the partial result.</li>
+  </ul>
+  <p>
+    Each policy produces a different kind of evidence. Admission failures tell
+    you about ambient conditions and scheduling. Degradation tells you how the
+    workload behaves under a changing clock. Abort tells you about the worst
+    case and the cost of recovery. A single “max temperature” number cannot
+    distinguish them.
+  </p>
+
+  <h2>Hysteresis and charge coupling</h2>
+  <p>
+    A simple threshold can oscillate: stop at 60 °C, resume at 59 °C, stop
+    again. Hysteresis gives the system room to cool. The phone work used a 60%
+    stop / 55% resume charge policy, so the battery state and the thermal state
+    were coupled rather than treated as independent.
+  </p>
+  <p>
+    That coupling is important on a phone. Charging adds heat. A run that is
+    thermally fine on battery may cross a limit while charging. A policy that
+    only watches the SoC temperature can miss the battery or charging path.
+    The local work recorded CPU, GPU, compute DSP (CDSP), and battery temperatures separately,
+    plus the sampled guard peaks.
+  </p>
+
+  <h2>What the platform gives you</h2>
+  <p>
+    Android exposes a coarse thermal status through
+    <code>PowerManager.getThermalStatus()</code>, with states from none through
+    severe, critical, emergency, and shutdown. Apple exposes
+    <code>ProcessInfo.thermalState</code> with nominal, fair, serious, and
+    critical states. Linux exposes thermal zones and trip points through sysfs.
+  </p>
+  <p>
+    These interfaces are useful, but they are not a substitute for a policy.
+    The platform status is a summary. It may lag the sensor, aggregate multiple
+    zones, or reflect a vendor-specific trip point. A sustained inference run
+    needs its own sampling and its own definition of “too hot for this
+    workload.”
+  </p>
+
+  <h2>Thermal policy changes the benchmark</h2>
+  <p>
+    If a run is allowed to throttle, the reported tokens per second is an
+    average over a changing clock. If a run is admitted only in a cool band,
+    the result describes that band, not the device's sustained capability. Both
+    can be legitimate; they answer different questions.
+  </p>
+  <p>
+    The Mac study makes the same point from a different direction. On a fanless
+    24 GB machine, the 4–8 GB expert-cache plateau delivered 4.5–5.4 tok/s,
+    while above 10 GB memory pressure inflated expert compute and ate the gain.
+    The absolute rate was thermally bounded. Reporting a single peak without
+    the plateau and the pressure effect would misrepresent the machine.
+  </p>
+
+  <h2>A small policy checklist</h2>
+  <ul>
+    <li>Define admission, degradation, and abort separately.</li>
+    <li>Use hysteresis; do not toggle on a single threshold.</li>
+    <li>Couple battery and charging state to the thermal decision.</li>
+    <li>Sample more than one sensor; record the peak and the band.</li>
+    <li>Record rejected runs and cooling intervals, not only completed runs.</li>
+    <li>State whether the reported rate is burst, sustained, or admitted-band.</li>
+    <li>Keep thermal policy identical across compared arms, or report the difference.</li>
+  </ul>
+
+  <p>
+    The point is not that every local system needs a custom thermal controller.
+    The point is that a thermal rule is already a scheduler. If it is implicit,
+    it will show up as unexplained variance in the results. If it is explicit,
+    it becomes part of the measurement — and a reason to trust the number a
+    little more.
+  </p>
+</ArticleLayout>

@@ -1,0 +1,181 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import ModelCard from "../../components/ModelCard.astro";
+import ProjectNote from "../../components/ProjectNote.astro";
+import { models } from "../../data/models";
+---
+
+<ArticleLayout
+  title="Hexagon and Adreno: what the accelerator paths actually bought"
+  dek="Packed-dot kernels, HMX rounding, and a CPU bridge. The wins were real but local; the full request kept the final vote."
+  date="06 Dec 2026"
+  reading="10 min read"
+  kind="Platform note"
+  sources={[
+    { label: "Qualcomm AI Engine Direct SDK", href: "https://www.qualcomm.com/developer/software/qualcomm-ai-engine-direct-sdk" },
+    { label: "Qualcomm AI Engine Direct documentation", href: "https://docs.qualcomm.com/bundle/publicresource/topics/80-63442-50/overview.html" },
+    { label: "ARM KleidiAI micro-kernel library", href: "https://github.com/ARM-software/kleidiai" },
+    { label: "llama.cpp repository and Vulkan backend", href: "https://github.com/ggml-org/llama.cpp" },
+    { label: "Google, LiteRT-LM CLI documentation", href: "https://developers.google.com/edge/litert-lm/cli" }
+  ]}
+  prev={{ href: "/writing/inference-speed-is-communication-speed/", label: "Inference speed is communication speed" }}
+  next={{ href: "/writing/mainline-linux-7-2-on-a-oneplus-12/", label: "Mainline Linux 7.2 on a OnePlus 12" }}
+>
+  <ProjectNote href="/research/" linkText="Distributed AI research">
+    This overview sits inside the distributed AI research program; the research
+    page has the testbeds and the other model studies.
+  </ProjectNote>
+
+  <p>
+    The accelerator work had two different targets. Adreno is the GPU path:
+    wide packed-dot projections and shader variants. Hexagon is the DSP/NPU
+    path: matrix extensions, activation rounding, and a separate memory and
+    scheduling model. Both can produce a real kernel-level win. Neither wins
+    automatically at the request level.
+  </p>
+  <p>
+    This is an overview of what was tried on Inkling 2 Mini and Qwen4, what was
+    measured, and what stayed out of a full deployment. The short version:
+    the integer kernels got faster, the full requests did not always follow,
+    and Qwen4's tested cluster path remained on the CPU.
+  </p>
+
+  <ModelCard model={models[2]} compact headingLevel={2} showLink={false} />
+  <ModelCard model={models[3]} compact headingLevel={2} showLink={false} />
+
+  <h2>Adreno: packed-dot and two reductions</h2>
+  <p>
+    The Inkling IQ4_NL path used a 64-lane packed-dot kernel for the routed
+    expert projections. Two variants changed the reduction without changing the
+    model arithmetic.
+  </p>
+  <p>
+    The first replaced the shared-memory output reduction with a single-subgroup
+    reduction. Across three routes, the candidate means were 4.71–4.77 ms per
+    block against 5.01–5.13 ms for the bracketing control, a 0.24–0.39 ms
+    saving per block. The separate GPU timestamp runs showed 2.76 ms for
+    gate/up and 1.64 ms for down, versus 2.92 ms and 1.80 ms for the original.
+  </p>
+  <p>
+    The second stored the exact signed 32-value activation sum in the second
+    metadata halfword while packing. An integer 128 × sum then replaced the
+    repeated bias-correction dots. The activation block stayed the same size.
+    Static packed-dot instructions fell from 128 to 64 in the matched shader
+    program (SPIR-V). The candidate means were 4.05–4.07 ms per block against
+    4.99–5.03 ms for the control, a 0.93–0.96 ms saving per block.
+  </p>
+
+  <figure tabindex="0">
+    <table>
+      <thead>
+        <tr>
+          <th>Adreno arm</th>
+          <th>Gate/up GPU interval</th>
+          <th>Down GPU interval</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Original 64-lane packed dot</td><td>2.92 ms</td><td>1.80 ms</td></tr>
+        <tr><td>Subgroup add</td><td>2.76 ms</td><td>1.64 ms</td></tr>
+        <tr><td>Exact activation sum</td><td>2.36 ms</td><td>1.42 ms</td></tr>
+        <tr><td>FP32 lookup reference</td><td>1.87 ms</td><td>1.39 ms</td></tr>
+      </tbody>
+    </table>
+    <figcaption>
+      Medians from 48 instrumented full-bank graphs per arm. The FP32 reference
+      is still faster at the GPU interval level; the integer variants are
+      parity-preserving kernel improvements, not an automatic end-to-end win.
+    </figcaption>
+  </figure>
+
+  <p>
+    That last row is the important caveat. The optimized four-bit kernels beat
+    their own packed-dot control, but the FP32 lookup reference remained faster
+    in the isolated GPU interval. A kernel can be better than its predecessor
+    and still not be the fastest available path. These variants were not
+    installed in a full-model deployment.
+  </p>
+
+  <h2>Hexagon: HMX rounding and the speed gate</h2>
+  <p>
+    The Hexagon Matrix Extensions (HMX) prefill path had a numerical problem
+    before it had a speed problem. Matching ARM's eight-bit Q8_0 activation
+    rounding reduced worst output error from 1.13% to 0.406% relative to
+    production ARM, passing the 0.5% parity gate. That is a real improvement in
+    correctness.
+  </p>
+  <p>
+    The speed result was mixed. At 64 positions with the compact expert set,
+    rounded HMX was faster than ARM: 90.43–90.54 ms versus 94.78–96.89 ms. With
+    all 128 experts resident, ARM was faster: 80.81–86.86 ms versus 90.28–90.32
+    ms for rounded HMX. The full-bank request-speed gate did not pass, so the
+    longer live HMX prefill request was held.
+  </p>
+  <p>
+    The conversions were not free. The 64-position full-bank arm spent about
+    0.97–0.99 ms on the two conversions, 0.20 ms on the intermediate read, 0.14
+    ms writing inputs, and 0.05 ms on the final read. Fusing the arithmetic did
+    not remove the staging cost around it.
+  </p>
+
+  <h2>Qwen4: the tested path was the CPU</h2>
+  <p>
+    Qwen4 did not run on Adreno or Hexagon in the four-phone study. It ran as a
+    four-bit Q4_K_M conversion over CPU/RPC, with an Aeneas-led 10/10/10/10
+    placement. The LiteRT package is the accelerator-oriented path, but it is a
+    separate runtime and was not the measured bridge.
+  </p>
+  <p>
+    The operator trace still found useful CPU optimization work. The largest
+    named arithmetic cost was the BF16 residual controller. Its feed-forward
+    down/inject and up matrix families took about 60 and 18 ms per generated
+    token across 40 layers. The pinned CPU implementation lacked an ARM NEON
+    dot specialization for BF16, even though the phones advertise NEON dot
+    product and INT8 matrix multiply. That is a concrete kernel gap, not a
+    generic “the CPU is slow” claim.
+  </p>
+  <p>
+    The sampler was another measurable win. Moving greedy sampling to the
+    coordinator kept the same answer token sequence while reducing Athena
+    Ethernet transmit from roughly 993 KB to 1.2 KB per generated token on the
+    utility prompt, and from 978 KB to 2.3 KB on Surprise. Decode improved from
+    2.90 to 3.01 tokens/s, about 13.16 ms per token. The n-gram table gather
+    itself was only 1.28 ms, and the n-gram projection and state were 1.03 ms.
+  </p>
+  <p>
+    The coordinator RPC wait remained 299.3 ms in the warm traced token, with
+    201.1 ms overlapping peer execution and 95.8 ms outside it. The lesson is
+    the same as the Adreno and HMX work: reducing one kernel or one transfer
+    can help, but the request is still a scheduling problem.
+  </p>
+
+  <h2>The HTP exactness gate</h2>
+  <p>
+    Qwen3.8 Flash-Next is the cleanest Hexagon qualification case. The
+    immutable-admission run completed an hour of requests with 597 of 597 exact
+    native raw-logit captures, all three HTPs, and all 48 expert layers.
+    Aggregate decode was 0.343 tokens/s and prefill 0.812 tokens/s. A width-2
+    speculative path failed exact native-output equivalence, so dependent
+    performance claims were held.
+  </p>
+  <p>
+    That is what an accelerator path has to clear: the arithmetic must match,
+    the full model must execute on the intended unit, and the request must still
+    be measured separately. A kernel that runs is not yet a model that is
+    correct or fast.
+  </p>
+
+  <h2>What shipped, what did not</h2>
+  <ul>
+    <li><strong>Shipped as evidence:</strong> Adreno packed-dot variants, subgroup and activation-sum reductions, HMX rounding, Qwen3.8 HTP exactness, and Qwen4's CPU sampler and operator attribution.</li>
+    <li><strong>Not shipped as a full-model deployment:</strong> the Adreno variants were kept independent; the HMX request gate failed; the Qwen4 bridge stayed on CPU/RPC.</li>
+    <li><strong>Still open:</strong> a full-model Adreno request, an HMX prefill that beats six-thread ARM in the full-bank layout, a BF16 NEON kernel, and a Qwen4 accelerator path measured on the same prompts.</li>
+  </ul>
+
+  <p>
+    The useful claim is narrow: the accelerator paths produced real local
+    improvements and real correctness gates. They did not replace the request
+    measurement. The final vote still belongs to exact output, full-model
+    placement, thermal state, and time to a usable answer.
+  </p>
+</ArticleLayout>

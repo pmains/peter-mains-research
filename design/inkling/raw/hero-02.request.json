@@ -1,0 +1,16 @@
+{
+  "model": "inkling2-mini-civic",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Implement one slice of the personal research site direction you proposed: a self-contained homepage header and hero.\n\nUse a warm off-white background, near-black ink, one restrained deep-teal accent, a serif display face, a humanist sans for body, and a mono for small labels. No images, gradients, shadows, or decorative blocks.\n\nWrite valid HTML and CSS in one fragment with a single <style> block. Include:\n- a skip link\n- a site header with the wordmark \"Peter Mains\", the subtitle \"Research & Projects\", and nav links: Research, Poliscopic, OrationMail, Writing, About\n- a hero with the eyebrow \"Independent research & software\", an h1 \"Research & Projects\", and this intro: \"I study how small, local AI systems can do useful work — and build civic and communication tools that respect the people using them.\"\n- three linked cards for Poliscopic, OrationMail, and Distributed AI, each with a one-line description and a status label\n\nMake it responsive down to 360px, with visible focus styles and semantic landmarks. No JavaScript. Keep it under 160 lines. Output only the HTML fragment, with no markdown fences."
+    }
+  ],
+  "temperature": 0.3,
+  "top_p": 0.9,
+  "max_tokens": 700,
+  "stream": false,
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  }
+}

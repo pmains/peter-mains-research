@@ -1,0 +1,223 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import ModelCard from "../../components/ModelCard.astro";
+import { models } from "../../data/models";
+---
+
+<ArticleLayout
+  title="Inkling 2 Mini on four phones: the cost of a token"
+  dek="A 26B MoE from Thinking Machines, tested on a four-phone Ethernet cluster. The background explains why it matters; the measurements say what this rig actually did."
+  date="27 Nov 2026"
+  reading="10 min read"
+  kind="Model study"
+  sources={[
+    { label: "Thinking Machines Lab, Inkling 2 Mini model card", href: "https://huggingface.co/thinkingmachines/Inkling-2-Mini" },
+    { label: "Thinking Machines Lab, Inkling 2 Mini release notes", href: "https://hf.co/blog/inkling2mini" },
+    { label: "Thinking Machines Lab", href: "https://thinkingmachines.ai/" },
+    { label: "Qwen, Qwen3.8-Flash-Next model card", href: "https://huggingface.co/Qwen/Qwen3.8-Flash-Next" },
+    { label: "llama.cpp RPC backend documentation", href: "https://github.com/ggml-org/llama.cpp/tree/master/tools/rpc" },
+    { label: "Leviathan, Kalman, and Matias, Fast Inference from Transformers via Speculative Decoding (2022)", href: "https://arxiv.org/abs/2211.17192" },
+    { label: "vLLM, Automatic prefix caching", href: "https://docs.vllm.ai/en/latest/features/automatic_prefix_caching.html" },
+    { label: "llama.cpp server documentation", href: "https://github.com/ggml-org/llama.cpp" }
+  ]}
+  prev={{ href: "/writing/qwen3-8-flash-next-on-three-phones/", label: "Qwen3.8 Flash-Next on three phones" }}
+  next={{ href: "/writing/qwen4-35b-a3b-on-four-phones/", label: "Qwen4-35B-A3B on four phones" }}
+>
+  <ModelCard model={models[2]} compact headingLevel={2} showLink={false} />
+
+  <p>
+    Thinking Machines Lab released Inkling 2 Mini on November 20, 2026. It is
+    the first American open-weight model in some time to set the pace for
+    affordable, high-quality local inference. Before it, Qwen3.8 Flash-Next had
+    been the go-to for this kind of work. That is the background. The testbed
+    below is a specific four-phone configuration, and the numbers belong to it.
+  </p>
+
+  <h2>Background: why this model</h2>
+  <p>
+    Inkling 2 Mini is a 26.4B-parameter decoder-only transformer with sparse
+    mixture-of-experts feed-forward layers and 3.4B active parameters. The middle 12 of its 24 layers run three times with
+    shared weights, so a token passes through 48 layer applications and the
+    model has about 5.4B effective active parameters. Each token routes to 8 of
+    128 experts. Attention is a hybrid of local and global layers, and the model
+    is natively multimodal. The publisher lists a context window of up to 1M
+    tokens and releases the weights under Apache 2.0.
+  </p>
+  <p>
+    The release changed the local-model conversation because it put a genuinely
+    useful open-weight model in the affordable range. Qwen3.8 Flash-Next had
+    been the default for that role; Qwen describes Flash-Next as an experimental
+    preview of the architecture that will underpin Qwen4. None of this is a
+    result from the cluster below.
+  </p>
+
+  <h2>What we tested</h2>
+  <p>
+    The measurements in this article come from four OnePlus 11 phones connected
+    through an Ethernet switch. The four phones are named Ajax, Achilles,
+    Aeneas, and Athena; the names identify devices, not models. The run used the
+    publisher IQ4_NL checkpoint (four-bit quantization), six CPU threads per
+    worker, a 6/12/6/0 placement (six layers on Ajax, twelve each on Achilles
+    and Aeneas, none on Athena), shared depth views, and greedy sampling
+    (always taking the most likely next token) on Athena. The phones communicate over remote procedure calls (RPC); the local
+    runtime saves recurrent state as well as key-value (KV) state. That state handling is an
+    implementation detail of the testbed, not a publisher architecture claim.
+  </p>
+  <p>
+    All comparisons below used the same six-token warm-up, the same prompt pair,
+    the same cache settings, and a 24-token cap unless stated otherwise.
+    Matched pairs retained all generated token IDs. These are results from a
+    single four-phone configuration, not a general benchmark.
+  </p>
+  <div class="note">
+    <span class="note__label">The rig has changed</span>
+    <p>
+      The four-phone numbers below are historical measurements. The current
+      setup uses two three-phone semi-clusters sharing one device across five
+      phones total, which keeps two inference lanes running at once. That is a
+      platform change, not a result reported in the four-phone tables.
+    </p>
+  </div>
+
+  <p>
+    The target was sustained 20 decode tokens/s for one quality-qualified
+    four-bit stream, with a 50 ms per-token budget. The strongest observed
+    ordinary run in this four-phone configuration was about 3.2 tokens/s, with
+    roughly 300 ms token intervals. The gap is the story, but the smaller wins
+    along the way are useful.
+  </p>
+
+  <h2>Shared depth views: the biggest clean win</h2>
+  <p>
+    The depth-state trace found 17,664 reads of 9,216 bytes per prompt window,
+    each followed by a 9,521-byte set. The 122-pair run accounted for 64% of
+    small reads. The candidate created one view when each block state entered
+    the residual list, instead of copying the same state repeatedly for
+    multiple depth mixers.
+  </p>
+
+  <p>
+    Prefill is prompt processing; decode is token-by-token generation; TTFT is
+    the time to the first generated token.
+  </p>
+
+  <p>
+    The two prompt fixtures in the next table are a handoff note about rollback
+    ownership (A) and a short summary of that note (B). They are fixture names,
+    not product features.
+  </p>
+
+  <figure tabindex="0">
+    <table>
+      <thead>
+        <tr>
+          <th>Ordinary request</th>
+          <th>Prefill</th>
+          <th>Decode</th>
+          <th>Token interval</th>
+          <th>Time to first token (TTFT)</th>
+          <th>Completion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Prompt A (rollback note), control</td><td>4.79 tok/s</td><td>1.43 tok/s</td><td>674 ms</td><td>5.02 s</td><td>21.09 s</td></tr>
+        <tr><td>Prompt A (rollback note), shared views</td><td>6.48</td><td>3.18</td><td>304 ms</td><td>3.71 s</td><td>10.95 s</td></tr>
+        <tr><td>Prompt B (summary), control</td><td>4.54</td><td>1.42</td><td>714 ms</td><td>4.19 s</td><td>20.36 s</td></tr>
+        <tr><td>Prompt B (summary), shared views</td><td>5.92</td><td>3.23</td><td>299 ms</td><td>3.22 s</td><td>10.34 s</td></tr>
+      </tbody>
+    </table>
+    <figcaption>
+      Matched ordinary runs with RPC tracing off. Both pairs produced the same
+      24 generated token IDs. The candidate changed state views, not the model
+      arithmetic.
+    </figcaption>
+  </figure>
+
+  <p>
+    The candidate removed 182 GET/SET pairs per token and transferred 78.43 MB
+    less across each observed decode window. The token interval roughly halved.
+    This is the strongest measured four-bit decode control in the campaign, and
+    it still leaves roughly 300 ms per token against a 50 ms budget.
+  </p>
+
+  <h2>The handoff that remained</h2>
+  <p>
+    The largest remaining 36 KiB read blocked for an average of 136–147 ms per
+    decode interval. Achilles's measured compute calls summed to 127–138 ms per
+    interval. Those overlap, and the wall time includes the downstream
+    dependency on that worker. The read is not a pure transport cost.
+  </p>
+  <p>
+    The attribution trace showed the read was issued while the repeated
+    Achilles core was still running. On the same ordered connection, the
+    producer split followed and produced the requested tensor. The worker-local
+    data read took about 0.01 ms. The coordinator was waiting for the producer,
+    not for the wire.
+  </p>
+  <p>
+    This is the kind of result that changes the next optimization. Speeding up
+    the RPC path without shortening the producer would have moved a small
+    number. The larger opportunity was the dependency, or the 14 additional
+    writes totaling 76,836 bytes that Ajax issued between the first forwarding
+    operation and the consumer dispatch.
+  </p>
+
+  <h2>Speculative decoding: the verifier is not the request</h2>
+  <p>
+    The known-continuation diagnostic gave the verifier the continuation in
+    advance. At width 8, it needed 3 verification rounds for 24 tokens, with a
+    median round of 1,902–1,914 ms and a verifier time of 244–259 ms per
+    emitted token. Serial was 311–314 ms per emitted token. That is a 17–22%
+    verifier saving per token.
+  </p>
+  <p>
+    But the median width-8 round was still about 1.9 seconds. To beat serial, a
+    round needed roughly seven emitted tokens before draft and rollback
+    overhead. Production-style n-gram drafting did not get there on the
+    document and code prompts. At width 8, the document request decoded at
+    1.31 tokens/s against 2.99–3.12 serial; the Python request at 2.12–2.22
+    against 3.06–3.14. The open-ended request nearly tied because it accepted
+    all eight proposals in one round.
+  </p>
+  <div class="note">
+    <span class="note__label">The distinction that matters</span>
+    <p>
+      Inkling 2 Mini's perfect-proposal verifier result differed from production-style
+      n-gram drafting. The verifier measured the cost of checking known tokens.
+      The production path had to propose, accept, reject, and roll back. Both
+      results are real; they answer different questions.
+    </p>
+  </div>
+
+  <h2>Prefix reuse: break-even on the second request</h2>
+  <p>
+    A 62-token document prefix reduced first-token time from 22.61 s cold to
+    7.87 s restored, with the same four greedy tokens. The saved state was
+    37,463,388 bytes with automatic checkpoints; pinning the prefix and
+    disabling automatic checkpoints reduced it to 16,027,688 bytes, about 57%
+    smaller, with restore times of 0.086 and 0.105 s.
+  </p>
+  <p>
+    On the <a href="/orationmail/">OrationMail</a> workflow (the voice-first email project), a 256-token public prefix reduced
+    first-meaningful-text from 66.8–67.3 s to 27.9–29.1 s. The matched pair
+    went from 159.25 s to 81.19 s, with 40.91 s of prime and save cost, for a
+    net 37.15 s saving on two requests. A 64-token rewrite prefix saved 7.17 s
+    net on two requests. Both snapshots reached measured break-even on the
+    second reuse. These are not five-second conversational latencies, even
+    with the cache.
+  </p>
+
+  <h2>What the study establishes</h2>
+  <ul>
+    <li><strong>A state-view change can be worth more than a kernel tweak.</strong> Removing duplicated depth-state copies roughly doubled decode on the matched ordinary runs.</li>
+    <li><strong>A perfect-proposal verifier is a diagnostic.</strong> It does not predict a production drafting path that must propose and roll back.</li>
+    <li><strong>Prefix caching needs a complete state, a key, and a break-even count.</strong> The saved bytes and the second reuse are part of the result.</li>
+    <li><strong>The remaining token cost is distributed.</strong> A 300 ms interval includes worker compute, handoff, coordinator wait, and the next dependency; adding the rows would double-count.</li>
+  </ul>
+  <p>
+    The target remains 20 tokens/s. The observed result is about 3.2. The
+    distance is not a single bug. It is the sum of a producer graph, a handoff,
+    a state copy, and a sampler, each of which has to be shortened without
+    changing the output.
+  </p>
+</ArticleLayout>

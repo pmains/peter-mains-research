@@ -1,0 +1,13 @@
+You are helping choose a visual direction for a personal research website. The owner is Peter Mains. Working title: "Peter Mains | Research & Projects." Audience: researchers, civic technologists, and peers.
+
+Content: three main paths — Poliscopic (local-government agenda research), OrationMail (a voice-first iPhone email assistant), and distributed AI research (local inference across phones and Macs). Secondary: two small-business web examples. Also a blog with technical drafts on inference systems and model studies.
+
+Desired tone: quiet, editorial, credible, human. No stock photos, no corporate gloss, no invented metrics or testimonials. Must be responsive and accessible.
+
+Give a concise design direction (max 220 words) covering:
+1. visual palette and typography
+2. homepage composition
+3. mobile reading order
+4. navigation model
+
+Plain text only. No code, no markdown tables, no preamble.

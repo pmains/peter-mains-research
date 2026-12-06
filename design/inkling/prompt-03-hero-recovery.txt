@@ -1,0 +1,11 @@
+Output only one compact HTML body fragment, with one small <style> block, for the header and hero of the personal research site. No <head>, no <html>, no explanations, no markdown fences.
+
+Use these colors: background #faf7f1, ink #1c1a17, accent #0e5f5a, line #e2dccf. Use a serif for the h1, a sans for body, and a mono for small labels.
+
+Include:
+- a skip link to #main
+- header: wordmark "Peter Mains", subtitle "Research & Projects", nav links Research, Poliscopic, OrationMail, Writing, About
+- hero: eyebrow "Independent research & software", h1 "Research & Projects", intro "I study how small, local AI systems can do useful work — and build civic and communication tools that respect the people using them."
+- three linked cards: Poliscopic (agenda actions and evidence; Research pilot), OrationMail (voice-first email; Private pilot), Distributed AI (local inference studies; Ongoing)
+
+Use semantic HTML, visible focus styles, and a layout that works at 360px. Keep the whole fragment under 55 lines and under 450 tokens.

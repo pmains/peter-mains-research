@@ -1,0 +1,196 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import ProjectNote from "../../components/ProjectNote.astro";
+---
+
+<ArticleLayout
+  title="Inference speed is communication speed"
+  dek="Wi-Fi, USB, and Ethernet changed the cluster. The biggest wins came from removing copies and waits, not from a faster cable."
+  date="06 Dec 2026"
+  reading="9 min read"
+  kind="Inference note"
+  sources={[
+    { label: "llama.cpp RPC backend documentation", href: "https://github.com/ggml-org/llama.cpp/tree/master/tools/rpc" },
+    { label: "Tailscale, How Tailscale Works", href: "https://tailscale.com/blog/how-tailscale-works" },
+    { label: "Linux kernel, USB gadget configfs", href: "https://docs.kernel.org/usb/gadget_configfs.html" }
+  ]}
+  prev={{ href: "/writing/thermal-policy-is-a-scheduler/", label: "Thermal policy" }}
+  next={{ href: "/writing/hexagon-and-adreno-accelerator-paths/", label: "Hexagon and Adreno" }}
+>
+  <ProjectNote href="/research/" linkText="Distributed AI research">
+    The cluster is four OnePlus 11 phones running an Inkling 2 Mini checkpoint
+    over an Ethernet switch; the Mac is a 24 GB M5. OrationMail is the
+    voice-first email project.
+  </ProjectNote>
+
+  <p>
+    A local inference cluster looks like a compute problem. Four phones, a
+    model split across them, and a tokens-per-second number. In practice, the
+    number is often a communication result: how many messages cross the
+    cluster, how much state each one carries, and how long the coordinator
+    waits for a worker that is still busy.
+  </p>
+  <p>
+    The cluster moved from Wi-Fi to USB networking and then to a wired Ethernet
+    path. Each change helped, but not in the way a bandwidth chart would
+    predict. The largest clean win came from deleting repeated messages, not
+    from making the wire faster.
+  </p>
+
+  <h2>Wi-Fi first</h2>
+  <p>
+    The first cluster used Wi-Fi and Tailscale. Tailscale was direct
+    peer-to-peer over the same Wi-Fi link, not a relay through a remote server.
+    A direct LAN comparison kept the same four-layer Flash-Next placement,
+    prompt, and TLS authentication. The link measurements improved, but the
+    model barely moved.
+  </p>
+
+  <figure tabindex="0">
+    <table>
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th>Tailscale</th>
+          <th>Direct Wi-Fi LAN</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>TLS echo, 10 KiB each way</td><td>12.40 ms</td><td>9.24 ms</td></tr>
+        <tr><td>TLS echo, 270 KiB each way</td><td>83.37 ms</td><td>90.91 ms</td></tr>
+        <tr><td>Prefill</td><td>0.2255 tok/s</td><td>0.2100 tok/s</td></tr>
+        <tr><td>Decode</td><td>0.2121 tok/s</td><td>0.2152 tok/s</td></tr>
+        <tr><td>Request after startup</td><td>129.18 s</td><td>137.88 s</td></tr>
+      </tbody>
+    </table>
+    <figcaption>
+      Same four-layer placement and prompt. These were sequential runs, not a
+      matched transport A/B; the full-request difference cannot be attributed
+      to the link alone.
+    </figcaption>
+  </figure>
+
+  <p>
+    The smaller echo got faster. The model did not. That is the first warning:
+    a link can improve while the request stays dominated by prefill, disk
+    reads, worker compute, or scheduling.
+  </p>
+
+  <h2>USB, then Ethernet</h2>
+  <p>
+    On the cluster as a whole, usable seconds/token fell as the path moved from
+    a relayed Wi-Fi route to a direct USB/Ethernet link. The radio-only
+    comparison above is the control: a faster physical link did not help until
+    the request path changed. USB started as the management and recovery path:
+    fastboot, a serial console, and a way back into a phone that had lost its
+    network. A USB CDC-NCM (Ethernet-over-USB) adapter later appeared as a normal
+    Ethernet interface. Raising the
+    link produced carrier, direct Ethernet ARP replies, and successful pings to
+    the phones. It became the preferred data path for the wired cluster.
+  </p>
+  <p>
+    On the wired path, a four-phone Inkling configuration sustained
+    3.124–3.263 generated tokens/s at a 2,048-token context. A later wired
+    Baldur worker decoded at 4.46–4.60 tokens/s against a matched Achilles arm
+    at 3.65–3.88 tokens/s, 15–26% higher decode throughput. That comparison
+    changes the phone, not just the cable, so it is a placement result as much
+    as a transport result.
+  </p>
+  <p>
+    The honest summary is not “Ethernet is 2× faster.” It is: once the
+    management path stopped depending on Wi-Fi, the cluster became easier to
+    keep alive, easier to observe, and less likely to lose a worker mid-request.
+    Stability is part of speed.
+  </p>
+
+  <h2>The biggest win was deleting messages</h2>
+  <p>
+    The depth-state work is the clearest communication result. The original
+    path repeatedly fetched a 2,304-element FP32 vector and sent the same
+    amount of data plus metadata to another worker. A shared view let the
+    scheduler reuse the destination copy instead of moving the same state
+    again and again.
+  </p>
+
+  <figure tabindex="0">
+    <table>
+      <thead>
+        <tr>
+          <th>Diagnostic, two 23-interval decode windows</th>
+          <th>Original</th>
+          <th>Reused views</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>9 KiB GET responses per window</td><td>4,416</td><td>230</td></tr>
+        <tr><td>Mean GET requests per interval</td><td>203</td><td>21</td></tr>
+        <tr><td>Mean SET requests per interval</td><td>230</td><td>48</td></tr>
+        <tr><td>GET payload per window</td><td>45.36 MB</td><td>6.78 MB</td></tr>
+        <tr><td>SET payload plus headers per window</td><td>47.40 MB</td><td>7.55 MB</td></tr>
+      </tbody>
+    </table>
+    <figcaption>
+      The candidate removed 182 GET/SET pairs per token and transferred
+      78.43 MB less across each observed decode window. The model arithmetic
+      was unchanged; the state copies were not.
+    </figcaption>
+  </figure>
+
+  <p>
+    In the matched ordinary request, the token interval fell from roughly
+    674 ms to 304 ms. That is a communication win: fewer messages, less payload,
+    and less coordinator work. It is larger than most of the kernel-level
+    changes in the same campaign.
+  </p>
+
+  <h2>A wait can be the producer</h2>
+  <p>
+    The handoff trace shows why a faster wire is not always the answer. A
+    36 KiB read blocked for roughly 136–147 ms per decode interval. The
+    producer, one worker's repeated core, took 127–138 ms of graph work in the
+    same interval. Most of the wait overlapped compute. The coordinator was
+    waiting for the producer, not for the transport.
+  </p>
+  <p>
+    This is the same lesson as the Wi-Fi result, one level deeper. If the
+    critical path is a worker graph, a faster link moves a small number. The
+    useful intervention is to shorten the producer, remove a dependency, or
+    overlap the wait with independent work.
+  </p>
+
+  <h2>Caching is communication with storage</h2>
+  <p>
+    The same accounting applies to disk and RAM. On the 24 GB Mac, Kimi Linear's
+    uncached expert path read about 850 MB from SSD per generated token. A 4 GB
+    expert cache brought that to roughly 0.29–0.37 GB per token; a 12 GB cache
+    brought it to 106–127 MB. The decode rate rose from about 2.6 to 4.5–5.4
+    tokens/s across the useful 4–8 GB plateau. That is not network traffic, but
+    it is the same problem: move less state, or wait longer.
+  </p>
+  <p>
+    Prefix caching makes the same point on the request side. A 62-token
+    Inkling prefix reduced first-token time from 22.61 s cold to 7.87 s
+    restored. On the <a href="/orationmail/">OrationMail</a> workflow (the voice-first email
+    assistant), a 256-token public prefix reduced a matched pair from 159.25 s to 81.19 s, with 40.91 s of prime and save cost
+    and a net 37.15 s saving on two requests. The cache moved the work; it did
+    not make the model faster.
+  </p>
+
+  <h2>What to measure</h2>
+  <ul>
+    <li><strong>Messages, not just bytes.</strong> Two thousand small requests can cost more than one large one.</li>
+    <li><strong>Payload per token.</strong> A state copy repeated 192 times per token is a design choice, not a fixed cost.</li>
+    <li><strong>Exposed wait.</strong> Coordinator wait that overlaps worker compute is not the same as added latency.</li>
+    <li><strong>Producer time.</strong> A read that blocks for 136 ms behind a 127 ms graph is a compute dependency, not a wire problem.</li>
+    <li><strong>Storage reads.</strong> Expert cache misses and prefix restores are part of the same communication budget.</li>
+    <li><strong>Thermal and clock state.</strong> A faster path that runs hotter can lose the gain on a sustained request.</li>
+  </ul>
+
+  <p>
+    The cable mattered. The cluster is more stable and easier to operate on
+    Ethernet. But the durable speed came from removing state copies, keeping
+    the producer and consumer close, and measuring where the coordinator
+    actually waits. Communication speed is not a bandwidth number. It is the
+    critical path through the request.
+  </p>
+</ArticleLayout>

@@ -1,0 +1,7 @@
+openclaw: SECURITY WARNING: Node.js 26.8.1 is below the recommended security patch level. TLS may trust certificates signed with keys compromised in the October 2026 eMudhra incident. Upgrade to Node 24.22.1+ on the 24.x line or Node 26.12.1+.
+OpenClaw took too long to respond.
+Your request may have completed. Check its result before trying again.
+Check the Control UI or run `openclaw gateway status` in your terminal.
+real 121.38
+user 0.96
+sys 0.33

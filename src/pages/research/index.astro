@@ -1,0 +1,196 @@
+---
+import Base from "../../layouts/Base.astro";
+import ModelCard from "../../components/ModelCard.astro";
+import { models } from "../../data/models";
+import { systemsPosts, platformPosts } from "../../data/posts";
+---
+
+<Base
+  title="Distributed AI research"
+  description="Local inference studies across phones and Macs: speculative decoding, fusion, placement, prefix caching, thermal policy, voice latency, communication speed, accelerator parity and cadence, mainline Linux, and four model evaluations."
+  page="research"
+>
+  <section class="page-hero">
+    <div class="shell page-hero__grid">
+      <div>
+        <p class="eyebrow">Distributed AI research</p>
+        <h1>Small models, real devices, honest measurements.</h1>
+        <p class="page-hero__lede lede">
+          The work is not a search for a single tokens-per-second number. It is
+          a study of where a local model's time goes, which changes survive a
+          full request, and what a person can actually do with the result.
+        </p>
+      </div>
+      <aside class="page-hero__aside">
+        <dl>
+          <dt>Testbeds</dt><dd>3–5 OnePlus 11 phones connected through an Ethernet switch; current rig uses two three-phone semi-clusters on five phones; one 24 GB Apple M5 Mac</dd>
+          <dt>Models</dt><dd>Kimi Linear 48B; Qwen3.8 Flash-Next; Inkling 2 Mini; Qwen4-35B-A3B</dd>
+          <dt>Status</dt><dd>Ongoing, experimental</dd>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="shell split">
+      <div>
+        <p class="eyebrow">Method</p>
+        <h2>Measure the request, not the diagram.</h2>
+      </div>
+      <div class="split__body">
+        <p>
+          A local inference stack has many plausible bottlenecks: a matrix
+          kernel, a layer handoff, a cache miss, a thermal cap, a scheduler
+          decision. The useful work is to isolate one, keep the arithmetic
+          honest, and then put it back into an ordinary request.
+        </p>
+        <p>
+          The phone cluster runs publisher checkpoints over authenticated SSH and
+          remote procedure calls (RPC) on an Ethernet switch. Model outputs are checked against frozen
+          native logits or exact token sequences. Prefill means prompt processing;
+          decode means token-by-token generation. Thermal and charging guards are
+          part of the run, not an afterthought. The Mac studies use the same
+          discipline on a different platform, and their numbers are never mixed
+          with phone results.
+        </p>
+        <p>
+          Several studies below used four phones. The current rig splits into
+          two three-phone semi-clusters sharing one device across five phones,
+          so two inference lanes can run at once. Results are labeled by the
+          configuration actually measured.
+        </p>
+        <div class="note">
+          <span class="note__label">Reading the numbers</span>
+          <p>
+            A block replay is not a full request. An observed result is not a
+            target. A historical control is not a matched measurement. And a
+            path blocked on a worker can appear as RPC wait. Each study says
+            which of these it is measuring.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="models-title">
+    <div class="shell">
+      <div class="section__head">
+        <p class="eyebrow">Publisher cards</p>
+        <h2 id="models-title">Four models, four testbeds.</h2>
+        <p>
+          Architecture and artifact travel with the result. Where a field is
+          not public, the card says so rather than filling the gap.
+        </p>
+      </div>
+      <div class="model-grid">
+        {models.map((model) => <ModelCard model={model} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--rule" aria-labelledby="principles-title">
+    <div class="shell">
+      <div class="section__head">
+        <p class="eyebrow">Five distinctions</p>
+        <h2 id="principles-title">What the measurements are allowed to say.</h2>
+        <p>
+          These distinctions keep a promising microbenchmark from becoming a
+          false product claim.
+        </p>
+      </div>
+
+      <div class="model-grid">
+        <article class="model-card">
+          <p class="model-card__publisher">01 · Scope</p>
+          <h3>Block replay ≠ full request</h3>
+          <p class="muted">
+            A replayed block can isolate a kernel or a handoff. It does not
+            include the draft, the rollback, the queue, or the next layer. A
+            replay result is a clue, not a throughput claim.
+          </p>
+        </article>
+        <article class="model-card">
+          <p class="model-card__publisher">02 · Status</p>
+          <h3>Observed ≠ target</h3>
+          <p class="muted">
+            A 20 tok/s design target and a 3.2 tok/s observed decode rate can
+            both be true. The site reports the observation and names the target
+            separately.
+          </p>
+        </article>
+        <article class="model-card">
+          <p class="model-card__publisher">03 · Comparison</p>
+          <h3>Historical control ≠ matched measurement</h3>
+          <p class="muted">
+            Different weights, tokenizers, placements, or thermal histories
+            make a comparison historical. It can still be useful; it cannot be
+            called a controlled speedup.
+          </p>
+        </article>
+        <article class="model-card">
+          <p class="model-card__publisher">04 · Attribution</p>
+          <h3>RPC wait can hide a blocked worker</h3>
+          <p class="muted">
+            A coordinator waiting on a read may be waiting for a worker graph
+            to finish. The wait is real; the transport is not necessarily the
+            cause. Trace the dependency before optimizing the wire.
+          </p>
+        </article>
+      </div>
+
+      <div class="note" style="margin-block-start: 1.2rem;">
+        <span class="note__label">05 · Drafting</span>
+        <p>
+          Inkling 2 Mini's perfect-proposal verifier result differed from
+          production-style n-gram drafting. The verifier measured the cost of
+          checking known continuations; the production path had to propose
+          tokens, accept or reject them, and roll back. The first is a
+          diagnostic. The second is the request.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--rule" aria-labelledby="themes-title">
+    <div class="shell">
+      <div class="section__head">
+        <p class="eyebrow">Research themes</p>
+        <h2 id="themes-title">Five places the time goes.</h2>
+        <p>
+          Each note pairs a mechanism with the measurement that kept it honest.
+        </p>
+      </div>
+
+      <div class="writing-list">
+        {systemsPosts.map((post) => (
+          <a class="writing-row" href={`/writing/${post.slug}/`}>
+            <span class="writing-row__date">{post.displayDate}</span>
+            <span class="writing-row__title">{post.title}</span>
+            <span class="writing-row__kind">{post.kind}</span>
+          </a>
+        ))}
+      </div>
+
+      <div class="blog-group" style="margin-block-start: 3.5rem;">
+        <div class="blog-group__head">
+          <h2>Platform notes</h2>
+          <span>{platformPosts.length} notes</span>
+        </div>
+        <ul class="post-list">
+          {platformPosts.map((post) => (
+            <li>
+              <a class="post-card" href={`/writing/${post.slug}/`}>
+                <span class="post-card__date">{post.displayDate}</span>
+                <div>
+                  <h3>{post.title}</h3>
+                  <p>{post.dek}</p>
+                </div>
+                <span class="post-card__arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>

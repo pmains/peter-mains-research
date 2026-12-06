@@ -1,0 +1,141 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+
+<Base
+  title="About"
+  description="About Peter Mains: independent research and software across civic records, voice-first communication, and local AI systems."
+  page="about"
+>
+  <section class="page-hero">
+    <div class="shell page-hero__grid">
+      <div>
+        <p class="eyebrow">About</p>
+        <h1>Research with a use in mind.</h1>
+        <p class="page-hero__lede lede">
+          Peter Mains is a researcher and builder working on civic records,
+          voice-first communication, and local AI systems. The work is
+          independent, practical, and currently in pilot stages.
+        </p>
+      </div>
+      <aside class="page-hero__aside">
+        <dl>
+          <dt>Focus</dt><dd>Civic software, voice interfaces, local inference</dd>
+          <dt>Approach</dt><dd>Evidence first, human review, measured claims</dd>
+          <dt>Status</dt><dd>Independent research and pilots</dd>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="shell split">
+      <div>
+        <p class="eyebrow">The through-line</p>
+        <h2>Make the system legible.</h2>
+      </div>
+      <div class="split__body">
+        <p>
+          The projects look different — a civic agenda pipeline, a voice email
+          assistant, a cluster of phones running a language model — but they
+          share a question. Can a person see what the system did, check the
+          evidence, and decide what happens next?
+        </p>
+        <p>
+          That question changes the engineering. A civic record needs a source
+          quote, not just a summary. A voice assistant needs a fresh
+          confirmation, not just a confident sentence. A local model needs a
+          matched measurement, not just a fast-looking replay.
+        </p>
+        <p>
+          The work is deliberately small in scope. Each project starts with one
+          real workflow, one testbed, and one claim that can be checked. The
+          writing on this site tries to keep the claim attached to the testbed.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--rule" aria-labelledby="work-title">
+    <div class="shell">
+      <div class="section__head">
+        <p class="eyebrow">Selected projects</p>
+        <h2 id="work-title">Three lines of work.</h2>
+        <p>
+          Each project has a public-facing page and a more technical note in the
+          writing archive.
+        </p>
+      </div>
+
+      <div class="paths">
+        <a class="path" href="/poliscopic/">
+          <span class="path__num">01 · Civic records</span>
+          <h3>Poliscopic</h3>
+          <p>A live public site at poliscopic.com, plus a supervised agenda-action research pilot with evidence quotes and proposed-versus-decided status.</p>
+          <span class="path__foot"><span>Live site · research pilot</span><span class="path__arrow" aria-hidden="true">→</span></span>
+        </a>
+        <a class="path" href="/orationmail/">
+          <span class="path__num">02 · Voice interfaces</span>
+          <h3>OrationMail</h3>
+          <p>A voice-first iPhone email assistant built around reading, dictation, correction, and review.</p>
+          <span class="path__foot"><span>Private pilot</span><span class="path__arrow" aria-hidden="true">→</span></span>
+        </a>
+        <a class="path" href="/research/">
+          <span class="path__num">03 · Local inference</span>
+          <h3>Distributed AI</h3>
+          <p>Four model studies across phones and a Mac, with attention to placement, caching, and thermal limits.</p>
+          <span class="path__foot"><span>Ongoing studies</span><span class="path__arrow" aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="web-title">
+    <div class="shell">
+      <div class="section__head">
+        <p class="eyebrow">Web work</p>
+        <h2 id="web-title">Two small-business sites.</h2>
+        <p>
+          Practical web work, kept separate from the research projects.
+        </p>
+      </div>
+
+      <div class="work-grid">
+        <a class="work-card" href="https://yoliscleanandtidy.com/">
+          <span class="work-card__mark" aria-hidden="true">Y</span>
+          <h3>Yoli's Clean and Tidy</h3>
+          <p>A house and office cleaning service in Mesa and the Phoenix East Valley, with services, locations, and an estimate path.</p>
+          <span class="work-card__url">yoliscleanandtidy.com ↗</span>
+        </a>
+        <a class="work-card" href="https://noemiparralesbeautystudio.com/">
+          <span class="work-card__mark" aria-hidden="true">N</span>
+          <h3>Noemi Parrales Beauty Studio</h3>
+          <p>A Spanish-language beauty studio site in Castilla, Piura, Peru, with services, a portfolio, and WhatsApp booking.</p>
+          <span class="work-card__url">noemiparralesbeautystudio.com ↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--rule" aria-labelledby="colophon-title">
+    <div class="shell split">
+      <div>
+        <p class="eyebrow">Colophon</p>
+        <h2 id="colophon-title">A quiet static site.</h2>
+      </div>
+      <div class="split__body">
+        <p>
+          This site is built with Astro and served as static HTML. It uses
+          system fonts, no analytics, no tracking scripts, and no third-party
+          embeds. The working preview is marked <code>noindex</code> until the
+          title and content are reviewed.
+        </p>
+        <p>
+          The public product page for OrationMail remains separate at <a href="https://orationmail.com/">orationmail.com</a>.
+          The existing business
+          sites linked above are also separate properties.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

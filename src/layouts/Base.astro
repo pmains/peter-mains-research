@@ -1,0 +1,98 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  page?: string;
+  noindex?: boolean;
+}
+
+const { title, description, page = "", noindex = true } = Astro.props;
+const siteTitle = "Peter Mains | Research & Projects";
+const fullTitle = title === siteTitle ? title : `${title} · Peter Mains`;
+
+const navItems = [
+  { key: "research", label: "Research", href: "/research/" },
+  { key: "poliscopic", label: "Poliscopic", href: "/poliscopic/" },
+  { key: "orationmail", label: "OrationMail", href: "/orationmail/" },
+  { key: "writing", label: "Writing", href: "/writing/" },
+  { key: "about", label: "About", href: "/about/" },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#f6f2e9" />
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content={siteTitle} />
+    <meta name="twitter:card" content="summary" />
+    <title>{fullTitle}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="shell header__inner">
+        <a class="brand" href="/" aria-label="Peter Mains, Research and Projects, home">
+          <span class="brand__name">Peter Mains</span>
+          <span class="brand__sub">Research &amp; Projects</span>
+        </a>
+
+        <nav class="nav" aria-label="Primary">
+          <ul class="nav__list">
+            {navItems.map((item) => (
+              <li>
+                <a
+                  class="nav__link"
+                  href={item.href}
+                  aria-current={page === item.key ? "page" : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell">
+        <div class="footer__grid">
+          <div>
+            <p class="footer__brand">Peter Mains</p>
+            <p class="footer__note">
+              Research and software at the intersection of civic records,
+              voice interfaces, and local AI systems.
+            </p>
+          </div>
+          <nav class="footer__nav" aria-label="Footer">
+            <a href="/research/">Research</a>
+            <a href="/poliscopic/">Poliscopic</a>
+            <a href="/orationmail/">OrationMail</a>
+            <a href="/writing/">Writing</a>
+            <a href="/about/">About</a>
+          </nav>
+        </div>
+        <div class="footer__legal">
+          <span>Working preview · December 2026</span>
+          <span>Title and content subject to review</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

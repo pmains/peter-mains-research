@@ -1,0 +1,14 @@
+---
+interface Props {
+  href: string;
+  linkText?: string;
+}
+
+const { href, linkText = "project page" } = Astro.props;
+---
+
+<p class="project-context">
+  <span class="project-context__label">Context</span>
+  <slot />{" "}
+  <a href={href}>{linkText}</a>.
+</p>

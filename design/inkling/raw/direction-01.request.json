@@ -1,0 +1,16 @@
+{
+  "model": "inkling2-mini-civic",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are helping choose a visual direction for a personal research website. The owner is Peter Mains. Working title: \"Peter Mains | Research & Projects.\" Audience: researchers, civic technologists, and peers.\n\nContent: three main paths — Poliscopic (local-government agenda research), OrationMail (a voice-first iPhone email assistant), and distributed AI research (local inference across phones and Macs). Secondary: two small-business web examples. Also a blog with technical drafts on inference systems and model studies.\n\nDesired tone: quiet, editorial, credible, human. No stock photos, no corporate gloss, no invented metrics or testimonials. Must be responsive and accessible.\n\nGive a concise design direction (max 220 words) covering:\n1. visual palette and typography\n2. homepage composition\n3. mobile reading order\n4. navigation model\n\nPlain text only. No code, no markdown tables, no preamble."
+    }
+  ],
+  "temperature": 0.35,
+  "top_p": 0.9,
+  "max_tokens": 360,
+  "stream": false,
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  }
+}

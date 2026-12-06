@@ -1,0 +1,153 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import ProjectNote from "../../components/ProjectNote.astro";
+---
+
+<ArticleLayout
+  title="How do you verify a newsletter that synthesizes the week?"
+  dek="A headline could be checked against one story. An overview has to be checked against all of them, one claim at a time."
+  date="06 Dec 2026"
+  reading="9 min read"
+  kind="Civic software note"
+  sources={[
+    { label: "Poliscopic", href: "https://poliscopic.com/" },
+    { label: "Inkling 2 Mini on four phones", href: "/writing/inkling-2-mini-on-four-phones/" }
+  ]}
+  prev={{ href: "/writing/the-5-am-newsletter-that-kept-timing-out/", label: "The 5 a.m. newsletter" }}
+  next={{ href: "/writing/when-a-page-looks-more-complete-than-it-is/", label: "When a page looks more complete than it is" }}
+>
+  <ProjectNote href="/poliscopic/" linkText="Poliscopic project page">
+    Poliscopic turns local government agendas and their supporting documents
+    into a weekly newsletter. Each edition summarizes the agenda items that
+    moved, links every claim back to the document it came from, and passes a
+    verification step before it is sent.
+  </ProjectNote>
+
+  <p>
+    The first section of the Poliscopic newsletter used to be a headline: the
+    summarize step picked one agenda item and wrote two to four sentences
+    about it. That was easy to verify, because there was only one item to
+    check. It was also arbitrary. A week could contain six consequential
+    items and the reader would see whichever one the model happened to rank
+    first.
+  </p>
+  <p>
+    Replacing the headline with an overview that synthesizes the whole week
+    made the newsletter better and the verification problem harder. A
+    paragraph that connects several stories is a paragraph with several
+    claims in it, and each claim has its own source. The editorial change and
+    the verification design had to happen together.
+  </p>
+
+  <h2>What changed in the first section</h2>
+  <p>
+    The overview reads every item summary and frames the week: what
+    dominated, which bodies were active, what the through-line was. It is
+    synthesis, not selection, and not a re-listing of the bullets below it.
+    Seven decisions defined it.
+  </p>
+  <p>
+    The overview leads with the biggest story of the week, then the remaining
+    top items in the workflow's rank order. It runs three to six sentences,
+    roughly two to three times a single item summary. The old headline is
+    folded in as the lede rather than repeated in a separate box. When a week
+    is thin — one or two items — the overview collapses to a short write-up
+    instead of padding.
+  </p>
+  <p>
+    The load-bearing decision is the fifth one: every concrete claim in the
+    overview names the item it came from, by body and item. That turns the
+    overview from one paragraph to be judged as a whole into a set of claims
+    with addresses. The verifier can check each sentence against the item it
+    cites instead of deciding whether the paragraph "feels supported."
+  </p>
+  <p>
+    The seventh decision follows from it. Verification audits the overview's
+    text against the items' sources under the same correct-and-continue gate
+    already used for the rest of the edition: if a claim is wrong, the draft
+    is corrected and re-checked before send.
+  </p>
+
+  <h2>Anchoring is what makes a synthesis checkable</h2>
+  <p>
+    Unanchored synthesis has a specific failure mode. The model writes
+    something true in general, or true of a different week, and it reads
+    perfectly. Nothing in the sentence itself is false enough to catch. The
+    error is in the attachment: the claim is attributed to the wrong item, or
+    to no item at all.
+  </p>
+  <p>
+    Requiring the anchor makes that failure visible. A claim with no item is
+    a claim the verifier cannot check, and the gate treats it as a defect
+    rather than prose. This is a small piece of schema design with a large
+    effect on what the pipeline can promise.
+  </p>
+
+  <h2>The replay that gave the design its stakes</h2>
+  <p>
+    The design became testable when the same edition was replayed on a phone
+    cluster with a fixed budget. The original workflow logged its summarize
+    step starting at 12:00:52 UTC and its delivery step starting at 12:01:59
+    UTC: 67 seconds apart. That interval is the archival benchmark. A local
+    draft is useful only if it fits inside it.
+  </p>
+  <p>
+    "Review-ready" was defined before the replay, in the same terms the
+    editorial contract uses: all six complete items in one valid object, all
+    six required overview links, and a source check for any unsupported
+    claim. No delivery or publishing path was part of the harness, so a
+    passing draft would still have been a draft.
+  </p>
+  <p>
+    Both phone drafts — one on the HMX accelerator path, one on ARM — came
+    back with five complete items and ten exact item links. Both had zero of
+    the six required overview links. Neither produced valid final JSON. One
+    called the hospital notes a bond in several places. The other used the
+    same shorthand in its overview and asserted an earlier discussion that
+    the agenda did not support. Both omitted the final administrative-fees
+    record.
+  </p>
+  <p>
+    The saved DeepSeek response, by contrast, completed the production format
+    within the historical window: six of six items and six of six overview
+    links. Its own audit still flagged some agenda language that implied
+    outcomes. Inside the 67-second benchmark, the local trial produced zero
+    review-ready editions.
+  </p>
+
+  <h2>Why this is a better story than a score</h2>
+  <p>
+    A benchmark that reported "5 of 6" would be nearly useless here. The
+    interesting result is not the count; it is which requirement the draft
+    missed and why the miss is legible.
+  </p>
+  <p>
+    The phone draft is fluent. It reads like a newsletter. It preserves most
+    of the exact links, which means the parts that are checkable are largely
+    right. What it lacks is the structure that makes the rest checkable: six
+    anchors that tie each overview claim to an item. Without them, a reader
+    cannot tell whether the paragraph is a synthesis of the week or a
+    plausible reconstruction of it.
+  </p>
+  <p>
+    That is the argument for defining review-readiness as a conjunction
+    rather than a quality score. Each condition is cheap to state, and the
+    failure of any one of them is specific enough to act on.
+  </p>
+
+  <h2>What is still open</h2>
+  <p>
+    The open question is not whether a local model can write a good paragraph.
+    It is whether one can satisfy a decomposable editorial contract inside a
+    67-second window, repeatedly, without dropping the hard requirements when
+    the prose gets long. The replay says not yet, on this hardware, with these
+    quantized checkpoints and this output cap.
+  </p>
+  <p>
+    There is a second question underneath it: whether the anchor requirement
+    is being met for the right reason. A draft can include six links because
+    the schema asks for six links. The verifier still has to check that each
+    link points at the item the sentence is actually about. Structure makes
+    the claim checkable; it does not check the claim.
+  </p>
+</ArticleLayout>

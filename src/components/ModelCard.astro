@@ -1,0 +1,32 @@
+---
+import type { ModelStudy } from "../data/models";
+
+interface Props {
+  model: ModelStudy;
+  compact?: boolean;
+  headingLevel?: 2 | 3;
+  showLink?: boolean;
+}
+
+const { model, compact = false, headingLevel = 3, showLink = true } = Astro.props;
+const Heading = `h${headingLevel}` as "h2" | "h3";
+---
+
+<article class:list={["model-card", { "model-card--compact": compact }]}>
+  <div class="model-card__top">
+    <p class="model-card__publisher">{model.publisher}</p>
+  </div>
+  {showLink ? (
+    <Heading><a href={model.href}>{model.name}</a></Heading>
+  ) : (
+    <Heading>{model.name}</Heading>
+  )}
+  <dl class="model-card__meta">
+    <dt>Architecture</dt><dd>{model.architecture}</dd>
+    <dt>Artifact</dt><dd>{model.artifact}</dd>
+    <dt>Platform</dt><dd>{model.platform}</dd>
+    <dt>Status</dt><dd>{model.status}</dd>
+  </dl>
+  {!compact && <p class="muted">{model.summary}</p>}
+  {showLink && <p class="model-card__link"><a class="text-link" href={model.href}>Read the study</a></p>}
+</article>

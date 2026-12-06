@@ -1,0 +1,121 @@
+---
+import Base from "../../layouts/Base.astro";
+import { systemsPosts, modelPosts, platformPosts, civicPosts } from "../../data/posts";
+---
+
+<Base
+  title="Writing"
+  description="Working drafts on speculative decoding, operation fusion, placement, prefix caching, thermal policy, voice latency, communication speed, accelerator parity and cadence, mainline Linux, newsletter pipelines, document extraction, and four model studies."
+  page="writing"
+>
+  <section class="page-hero">
+    <div class="shell page-hero__grid">
+      <div>
+        <p class="eyebrow">Writing</p>
+        <h1>Notes from the bench.</h1>
+        <p class="page-hero__lede lede">
+          Working drafts on inference systems, local hardware, and the gap
+          between a promising result and a usable one. These are notes, not
+          papers.
+        </p>
+      </div>
+      <nav class="toc" aria-label="Writing sections">
+        <p class="toc__label">Contents</p>
+        <ol>
+          <li><a href="#inference">Inference systems <span>{systemsPosts.length}</span></a></li>
+          <li><a href="#model-studies">Model studies <span>{modelPosts.length}</span></a></li>
+          <li><a href="#civic">Civic software <span>{civicPosts.length}</span></a></li>
+          <li><a href="#platforms">Platforms <span>{platformPosts.length}</span></a></li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="shell">
+      <div class="blog-group" id="inference">
+        <div class="blog-group__head">
+          <h2>Inference systems</h2>
+          <span>{systemsPosts.length} notes</span>
+        </div>
+        <ul class="post-list">
+          {systemsPosts.map((post) => (
+            <li>
+              <a class="post-card" href={`/writing/${post.slug}/`}>
+                <span class="post-card__date">{post.displayDate}</span>
+                <div>
+                  <h3>{post.title}</h3>
+                  <p>{post.dek}</p>
+                </div>
+                <span class="post-card__arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="blog-group" id="model-studies">
+        <div class="blog-group__head">
+          <h2>Model studies</h2>
+          <span>{modelPosts.length} studies</span>
+        </div>
+        <ul class="post-list">
+          {modelPosts.map((post) => (
+            <li>
+              <a class="post-card" href={`/writing/${post.slug}/`}>
+                <span class="post-card__date">{post.displayDate}</span>
+                <div>
+                  <h3>{post.title}</h3>
+                  <p>{post.dek}</p>
+                </div>
+                <span class="post-card__arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="blog-group" id="civic">
+        <div class="blog-group__head">
+          <h2>Civic software</h2>
+          <span>{civicPosts.length} notes</span>
+        </div>
+        <ul class="post-list">
+          {civicPosts.map((post) => (
+            <li>
+              <a class="post-card" href={`/writing/${post.slug}/`}>
+                <span class="post-card__date">{post.displayDate}</span>
+                <div>
+                  <h3>{post.title}</h3>
+                  <p>{post.dek}</p>
+                </div>
+                <span class="post-card__arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="blog-group" id="platforms">
+        <div class="blog-group__head">
+          <h2>Platforms</h2>
+          <span>{platformPosts.length} notes</span>
+        </div>
+        <ul class="post-list">
+          {platformPosts.map((post) => (
+            <li>
+              <a class="post-card" href={`/writing/${post.slug}/`}>
+                <span class="post-card__date">{post.displayDate}</span>
+                <div>
+                  <h3>{post.title}</h3>
+                  <p>{post.dek}</p>
+                </div>
+                <span class="post-card__arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>

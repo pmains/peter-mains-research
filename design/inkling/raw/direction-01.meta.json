@@ -1,0 +1,12 @@
+{
+  "model": "inkling2-mini-civic",
+  "usage": {
+    "completion_tokens": 360,
+    "prompt_tokens": 225,
+    "total_tokens": 585,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "finish_reason": "length"
+}

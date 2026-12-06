@@ -1,0 +1,166 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import ProjectNote from "../../components/ProjectNote.astro";
+---
+
+<ArticleLayout
+  title="Speculative decoding: when a draft actually helps"
+  dek="A verifier can look cheap per token and still lose a request. The useful question is not whether drafting works, but where its cost lands."
+  date="04 Dec 2026"
+  reading="8 min read"
+  kind="Inference note"
+  sources={[
+    { label: "Leviathan, Kalman, and Matias, Fast Inference from Transformers via Speculative Decoding (2022)", href: "https://arxiv.org/abs/2211.17192" },
+    { label: "Chen et al., Accelerating Large Language Model Decoding with Speculative Sampling (2023)", href: "https://arxiv.org/abs/2302.01318" },
+    { label: "vLLM, Speculative decoding", href: "https://docs.vllm.ai/en/latest/features/spec_decode.html" },
+    { label: "llama.cpp repository and server documentation", href: "https://github.com/ggml-org/llama.cpp" }
+  ]}
+  prev={{ href: "/writing/", label: "All writing" }}
+  next={{ href: "/writing/operation-fusion-and-macro-kernels/", label: "Operation fusion and macro-kernels" }}
+>
+  <ProjectNote href="/writing/inkling-2-mini-on-four-phones/" linkText="Inkling 2 Mini study">
+    The local measurements come from the four-phone Inkling 2 Mini study; the
+    study page has the testbed and the full request results.
+  </ProjectNote>
+
+  <p>
+    Speculative decoding is easy to describe and hard to evaluate. A small
+    draft model — or a cheaper proposal source such as an n-gram table —
+    suggests several tokens. The target model verifies them in one pass. If the
+    proposals are accepted, the request emits more than one token per target
+    model call. If they are rejected, the request pays for the draft, the
+    verification, and the rollback.
+  </p>
+  <p>
+    The arithmetic is unforgiving. A verifier that looks cheaper per emitted
+    token can still make the request slower, because the verifier is not the
+    whole request. The draft has to be produced, the accepted prefix has to be
+    committed, and the rejected suffix has to be discarded. On a phone cluster,
+    those steps cross device boundaries.
+  </p>
+
+  <h2>Two different experiments</h2>
+  <p>
+    The local work separated a known-continuation diagnostic from a
+    production-style drafting path. That distinction matters more than any
+    single speedup number.
+  </p>
+  <p>
+    In the diagnostic, the verifier was given the continuation in advance. It
+    replayed the same recorded prompt and 24-token continuation at proposal
+    widths 0, 2, 4, and 8. This measures the cost of checking known tokens. It
+    deliberately avoids production drafting and rollback.
+  </p>
+
+  <figure tabindex="0">
+    <table>
+      <thead>
+        <tr>
+          <th>Proposal width</th>
+          <th>Verification rounds</th>
+          <th>Median round</th>
+          <th>Verifier time per emitted token</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Serial</td><td>23</td><td>300–303 ms</td><td>311–314 ms</td></tr>
+        <tr><td>2</td><td>8</td><td>753–758 ms</td><td>268–280 ms</td></tr>
+        <tr><td>4</td><td>5</td><td>1,172–1,182 ms</td><td>265–285 ms</td></tr>
+        <tr><td>8</td><td>3</td><td>1,902–1,914 ms</td><td>244–259 ms</td></tr>
+      </tbody>
+    </table>
+    <figcaption>
+      Known-continuation diagnostic on four OnePlus 11 phones, one 24-token
+      continuation, greedy sampling. These are verifier costs, not full-request
+      throughput results.
+    </figcaption>
+  </figure>
+
+  <p>
+    Width 8 had the lowest verification cost per emitted token, roughly 17–22%
+    below serial. That looks like a win. But the median round still took about
+    1.9 seconds. To beat serial, a width-8 round would need roughly seven
+    emitted tokens per round before draft and rollback overhead. The observed
+    rounds emitted fewer than that in the document and code cases.
+  </p>
+
+  <h2>What production drafting did</h2>
+  <p>
+    The production path used the server's built-in <code>ngram-simple</code>
+    engine with a three-token lookup. It ran one document-grounded request, one
+    structured Python request, and one open-ended request for 40 tokens each,
+    with uncached prompts and the same greedy sampling (always taking the most likely next token). The measurement order
+    was serial / width 8 / width 8 / serial.
+  </p>
+  <p>
+    All emitted token IDs matched the serial control. The speed did not:
+  </p>
+
+  <figure tabindex="0">
+    <table>
+      <thead>
+        <tr>
+          <th>Request</th>
+          <th>Serial decode</th>
+          <th>Width 8 decode</th>
+          <th>Accepted / proposed</th>
+          <th>Completion, serial → width 8</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Document</td><td>2.99–3.12 tok/s</td><td>1.31 tok/s</td><td>11/40 in 5 rounds</td><td>23.84–23.95 s → 40.04–40.57 s</td></tr>
+        <tr><td>Python</td><td>3.06–3.14 tok/s</td><td>2.12–2.22 tok/s</td><td>3/11 in 2 rounds</td><td>20.27–20.63 s → 24.68–25.73 s</td></tr>
+        <tr><td>Open-ended</td><td>3.17 tok/s</td><td>3.04–3.10 tok/s</td><td>8/8 in 1 round</td><td>18.88 s → 19.03–19.08 s</td></tr>
+      </tbody>
+    </table>
+    <figcaption>
+      Production-style n-gram drafting at width 8. Draft and rollback costs are
+      included in request wall time. Token IDs matched serial on all three
+      prompts.
+    </figcaption>
+  </figure>
+
+  <p>
+    The open-ended case nearly broke even because the model accepted all eight
+    proposals in a single round. The document case was the opposite: many
+    proposals were rejected, and each rejection added work without enough
+    accepted tokens to pay for the next round. A perfect-proposal verifier
+    result would not have predicted this. The verifier was never asked to
+    propose, accept, or roll back.
+  </p>
+
+  <h2>The question to ask before enabling it</h2>
+  <p>
+    Speculative decoding is a bet on the proposal distribution. The useful
+    questions are local:
+  </p>
+  <ul>
+    <li>How many tokens does a draft propose, and how many survive verification on this workload?</li>
+    <li>What does a rejected proposal cost in rollback, state restore, or recomputation?</li>
+    <li>Does the draft share the target model's tokenizer and sampling policy?</li>
+    <li>Is the verification pass actually batched, or does it serialize behind a device handoff?</li>
+    <li>Does the request include prefill, queueing, and the first-token wait, or only the decode loop?</li>
+  </ul>
+  <p>
+    The local answer was not “speculative decoding is slower.” It was narrower:
+    at width 8, with this n-gram source and this historical four-phone placement, the
+    production path lost on the document and code prompts and nearly tied on the
+    open-ended one. The verifier diagnostic showed a real per-token saving. The
+    request showed why that saving was not enough.
+  </p>
+
+  <h2>What would make the next test useful</h2>
+  <p>
+    A matched follow-up should keep the prompt, tokenizer, sampling policy,
+    placement, and thermal band fixed; reverse the arm order; and report
+    acceptance, emitted tokens per round, draft cost, rollback cost, and
+    completion time separately. It should also include a proposal source that
+    is trained or selected for the workload, not only a generic n-gram table.
+  </p>
+  <p>
+    Until then, the honest claim is the small one: a known-continuation
+    verifier can be cheaper per emitted token, and a production n-gram drafter
+    can still make the request slower. Both statements are true at the same
+    time because they measure different things.
+  </p>
+</ArticleLayout>

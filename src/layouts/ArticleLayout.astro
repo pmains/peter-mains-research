@@ -1,0 +1,56 @@
+---
+import Base from "./Base.astro";
+
+interface Source {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  title: string;
+  dek: string;
+  date: string;
+  reading: string;
+  kind: string;
+  sources: Source[];
+  prev?: { href: string; label: string };
+  next?: { href: string; label: string };
+}
+
+const { title, dek, date, reading, kind, sources, prev, next } = Astro.props;
+---
+
+<Base title={title} description={dek} page="writing">
+  <article>
+    <header class="article-header">
+      <p class="eyebrow">{kind}</p>
+      <h1>{title}</h1>
+      <p class="article-dek">{dek}</p>
+      <div class="article-meta">
+        <span>{date}</span>
+        <span>{reading}</span>
+        <span>Working draft</span>
+      </div>
+    </header>
+
+    <div class="article-body prose">
+      <slot />
+
+      <section class="sources" aria-labelledby="sources-title">
+        <h2 id="sources-title">Sources &amp; notes</h2>
+        <ol>
+          {sources.map((source) => (
+            <li><a href={source.href}>{source.label}</a></li>
+          ))}
+        </ol>
+      </section>
+    </div>
+
+    <footer class="article-footer">
+      <nav class="article-footer__nav" aria-label="Article navigation">
+        {prev ? <a href={prev.href}>← {prev.label}</a> : <span></span>}
+        {next ? <a href={next.href}>{next.label} →</a> : <span></span>}
+      </nav>
+    </footer>
+  </article>
+</Base>

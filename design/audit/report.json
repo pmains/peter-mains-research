@@ -1,0 +1,1762 @@
+[
+  {
+    "path": "/",
+    "viewport": "1440",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "Peter MainsResearch &Projects"
+      },
+      {
+        "level": 2,
+        "text": "Start with the question that brought you here."
+      },
+      {
+        "level": 3,
+        "text": "Poliscopic"
+      },
+      {
+        "level": 3,
+        "text": "OrationMail"
+      },
+      {
+        "level": 3,
+        "text": "Distributed AI"
+      },
+      {
+        "level": 2,
+        "text": "Notes from the bench."
+      },
+      {
+        "level": 2,
+        "text": "The same question, four different machines."
+      },
+      {
+        "level": 3,
+        "text": "Kimi Linear 48B"
+      },
+      {
+        "level": 3,
+        "text": "Qwen3.8 Flash-Next"
+      },
+      {
+        "level": 3,
+        "text": "Inkling 2 Mini"
+      },
+      {
+        "level": 3,
+        "text": "Qwen4-35B-A3B"
+      },
+      {
+        "level": 2,
+        "text": "Small sites, clearly built."
+      },
+      {
+        "level": 3,
+        "text": "Yoli's Clean and Tidy"
+      },
+      {
+        "level": 3,
+        "text": "Noemi Parrales Beauty Studio"
+      },
+      {
+        "level": 2,
+        "text": "Research with a use in mind."
+      }
+    ]
+  },
+  {
+    "path": "/research/",
+    "viewport": "1440",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "Small models, real devices, honest measurements."
+      },
+      {
+        "level": 2,
+        "text": "Measure the request, not the diagram."
+      },
+      {
+        "level": 2,
+        "text": "Four models, four testbeds."
+      },
+      {
+        "level": 3,
+        "text": "Kimi Linear 48B"
+      },
+      {
+        "level": 3,
+        "text": "Qwen3.8 Flash-Next"
+      },
+      {
+        "level": 3,
+        "text": "Inkling 2 Mini"
+      },
+      {
+        "level": 3,
+        "text": "Qwen4-35B-A3B"
+      },
+      {
+        "level": 2,
+        "text": "What the measurements are allowed to say."
+      },
+      {
+        "level": 3,
+        "text": "Block replay ≠ full request"
+      },
+      {
+        "level": 3,
+        "text": "Observed ≠ target"
+      },
+      {
+        "level": 3,
+        "text": "Historical control ≠ matched measurement"
+      },
+      {
+        "level": 3,
+        "text": "RPC wait can hide a blocked worker"
+      },
+      {
+        "level": 2,
+        "text": "Five places the time goes."
+      },
+      {
+        "level": 2,
+        "text": "Platform notes"
+      },
+      {
+        "level": 3,
+        "text": "What should an accelerator agree with?"
+      },
+      {
+        "level": 3,
+        "text": "How a 20 ms pause changes a GPU benchmark"
+      },
+      {
+        "level": 3,
+        "text": "Hexagon and Adreno: what the accelerator paths actually bought"
+      },
+      {
+        "level": 3,
+        "text": "Mainline Linux 7.2 on a OnePlus 12: a bring-up log"
+      }
+    ]
+  },
+  {
+    "path": "/poliscopic/",
+    "viewport": "1440",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "Civic records, made legible."
+      },
+      {
+        "level": 2,
+        "text": "An agenda is not a decision."
+      },
+      {
+        "level": 2,
+        "text": "Source first, summary second."
+      },
+      {
+        "level": 3,
+        "text": "Preserve the source"
+      },
+      {
+        "level": 3,
+        "text": "Find candidate actions"
+      },
+      {
+        "level": 3,
+        "text": "Verify every quote"
+      },
+      {
+        "level": 3,
+        "text": "Keep a human in the loop"
+      },
+      {
+        "level": 2,
+        "text": "One agenda, read end to end."
+      },
+      {
+        "level": 2,
+        "text": "Coverage was not the hard part."
+      },
+      {
+        "level": 2,
+        "text": "What the tool refuses to do."
+      }
+    ]
+  },
+  {
+    "path": "/orationmail/",
+    "viewport": "1440",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "Email, without the screen getting in the way."
+      },
+      {
+        "level": 2,
+        "text": "Read. Dictate. Correct. Review."
+      },
+      {
+        "level": 3,
+        "text": "Find and hear"
+      },
+      {
+        "level": 3,
+        "text": "Keep the words"
+      },
+      {
+        "level": 3,
+        "text": "Change one thing"
+      },
+      {
+        "level": 3,
+        "text": "Hear it before it goes"
+      },
+      {
+        "level": 2,
+        "text": "Useful before you ask. Never in charge."
+      },
+      {
+        "level": 2,
+        "text": "What has been exercised."
+      },
+      {
+        "level": 2,
+        "text": "The screen is not the only interface."
+      }
+    ]
+  },
+  {
+    "path": "/writing/",
+    "viewport": "1440",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "Notes from the bench."
+      },
+      {
+        "level": 2,
+        "text": "Inference systems"
+      },
+      {
+        "level": 3,
+        "text": "How a 45-second model can still be useful in a voice app"
+      },
+      {
+        "level": 3,
+        "text": "Inference speed is communication speed"
+      },
+      {
+        "level": 3,
+        "text": "Speculative decoding: when a draft actually helps"
+      },
+      {
+        "level": 3,
+        "text": "Operation fusion and macro-kernels: the win is in the boundary"
+      },
+      {
+        "level": 3,
+        "text": "Layer and expert placement: follow the state, not the diagram"
+      },
+      {
+        "level": 3,
+        "text": "Prefix caching beyond the KV cache"
+      },
+      {
+        "level": 3,
+        "text": "Thermal policy is a scheduler"
+      },
+      {
+        "level": 2,
+        "text": "Model studies"
+      },
+      {
+        "level": 3,
+        "text": "Kimi Linear 48B on a 24 GB Mac: the cache is the machine"
+      },
+      {
+        "level": 3,
+        "text": "Qwen3.8 Flash-Next on three phones: exactness first"
+      },
+      {
+        "level": 3,
+        "text": "Inkling 2 Mini on four phones: the cost of a token"
+      },
+      {
+        "level": 3,
+        "text": "Qwen4-35B-A3B on four phones: capability and its limits"
+      },
+      {
+        "level": 2,
+        "text": "Civic software"
+      },
+      {
+        "level": 3,
+        "text": "When a page looks more complete than it is"
+      },
+      {
+        "level": 3,
+        "text": "How do you verify a newsletter that synthesizes the week?"
+      },
+      {
+        "level": 3,
+        "text": "The 5 a.m. newsletter that kept timing out"
+      },
+      {
+        "level": 2,
+        "text": "Platforms"
+      },
+      {
+        "level": 3,
+        "text": "What should an accelerator agree with?"
+      },
+      {
+        "level": 3,
+        "text": "How a 20 ms pause changes a GPU benchmark"
+      },
+      {
+        "level": 3,
+        "text": "Hexagon and Adreno: what the accelerator paths actually bought"
+      },
+      {
+        "level": 3,
+        "text": "Mainline Linux 7.2 on a OnePlus 12: a bring-up log"
+      }
+    ]
+  },
+  {
+    "path": "/writing/speculative-decoding-when-drafts-help/",
+    "viewport": "1440",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "Speculative decoding: when a draft actually helps"
+      },
+      {
+        "level": 2,
+        "text": "Two different experiments"
+      },
+      {
+        "level": 2,
+        "text": "What production drafting did"
+      },
+      {
+        "level": 2,
+        "text": "The question to ask before enabling it"
+      },
+      {
+        "level": 2,
+        "text": "What would make the next test useful"
+      },
+      {
+        "level": 2,
+        "text": "Sources & notes"
+      }
+    ]
+  },
+  {
+    "path": "/writing/inkling-2-mini-on-four-phones/",
+    "viewport": "1440",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "Inkling 2 Mini on four phones: the cost of a token"
+      },
+      {
+        "level": 2,
+        "text": "Inkling 2 Mini"
+      },
+      {
+        "level": 2,
+        "text": "Background: why this model"
+      },
+      {
+        "level": 2,
+        "text": "What we tested"
+      },
+      {
+        "level": 2,
+        "text": "Shared depth views: the biggest clean win"
+      },
+      {
+        "level": 2,
+        "text": "The handoff that remained"
+      },
+      {
+        "level": 2,
+        "text": "Speculative decoding: the verifier is not the request"
+      },
+      {
+        "level": 2,
+        "text": "Prefix reuse: break-even on the second request"
+      },
+      {
+        "level": 2,
+        "text": "What the study establishes"
+      },
+      {
+        "level": 2,
+        "text": "Sources & notes"
+      }
+    ]
+  },
+  {
+    "path": "/writing/how-a-45-second-model-can-still-be-useful/",
+    "viewport": "1440",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "How a 45-second model can still be useful in a voice app"
+      },
+      {
+        "level": 2,
+        "text": "Two clocks"
+      },
+      {
+        "level": 2,
+        "text": "What the foreground cannot wait for"
+      },
+      {
+        "level": 2,
+        "text": "How to make the slow path useful"
+      },
+      {
+        "level": 2,
+        "text": "What the pilot established"
+      },
+      {
+        "level": 2,
+        "text": "Sources & notes"
+      }
+    ]
+  },
+  {
+    "path": "/writing/the-5-am-newsletter-that-kept-timing-out/",
+    "viewport": "1440",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "The 5 a.m. newsletter that kept timing out"
+      },
+      {
+        "level": 2,
+        "text": "Three generations of the same pipeline"
+      },
+      {
+        "level": 2,
+        "text": "The extra call"
+      },
+      {
+        "level": 2,
+        "text": "What replaced the loop"
+      },
+      {
+        "level": 2,
+        "text": "What two clean runs establish"
+      },
+      {
+        "level": 2,
+        "text": "The design rule that came out of it"
+      },
+      {
+        "level": 2,
+        "text": "Sources & notes"
+      }
+    ]
+  },
+  {
+    "path": "/writing/how-do-you-verify-a-newsletter-that-synthesizes-the-week/",
+    "viewport": "1440",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "How do you verify a newsletter that synthesizes the week?"
+      },
+      {
+        "level": 2,
+        "text": "What changed in the first section"
+      },
+      {
+        "level": 2,
+        "text": "Anchoring is what makes a synthesis checkable"
+      },
+      {
+        "level": 2,
+        "text": "The replay that gave the design its stakes"
+      },
+      {
+        "level": 2,
+        "text": "Why this is a better story than a score"
+      },
+      {
+        "level": 2,
+        "text": "What is still open"
+      },
+      {
+        "level": 2,
+        "text": "Sources & notes"
+      }
+    ]
+  },
+  {
+    "path": "/writing/when-a-page-looks-more-complete-than-it-is/",
+    "viewport": "1440",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "When a page looks more complete than it is"
+      },
+      {
+        "level": 2,
+        "text": "Two settings that are usually confused"
+      },
+      {
+        "level": 2,
+        "text": "Experiment one: sometimes the PDF already has the answer"
+      },
+      {
+        "level": 2,
+        "text": "Experiment two: different models rescued different pages"
+      },
+      {
+        "level": 2,
+        "text": "Experiment three: routing, not replacement"
+      },
+      {
+        "level": 2,
+        "text": "What the record has to carry"
+      },
+      {
+        "level": 2,
+        "text": "What would change the answer"
+      },
+      {
+        "level": 2,
+        "text": "Sources & notes"
+      }
+    ]
+  },
+  {
+    "path": "/writing/inference-speed-is-communication-speed/",
+    "viewport": "1440",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "Inference speed is communication speed"
+      },
+      {
+        "level": 2,
+        "text": "Wi-Fi first"
+      },
+      {
+        "level": 2,
+        "text": "USB, then Ethernet"
+      },
+      {
+        "level": 2,
+        "text": "The biggest win was deleting messages"
+      },
+      {
+        "level": 2,
+        "text": "A wait can be the producer"
+      },
+      {
+        "level": 2,
+        "text": "Caching is communication with storage"
+      },
+      {
+        "level": 2,
+        "text": "What to measure"
+      },
+      {
+        "level": 2,
+        "text": "Sources & notes"
+      }
+    ]
+  },
+  {
+    "path": "/writing/what-should-an-accelerator-agree-with/",
+    "viewport": "1440",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "What should an accelerator agree with?"
+      },
+      {
+        "level": 2,
+        "text": "The reference we built"
+      },
+      {
+        "level": 2,
+        "text": "What the numbers say"
+      },
+      {
+        "level": 2,
+        "text": "The target moved more than the accelerator"
+      },
+      {
+        "level": 2,
+        "text": "What a parity test should state"
+      },
+      {
+        "level": 2,
+        "text": "The request result"
+      },
+      {
+        "level": 2,
+        "text": "Sources & notes"
+      }
+    ]
+  },
+  {
+    "path": "/writing/how-a-20-ms-pause-changes-a-gpu-benchmark/",
+    "viewport": "1440",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "How a 20 ms pause changes a GPU benchmark"
+      },
+      {
+        "level": 2,
+        "text": "The clock follows the loop"
+      },
+      {
+        "level": 2,
+        "text": "The full block still favored ARM"
+      },
+      {
+        "level": 2,
+        "text": "What a GPU benchmark should report"
+      },
+      {
+        "level": 2,
+        "text": "Sources & notes"
+      }
+    ]
+  },
+  {
+    "path": "/writing/hexagon-and-adreno-accelerator-paths/",
+    "viewport": "1440",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "Hexagon and Adreno: what the accelerator paths actually bought"
+      },
+      {
+        "level": 2,
+        "text": "Inkling 2 Mini"
+      },
+      {
+        "level": 2,
+        "text": "Qwen4-35B-A3B"
+      },
+      {
+        "level": 2,
+        "text": "Adreno: packed-dot and two reductions"
+      },
+      {
+        "level": 2,
+        "text": "Hexagon: HMX rounding and the speed gate"
+      },
+      {
+        "level": 2,
+        "text": "Qwen4: the tested path was the CPU"
+      },
+      {
+        "level": 2,
+        "text": "The HTP exactness gate"
+      },
+      {
+        "level": 2,
+        "text": "What shipped, what did not"
+      },
+      {
+        "level": 2,
+        "text": "Sources & notes"
+      }
+    ]
+  },
+  {
+    "path": "/writing/mainline-linux-7-2-on-a-oneplus-12/",
+    "viewport": "1440",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "Mainline Linux 7.2 on a OnePlus 12: a bring-up log"
+      },
+      {
+        "level": 2,
+        "text": "The first candidate"
+      },
+      {
+        "level": 2,
+        "text": "What actually came up"
+      },
+      {
+        "level": 2,
+        "text": "What is still firmware-owned"
+      },
+      {
+        "level": 2,
+        "text": "Why it is useful anyway"
+      },
+      {
+        "level": 2,
+        "text": "Next gates"
+      },
+      {
+        "level": 2,
+        "text": "Sources & notes"
+      }
+    ]
+  },
+  {
+    "path": "/about/",
+    "viewport": "1440",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "Research with a use in mind."
+      },
+      {
+        "level": 2,
+        "text": "Make the system legible."
+      },
+      {
+        "level": 2,
+        "text": "Three lines of work."
+      },
+      {
+        "level": 3,
+        "text": "Poliscopic"
+      },
+      {
+        "level": 3,
+        "text": "OrationMail"
+      },
+      {
+        "level": 3,
+        "text": "Distributed AI"
+      },
+      {
+        "level": 2,
+        "text": "Two small-business sites."
+      },
+      {
+        "level": 3,
+        "text": "Yoli's Clean and Tidy"
+      },
+      {
+        "level": 3,
+        "text": "Noemi Parrales Beauty Studio"
+      },
+      {
+        "level": 2,
+        "text": "A quiet static site."
+      }
+    ]
+  },
+  {
+    "path": "/404.html",
+    "viewport": "1440",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "That page is not here."
+      }
+    ]
+  },
+  {
+    "path": "/",
+    "viewport": "390",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "Peter MainsResearch &Projects"
+      },
+      {
+        "level": 2,
+        "text": "Start with the question that brought you here."
+      },
+      {
+        "level": 3,
+        "text": "Poliscopic"
+      },
+      {
+        "level": 3,
+        "text": "OrationMail"
+      },
+      {
+        "level": 3,
+        "text": "Distributed AI"
+      },
+      {
+        "level": 2,
+        "text": "Notes from the bench."
+      },
+      {
+        "level": 2,
+        "text": "The same question, four different machines."
+      },
+      {
+        "level": 3,
+        "text": "Kimi Linear 48B"
+      },
+      {
+        "level": 3,
+        "text": "Qwen3.8 Flash-Next"
+      },
+      {
+        "level": 3,
+        "text": "Inkling 2 Mini"
+      },
+      {
+        "level": 3,
+        "text": "Qwen4-35B-A3B"
+      },
+      {
+        "level": 2,
+        "text": "Small sites, clearly built."
+      },
+      {
+        "level": 3,
+        "text": "Yoli's Clean and Tidy"
+      },
+      {
+        "level": 3,
+        "text": "Noemi Parrales Beauty Studio"
+      },
+      {
+        "level": 2,
+        "text": "Research with a use in mind."
+      }
+    ]
+  },
+  {
+    "path": "/research/",
+    "viewport": "390",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "Small models, real devices, honest measurements."
+      },
+      {
+        "level": 2,
+        "text": "Measure the request, not the diagram."
+      },
+      {
+        "level": 2,
+        "text": "Four models, four testbeds."
+      },
+      {
+        "level": 3,
+        "text": "Kimi Linear 48B"
+      },
+      {
+        "level": 3,
+        "text": "Qwen3.8 Flash-Next"
+      },
+      {
+        "level": 3,
+        "text": "Inkling 2 Mini"
+      },
+      {
+        "level": 3,
+        "text": "Qwen4-35B-A3B"
+      },
+      {
+        "level": 2,
+        "text": "What the measurements are allowed to say."
+      },
+      {
+        "level": 3,
+        "text": "Block replay ≠ full request"
+      },
+      {
+        "level": 3,
+        "text": "Observed ≠ target"
+      },
+      {
+        "level": 3,
+        "text": "Historical control ≠ matched measurement"
+      },
+      {
+        "level": 3,
+        "text": "RPC wait can hide a blocked worker"
+      },
+      {
+        "level": 2,
+        "text": "Five places the time goes."
+      },
+      {
+        "level": 2,
+        "text": "Platform notes"
+      },
+      {
+        "level": 3,
+        "text": "What should an accelerator agree with?"
+      },
+      {
+        "level": 3,
+        "text": "How a 20 ms pause changes a GPU benchmark"
+      },
+      {
+        "level": 3,
+        "text": "Hexagon and Adreno: what the accelerator paths actually bought"
+      },
+      {
+        "level": 3,
+        "text": "Mainline Linux 7.2 on a OnePlus 12: a bring-up log"
+      }
+    ]
+  },
+  {
+    "path": "/poliscopic/",
+    "viewport": "390",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "Civic records, made legible."
+      },
+      {
+        "level": 2,
+        "text": "An agenda is not a decision."
+      },
+      {
+        "level": 2,
+        "text": "Source first, summary second."
+      },
+      {
+        "level": 3,
+        "text": "Preserve the source"
+      },
+      {
+        "level": 3,
+        "text": "Find candidate actions"
+      },
+      {
+        "level": 3,
+        "text": "Verify every quote"
+      },
+      {
+        "level": 3,
+        "text": "Keep a human in the loop"
+      },
+      {
+        "level": 2,
+        "text": "One agenda, read end to end."
+      },
+      {
+        "level": 2,
+        "text": "Coverage was not the hard part."
+      },
+      {
+        "level": 2,
+        "text": "What the tool refuses to do."
+      }
+    ]
+  },
+  {
+    "path": "/orationmail/",
+    "viewport": "390",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "Email, without the screen getting in the way."
+      },
+      {
+        "level": 2,
+        "text": "Read. Dictate. Correct. Review."
+      },
+      {
+        "level": 3,
+        "text": "Find and hear"
+      },
+      {
+        "level": 3,
+        "text": "Keep the words"
+      },
+      {
+        "level": 3,
+        "text": "Change one thing"
+      },
+      {
+        "level": 3,
+        "text": "Hear it before it goes"
+      },
+      {
+        "level": 2,
+        "text": "Useful before you ask. Never in charge."
+      },
+      {
+        "level": 2,
+        "text": "What has been exercised."
+      },
+      {
+        "level": 2,
+        "text": "The screen is not the only interface."
+      }
+    ]
+  },
+  {
+    "path": "/writing/",
+    "viewport": "390",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "Notes from the bench."
+      },
+      {
+        "level": 2,
+        "text": "Inference systems"
+      },
+      {
+        "level": 3,
+        "text": "How a 45-second model can still be useful in a voice app"
+      },
+      {
+        "level": 3,
+        "text": "Inference speed is communication speed"
+      },
+      {
+        "level": 3,
+        "text": "Speculative decoding: when a draft actually helps"
+      },
+      {
+        "level": 3,
+        "text": "Operation fusion and macro-kernels: the win is in the boundary"
+      },
+      {
+        "level": 3,
+        "text": "Layer and expert placement: follow the state, not the diagram"
+      },
+      {
+        "level": 3,
+        "text": "Prefix caching beyond the KV cache"
+      },
+      {
+        "level": 3,
+        "text": "Thermal policy is a scheduler"
+      },
+      {
+        "level": 2,
+        "text": "Model studies"
+      },
+      {
+        "level": 3,
+        "text": "Kimi Linear 48B on a 24 GB Mac: the cache is the machine"
+      },
+      {
+        "level": 3,
+        "text": "Qwen3.8 Flash-Next on three phones: exactness first"
+      },
+      {
+        "level": 3,
+        "text": "Inkling 2 Mini on four phones: the cost of a token"
+      },
+      {
+        "level": 3,
+        "text": "Qwen4-35B-A3B on four phones: capability and its limits"
+      },
+      {
+        "level": 2,
+        "text": "Civic software"
+      },
+      {
+        "level": 3,
+        "text": "When a page looks more complete than it is"
+      },
+      {
+        "level": 3,
+        "text": "How do you verify a newsletter that synthesizes the week?"
+      },
+      {
+        "level": 3,
+        "text": "The 5 a.m. newsletter that kept timing out"
+      },
+      {
+        "level": 2,
+        "text": "Platforms"
+      },
+      {
+        "level": 3,
+        "text": "What should an accelerator agree with?"
+      },
+      {
+        "level": 3,
+        "text": "How a 20 ms pause changes a GPU benchmark"
+      },
+      {
+        "level": 3,
+        "text": "Hexagon and Adreno: what the accelerator paths actually bought"
+      },
+      {
+        "level": 3,
+        "text": "Mainline Linux 7.2 on a OnePlus 12: a bring-up log"
+      }
+    ]
+  },
+  {
+    "path": "/writing/speculative-decoding-when-drafts-help/",
+    "viewport": "390",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "Speculative decoding: when a draft actually helps"
+      },
+      {
+        "level": 2,
+        "text": "Two different experiments"
+      },
+      {
+        "level": 2,
+        "text": "What production drafting did"
+      },
+      {
+        "level": 2,
+        "text": "The question to ask before enabling it"
+      },
+      {
+        "level": 2,
+        "text": "What would make the next test useful"
+      },
+      {
+        "level": 2,
+        "text": "Sources & notes"
+      }
+    ]
+  },
+  {
+    "path": "/writing/inkling-2-mini-on-four-phones/",
+    "viewport": "390",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "Inkling 2 Mini on four phones: the cost of a token"
+      },
+      {
+        "level": 2,
+        "text": "Inkling 2 Mini"
+      },
+      {
+        "level": 2,
+        "text": "Background: why this model"
+      },
+      {
+        "level": 2,
+        "text": "What we tested"
+      },
+      {
+        "level": 2,
+        "text": "Shared depth views: the biggest clean win"
+      },
+      {
+        "level": 2,
+        "text": "The handoff that remained"
+      },
+      {
+        "level": 2,
+        "text": "Speculative decoding: the verifier is not the request"
+      },
+      {
+        "level": 2,
+        "text": "Prefix reuse: break-even on the second request"
+      },
+      {
+        "level": 2,
+        "text": "What the study establishes"
+      },
+      {
+        "level": 2,
+        "text": "Sources & notes"
+      }
+    ]
+  },
+  {
+    "path": "/writing/how-a-45-second-model-can-still-be-useful/",
+    "viewport": "390",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "How a 45-second model can still be useful in a voice app"
+      },
+      {
+        "level": 2,
+        "text": "Two clocks"
+      },
+      {
+        "level": 2,
+        "text": "What the foreground cannot wait for"
+      },
+      {
+        "level": 2,
+        "text": "How to make the slow path useful"
+      },
+      {
+        "level": 2,
+        "text": "What the pilot established"
+      },
+      {
+        "level": 2,
+        "text": "Sources & notes"
+      }
+    ]
+  },
+  {
+    "path": "/writing/the-5-am-newsletter-that-kept-timing-out/",
+    "viewport": "390",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "The 5 a.m. newsletter that kept timing out"
+      },
+      {
+        "level": 2,
+        "text": "Three generations of the same pipeline"
+      },
+      {
+        "level": 2,
+        "text": "The extra call"
+      },
+      {
+        "level": 2,
+        "text": "What replaced the loop"
+      },
+      {
+        "level": 2,
+        "text": "What two clean runs establish"
+      },
+      {
+        "level": 2,
+        "text": "The design rule that came out of it"
+      },
+      {
+        "level": 2,
+        "text": "Sources & notes"
+      }
+    ]
+  },
+  {
+    "path": "/writing/how-do-you-verify-a-newsletter-that-synthesizes-the-week/",
+    "viewport": "390",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "How do you verify a newsletter that synthesizes the week?"
+      },
+      {
+        "level": 2,
+        "text": "What changed in the first section"
+      },
+      {
+        "level": 2,
+        "text": "Anchoring is what makes a synthesis checkable"
+      },
+      {
+        "level": 2,
+        "text": "The replay that gave the design its stakes"
+      },
+      {
+        "level": 2,
+        "text": "Why this is a better story than a score"
+      },
+      {
+        "level": 2,
+        "text": "What is still open"
+      },
+      {
+        "level": 2,
+        "text": "Sources & notes"
+      }
+    ]
+  },
+  {
+    "path": "/writing/when-a-page-looks-more-complete-than-it-is/",
+    "viewport": "390",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "When a page looks more complete than it is"
+      },
+      {
+        "level": 2,
+        "text": "Two settings that are usually confused"
+      },
+      {
+        "level": 2,
+        "text": "Experiment one: sometimes the PDF already has the answer"
+      },
+      {
+        "level": 2,
+        "text": "Experiment two: different models rescued different pages"
+      },
+      {
+        "level": 2,
+        "text": "Experiment three: routing, not replacement"
+      },
+      {
+        "level": 2,
+        "text": "What the record has to carry"
+      },
+      {
+        "level": 2,
+        "text": "What would change the answer"
+      },
+      {
+        "level": 2,
+        "text": "Sources & notes"
+      }
+    ]
+  },
+  {
+    "path": "/writing/inference-speed-is-communication-speed/",
+    "viewport": "390",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "Inference speed is communication speed"
+      },
+      {
+        "level": 2,
+        "text": "Wi-Fi first"
+      },
+      {
+        "level": 2,
+        "text": "USB, then Ethernet"
+      },
+      {
+        "level": 2,
+        "text": "The biggest win was deleting messages"
+      },
+      {
+        "level": 2,
+        "text": "A wait can be the producer"
+      },
+      {
+        "level": 2,
+        "text": "Caching is communication with storage"
+      },
+      {
+        "level": 2,
+        "text": "What to measure"
+      },
+      {
+        "level": 2,
+        "text": "Sources & notes"
+      }
+    ]
+  },
+  {
+    "path": "/writing/what-should-an-accelerator-agree-with/",
+    "viewport": "390",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "What should an accelerator agree with?"
+      },
+      {
+        "level": 2,
+        "text": "The reference we built"
+      },
+      {
+        "level": 2,
+        "text": "What the numbers say"
+      },
+      {
+        "level": 2,
+        "text": "The target moved more than the accelerator"
+      },
+      {
+        "level": 2,
+        "text": "What a parity test should state"
+      },
+      {
+        "level": 2,
+        "text": "The request result"
+      },
+      {
+        "level": 2,
+        "text": "Sources & notes"
+      }
+    ]
+  },
+  {
+    "path": "/writing/how-a-20-ms-pause-changes-a-gpu-benchmark/",
+    "viewport": "390",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "How a 20 ms pause changes a GPU benchmark"
+      },
+      {
+        "level": 2,
+        "text": "The clock follows the loop"
+      },
+      {
+        "level": 2,
+        "text": "The full block still favored ARM"
+      },
+      {
+        "level": 2,
+        "text": "What a GPU benchmark should report"
+      },
+      {
+        "level": 2,
+        "text": "Sources & notes"
+      }
+    ]
+  },
+  {
+    "path": "/writing/hexagon-and-adreno-accelerator-paths/",
+    "viewport": "390",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "Hexagon and Adreno: what the accelerator paths actually bought"
+      },
+      {
+        "level": 2,
+        "text": "Inkling 2 Mini"
+      },
+      {
+        "level": 2,
+        "text": "Qwen4-35B-A3B"
+      },
+      {
+        "level": 2,
+        "text": "Adreno: packed-dot and two reductions"
+      },
+      {
+        "level": 2,
+        "text": "Hexagon: HMX rounding and the speed gate"
+      },
+      {
+        "level": 2,
+        "text": "Qwen4: the tested path was the CPU"
+      },
+      {
+        "level": 2,
+        "text": "The HTP exactness gate"
+      },
+      {
+        "level": 2,
+        "text": "What shipped, what did not"
+      },
+      {
+        "level": 2,
+        "text": "Sources & notes"
+      }
+    ]
+  },
+  {
+    "path": "/writing/mainline-linux-7-2-on-a-oneplus-12/",
+    "viewport": "390",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "Mainline Linux 7.2 on a OnePlus 12: a bring-up log"
+      },
+      {
+        "level": 2,
+        "text": "The first candidate"
+      },
+      {
+        "level": 2,
+        "text": "What actually came up"
+      },
+      {
+        "level": 2,
+        "text": "What is still firmware-owned"
+      },
+      {
+        "level": 2,
+        "text": "Why it is useful anyway"
+      },
+      {
+        "level": 2,
+        "text": "Next gates"
+      },
+      {
+        "level": 2,
+        "text": "Sources & notes"
+      }
+    ]
+  },
+  {
+    "path": "/about/",
+    "viewport": "390",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "Research with a use in mind."
+      },
+      {
+        "level": 2,
+        "text": "Make the system legible."
+      },
+      {
+        "level": 2,
+        "text": "Three lines of work."
+      },
+      {
+        "level": 3,
+        "text": "Poliscopic"
+      },
+      {
+        "level": 3,
+        "text": "OrationMail"
+      },
+      {
+        "level": 3,
+        "text": "Distributed AI"
+      },
+      {
+        "level": 2,
+        "text": "Two small-business sites."
+      },
+      {
+        "level": 3,
+        "text": "Yoli's Clean and Tidy"
+      },
+      {
+        "level": 3,
+        "text": "Noemi Parrales Beauty Studio"
+      },
+      {
+        "level": 2,
+        "text": "A quiet static site."
+      }
+    ]
+  },
+  {
+    "path": "/404.html",
+    "viewport": "390",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "That page is not here."
+      }
+    ]
+  }
+]

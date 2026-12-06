@@ -1,0 +1,9 @@
+1. Visual palette and typography
+Palette: warm off-white (#FAF8F4) background, ink near-black (#1C1B19) for text, one restrained accent — deep teal (#0E5E5A) used sparingly for links, active states, and small markers. Secondary muted gray (#6E6A63) for metadata. No gradients, no shadows, no decorative color blocks.
+Type: a serif for display and headlines (e.g., Source Serif, Charter, or Freight-style), a clean humanist sans for body and UI (e.g., Inter, Source Sans), and a mono for code, dates, and labels (e.g., IBM Plex Mono). Generous line-height (1.6–1.75), measure around 62–68 characters, clear hierarchy via size and weight rather than color.
+
+2. Homepage composition
+Quiet editorial layout. Top: a small wordmark and a single-line identity statement ("Research on local government, voice-first tools, and distributed AI"). Below: a short, human intro paragraph, then three large, quietly separated sections — Poliscopic, OrationMail, Distributed AI — each with a one-line description, a few concrete details (what it is, what it does, status), and a text link. Secondary row: two small-business examples as compact text cards. Bottom: blog teaser with the latest two or three drafts, each dated and titled. No hero image, no stats, no badges.
+
+3. Mobile reading order
+Identity

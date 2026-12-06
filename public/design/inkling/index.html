@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Inkling design experiment · Peter Mains</title>
+<style>
+  :root { --paper:#f6f2e9; --ink:#191a17; --muted:#68685e; --rule:#d5cebe; --rust:#8c4a31; --surface:#fffdf8; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:clamp(1.2rem,4vw,3rem); background:var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.6; }
+  h1,h2 { font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; font-weight:500; letter-spacing:-.02em; line-height:1.05; }
+  h1 { max-width:18ch; margin:.4rem 0 1rem; font-size:clamp(2.2rem,5vw,4rem); }
+  h2 { margin:0 0 .6rem; font-size:1.35rem; }
+  p { max-width:70ch; }
+  a { color:var(--rust); }
+  .eyebrow { color:var(--rust); font-family:"SFMono-Regular",Consolas,monospace; font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; }
+  .links { display:flex; flex-wrap:wrap; gap:.6rem 1.2rem; margin:1.5rem 0 2rem; }
+  .links a { display:inline-flex; align-items:center; min-height:44px; font-weight:650; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  .panel { border:1px solid var(--rule); background:var(--surface); }
+  .panel__head { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; padding:.8rem 1rem; border-bottom:1px solid var(--rule); }
+  .panel__head span { color:var(--muted); font-family:"SFMono-Regular",Consolas,monospace; font-size:.62rem; letter-spacing:.06em; text-transform:uppercase; }
+  iframe { display:block; width:100%; height:720px; border:0; background:#fff; }
+  .notes { margin-top:2rem; padding-top:1.2rem; border-top:2px solid var(--ink); }
+  .notes ul { max-width:75ch; padding-left:1.2rem; }
+  .notes li + li { margin-top:.45rem; }
+  @media (max-width:900px) { .grid { grid-template-columns:1fr; } iframe { height:620px; } }
+</style>
+</head>
+<body>
+  <p class="eyebrow">Design experiment · Inkling 2 Mini</p>
+  <h1>Same brief, two renderings.</h1>
+  <p>
+    Left: the reconstructed original from Inkling's capped outputs. Right: the
+    repaired variant. Both are static fragments, not the full site. The full
+    findings are recorded in the local experiment notes.
+  </p>
+  <div class="links">
+    <a href="original.html">Open original in a tab</a>
+    <a href="edited.html">Open repaired variant in a tab</a>
+    <a href="/">Return to the main preview</a>
+  </div>
+  <div class="grid">
+    <section class="panel">
+      <div class="panel__head"><h2>Original</h2><span>reconstructed</span></div>
+      <iframe src="original.html" title="Reconstructed Inkling original"></iframe>
+    </section>
+    <section class="panel">
+      <div class="panel__head"><h2>Repaired</h2><span>labelled edits</span></div>
+      <iframe src="edited.html" title="Repaired Inkling variant"></iframe>
+    </section>
+  </div>
+  <section class="notes">
+    <h2>What changed</h2>
+    <ul>
+      <li>Both Inkling runs hit their output caps: 700 tokens stopped mid-CSS, 450 tokens stopped mid-third card. The original is a labelled reconstruction.</li>
+      <li>The repair adds a main landmark, a real skip target, visible card boundaries, a nav that fits at 390 px, and real link targets.</li>
+      <li>Both versions pass axe WCAG 2.2 AA at 1440 px and 390 px; the repair improves structure and mobile navigation.</li>
+      <li>The main site keeps the quiet editorial direction but uses a warmer rust palette, a stronger type scale, and the full writing and model-study structure.</li>
+    </ul>
+  </section>
+</body>
+</html>

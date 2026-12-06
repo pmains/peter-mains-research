@@ -1,0 +1,60 @@
+{
+  "route": {
+    "provider": "phone-civic",
+    "model": "phone-civic/inkling2-mini-civic",
+    "backend": "http://127.0.0.1:18111/v1/chat/completions",
+    "api": "openai-completions",
+    "contextWindow": 4096,
+    "thinking": "off",
+    "history": "fresh, one-shot"
+  },
+  "healthCheck": {
+    "request": "GET /v1/models",
+    "status": 200,
+    "note": "Civic endpoint health passed before the design runs."
+  },
+  "runs": [
+    {
+      "name": "direction",
+      "prompt": "prompt-01-direction.txt",
+      "max_tokens": 360,
+      "prompt_tokens": 225,
+      "completion_tokens": 360,
+      "total_tokens": 585,
+      "finish_reason": "length",
+      "wall_seconds": 230.3,
+      "result": "direction-01.txt",
+      "note": "Capped before the navigation model section."
+    },
+    {
+      "name": "hero-full",
+      "prompt": "prompt-02-hero.txt",
+      "max_tokens": 700,
+      "prompt_tokens": 288,
+      "completion_tokens": 700,
+      "total_tokens": 988,
+      "finish_reason": "length",
+      "wall_seconds": 294.44,
+      "result": "raw/hero-02.response.json",
+      "note": "Stopped mid-CSS at .subtitle; no body markup."
+    },
+    {
+      "name": "hero-recovery",
+      "prompt": "prompt-03-hero-recovery.txt",
+      "max_tokens": 450,
+      "prompt_tokens": 292,
+      "completion_tokens": 450,
+      "total_tokens": 742,
+      "finish_reason": "length",
+      "wall_seconds": 203.63,
+      "result": "raw/hero-03.response.json",
+      "note": "Smaller slice after the 700-token cap; stopped mid-third card, with no style block."
+    }
+  ],
+  "gatewayAttempt": {
+    "command": "openclaw capability model run --gateway --agent website-builder --model phone-civic/inkling2-mini-civic --thinking off --prompt-file prompt-01-direction.txt --json",
+    "result": "gateway timeout after 120000ms",
+    "wall_seconds": 121.38,
+    "note": "The request had been sent; no output was retained. The direct local backend was used next."
+  }
+}

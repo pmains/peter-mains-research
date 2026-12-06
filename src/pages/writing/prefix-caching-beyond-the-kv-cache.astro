@@ -1,0 +1,194 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import ProjectNote from "../../components/ProjectNote.astro";
+---
+
+<ArticleLayout
+  title="Prefix caching beyond the KV cache"
+  dek="A stable document and a changing question are the natural case for reuse. On hybrid models, the saved state is more than attention keys and values."
+  date="01 Dec 2026"
+  reading="7 min read"
+  kind="Inference note"
+  sources={[
+    { label: "Yang, Kautz, and Hatamizadeh, Gated Delta Networks: Improving Mamba2 with Delta Rule (2024)", href: "https://arxiv.org/abs/2412.06464" },
+    { label: "Kwon et al., Efficient Memory Management for Large Language Model Serving with PagedAttention (2023)", href: "https://arxiv.org/abs/2309.06180" },
+    { label: "vLLM, Automatic prefix caching", href: "https://docs.vllm.ai/en/latest/features/automatic_prefix_caching.html" },
+    { label: "vLLM, Prefix caching design", href: "https://docs.vllm.ai/en/latest/design/prefix_caching.html" },
+    { label: "llama.cpp server documentation", href: "https://github.com/ggml-org/llama.cpp" }
+  ]}
+  prev={{ href: "/writing/layer-and-expert-placement/", label: "Layer and expert placement" }}
+  next={{ href: "/writing/thermal-policy-is-a-scheduler/", label: "Thermal policy" }}
+>
+  <ProjectNote href="/writing/inkling-2-mini-on-four-phones/" linkText="Inkling 2 Mini study">
+    Inkling 2 Mini is a 26.4B mixture-of-experts model from Thinking Machines
+    Lab, tested on four OnePlus 11 phones. IQ4_NL and Q8_0 are four-bit and
+    eight-bit weight formats.
+  </ProjectNote>
+
+  <p>
+    Prefix caching is usually explained as reusing the KV cache for a shared
+    prompt. That is the common case, and it is already valuable: a system
+    prompt, a retrieved document, or a long instruction block does not need to
+    be prefilled again. But a hybrid model may carry more state than attention
+    keys and values. Saving only the KV cache can miss the recurrent
+    convolutions, the delta state, or other per-layer buffers that the next
+    token depends on.
+  </p>
+  <p>
+    In a model with a gated delta-rule layer, delta state is that layer's
+    fixed-size recurrent memory. A delta-rule layer is a linear-attention layer
+    that updates a matrix memory instead of keeping a growing KV table. At each token, the layer forms a prediction from the
+    current memory, compares it with the new value, and applies a correction
+    equal to the difference, scaled by a learned gate. That difference is the "delta." If a
+    prefix cache restores the attention KV but not this matrix, the layer's
+    history is inconsistent and the next token can diverge. Short convolution
+    buffers and other per-layer recurrent state need the same treatment.
+  </p>
+  <p>
+    Recurrent convolutions are the other common piece. A short depthwise
+    convolution runs across the token sequence and keeps a rolling buffer of
+    recent hidden states. The next token's convolution reads that buffer, so it
+    is state too: saving the KV cache without the convolution buffer gives the
+    layer a truncated history even if the attention side looks intact.
+  </p>
+  <p>
+    The local Inkling 2 Mini work treated the prefix as a complete sequence state. The
+    test was deliberately small: a 62-token document, a new question, and a
+    cold request as the control. The point was correctness and break-even, not
+    a production cache service.
+  </p>
+
+  <h2>The saved-prefix experiment</h2>
+  <p>
+    The server prefilled the document, saved the complete sequence state, and
+    restored it before evaluating the new question suffix. The restored request
+    evaluated 18 new prompt tokens out of 80, emitted the same four greedy
+    tokens as the cold request, and contained the expected answer. The
+    four-token continuation included extra text, so the probe verifies caching
+    and token parity rather than strict response formatting.
+  </p>
+
+  <figure tabindex="0">
+    <table>
+      <thead>
+        <tr>
+          <th>Request path</th>
+          <th>New prefill tokens</th>
+          <th>Reused tokens</th>
+          <th>First token</th>
+          <th>Completion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Cold</td><td>80</td><td>0</td><td>22.61 s</td><td>26.80 s</td></tr>
+        <tr><td>Restored prefix, request only</td><td>18</td><td>62</td><td>7.87 s</td><td>11.98 s</td></tr>
+        <tr><td>Restored prefix, including restore</td><td>18</td><td>62</td><td>8.00 s</td><td>12.11 s</td></tr>
+      </tbody>
+    </table>
+    <figcaption>
+      Eight-bit Q8_0 Inkling 2 Mini on the historical four-phone configuration, 2,048-token context, one slot. Priming took
+      17.15 s and the save took 1.08 s. These are one-run synthetic prefix
+      measurements.
+    </figcaption>
+  </figure>
+
+  <p>
+    The saved file was 37,463,388 bytes, including two automatic context
+    checkpoints. Restoring it added 0.13 s for this short prefix. The default
+    path then created two more automatic checkpoints inside the request, each
+    about 0.8–1.0 s. Disabling automatic checkpoints and pinning the prefix
+    reduced the snapshot to 16,027,688 bytes, about 57% smaller, with restore
+    times of 0.086 and 0.105 s.
+  </p>
+  <p>
+    A live resident prefix produced similar latency at this size: 8.34 s to
+    first token for the first question, 8.02 s for a changed question, against
+    21.89 s cold. The server restored a checkpoint at the 62-token boundary,
+    while active attention and convolution buffers stayed on their owner
+    phones.
+  </p>
+
+  <h2>Where the state lives</h2>
+  <p>
+    At context 2,048 and one slot, full-attention KV used 64 MiB,
+    sliding-window KV used 200 MiB, and recurrent state used 3.66 MiB. The four
+    workers owned approximately 33.46, 100.37, 100.37, and 33.46 MiB in layer
+    order. Those are preallocated backend buffers, not a promise that a
+    multi-document cache will fit.
+  </p>
+  <p>
+    This is the practical limit. A prefix cache is not free memory. It competes
+    with the live sequence, the scratch buffers, and the model weights. The
+    capacity for live prefixes depends on the room on each layer owner,
+    especially the two middle workers. A cache that fits on the coordinator but
+    not on the layer owner is not a cache.
+  </p>
+
+  <h2>Break-even on a real workflow</h2>
+  <p>
+    The <a href="/orationmail/">OrationMail</a> trial used two public prefixes: a 256-token selected-message
+    summary and a 64-token tone rewrite. Both were synthetic selections with
+    different dates, names, and details. The question was whether the saved
+    prefix paid for its prime and save cost on the second request.
+  </p>
+
+  <figure tabindex="0">
+    <table>
+      <thead>
+        <tr>
+          <th>Workflow</th>
+          <th>Uncached to first text</th>
+          <th>Restored to first text</th>
+          <th>Matched pair, uncached → restored</th>
+          <th>Prime and save</th>
+          <th>Net savings on two requests</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Selected-message summary</td><td>66.8–67.3 s</td><td>27.9–29.1 s</td><td>159.25 → 81.19 s</td><td>40.91 s</td><td>37.15 s</td></tr>
+        <tr><td>Requested tone rewrite</td><td>24.0–25.4 s</td><td>14.7–15.2 s</td><td>78.17 → 58.89 s</td><td>12.12 s</td><td>7.17 s</td></tr>
+      </tbody>
+    </table>
+    <figcaption>
+      Prefix reuse on the historical four-phone cluster. The table uses first-pair time-to-first-token (TTFT) and
+      the faster uncached pair for savings. Both snapshots reached measured
+      break-even on the second reuse.
+    </figcaption>
+  </figure>
+
+  <p>
+    The cached tokens came entirely from public instructions. The two synthetic
+    selections stayed isolated, and the exact-phrase guard rejected a rewrite
+    that changed “Please do not move the meeting” into “Please keep the meeting
+    as scheduled.” The cache restored the computation, not the authority to
+    send.
+  </p>
+
+  <h2>What a cache key has to include</h2>
+  <p>
+    A prefix is only reusable if the next request is really the same prefix.
+    The key should include the model, tokenizer, context and KV settings, the
+    exact rendered prefix tokens, the template, and the runtime's state
+    compatibility. If any of those change, the old snapshot is not a match.
+  </p>
+  <p>
+    The security boundary is separate. Public instructions can be shared.
+    Account content, message bodies, and session state should be scoped and
+    erased on expiry or logout. A cache hit must not cross accounts, and a
+    stale snapshot must not be restored after a policy change.
+  </p>
+
+  <h2>The honest result</h2>
+  <p>
+    A 62-token prefix produced a large first-token improvement on this
+    testbed: 22.61 s cold to 7.87 s restored. That is a useful result. It is
+    not a claim that every prefix is worth caching. The prime and save cost,
+    the snapshot size, the layer-owner memory, and the break-even reuse count
+    all have to be measured for the workflow.
+  </p>
+  <p>
+    The right default is conservative: cache public, stable prefixes first;
+    measure the second reuse; and keep account content out of shared entries.
+    The cache is a performance tool, not a permission model.
+  </p>
+</ArticleLayout>

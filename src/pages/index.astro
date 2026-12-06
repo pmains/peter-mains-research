@@ -1,0 +1,211 @@
+---
+import Base from "../layouts/Base.astro";
+import ModelCard from "../components/ModelCard.astro";
+import { posts } from "../data/posts";
+import { models } from "../data/models";
+
+const featuredSlugs = [
+  "how-a-45-second-model-can-still-be-useful",
+  "inference-speed-is-communication-speed",
+  "speculative-decoding-when-drafts-help",
+  "what-should-an-accelerator-agree-with",
+  "inkling-2-mini-on-four-phones",
+  "when-a-page-looks-more-complete-than-it-is",
+];
+
+const featured = featuredSlugs.flatMap((slug) => {
+  const post = posts.find((item) => item.slug === slug);
+  return post ? [post] : [];
+});
+---
+
+<Base
+  title="Peter Mains | Research & Projects"
+  description="Independent research and software: civic records, voice-first email, and local AI systems. Working preview."
+  page="home"
+>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="shell hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow">Independent research &amp; software</p>
+        <h1 id="hero-title">
+          <span class="hero__name">Peter Mains</span>
+          <span class="hero__title">Research &amp;<br />Projects</span>
+        </h1>
+        <p class="hero__lede lede">
+          I study how small, local AI systems can do useful work — and build
+          civic and communication tools that respect the people using them.
+        </p>
+      </div>
+
+      <aside class="hero__note" aria-label="Current work">
+        <p><strong>Currently</strong></p>
+        <ul class="hero__status">
+          <li>Poliscopic: a supervised agenda-action pilot for local government.</li>
+          <li>OrationMail: an eyes-free iPhone email prototype.</li>
+          <li>Four-model inference studies on phones and a 24 GB Mac.</li>
+          <li>Baldur: a mainline Linux 7.2 bring-up on a OnePlus 12.</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="paths-title">
+    <div class="shell">
+      <div class="section__head">
+        <p class="eyebrow">Three lines of work</p>
+        <h2 id="paths-title">Start with the question that brought you here.</h2>
+        <p>
+          Civic records, voice interfaces, and the machinery that makes local
+          inference possible. Each path is a working inquiry, not a finished
+          product.
+        </p>
+      </div>
+
+      <div class="paths">
+        <a class="path" href="/poliscopic/">
+          <span class="path__num">01 · Civic records</span>
+          <h3>Poliscopic</h3>
+          <p>
+            The public site is live at poliscopic.com. This line of work is the
+            agenda-action research pilot: separating what is proposed from what
+            was decided and grounding each record in checkable evidence.
+          </p>
+          <span class="path__foot">
+            <span>Live site · research pilot</span>
+            <span class="path__arrow" aria-hidden="true">→</span>
+          </span>
+        </a>
+
+        <a class="path" href="/orationmail/">
+          <span class="path__num">02 · Voice interfaces</span>
+          <h3>OrationMail</h3>
+          <p>
+            A voice-first iPhone email assistant. Read, dictate, correct, and
+            review — with background mailbox intelligence that stays out of the
+            way until it is asked.
+          </p>
+          <span class="path__foot">
+            <span>Private pilot</span>
+            <span class="path__arrow" aria-hidden="true">→</span>
+          </span>
+        </a>
+
+        <a class="path" href="/research/">
+          <span class="path__num">03 · Local inference</span>
+          <h3>Distributed AI</h3>
+          <p>
+            Speculative decoding, operation fusion, layer placement, prefix
+            reuse, and thermal policy — measured on real phones and a fanless
+            Mac.
+          </p>
+          <span class="path__foot">
+            <span>Ongoing studies</span>
+            <span class="path__arrow" aria-hidden="true">→</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--rule" aria-labelledby="writing-title">
+    <div class="shell">
+      <div class="section__head">
+        <p class="eyebrow">Selected writing</p>
+        <h2 id="writing-title">Notes from the bench.</h2>
+        <p>
+          Drafts on inference systems and model behavior. Measurements are
+          local, dated, and kept separate from targets.
+        </p>
+      </div>
+
+      <div class="writing-list">
+        {featured.map((post) => (
+          <a class="writing-row" href={`/writing/${post.slug}/`}>
+            <span class="writing-row__date">{post.displayDate}</span>
+            <span class="writing-row__title">{post.title}</span>
+            <span class="writing-row__kind">{post.kind}</span>
+          </a>
+        ))}
+      </div>
+
+      <p style="margin-block-start: 1.4rem;">
+        <a class="text-link" href="/writing/">All writing</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="models-title">
+    <div class="shell">
+      <div class="section__head">
+        <p class="eyebrow">Four model studies</p>
+        <h2 id="models-title">The same question, four different machines.</h2>
+        <p>
+          Publisher cards keep architecture, artifact, and platform attached to
+          each result. No single number travels without its testbed.
+        </p>
+      </div>
+
+      <div class="model-grid">
+        {models.map((model) => <ModelCard model={model} compact />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--rule" aria-labelledby="work-title">
+    <div class="shell">
+      <div class="section__head">
+        <p class="eyebrow">Web work</p>
+        <h2 id="work-title">Small sites, clearly built.</h2>
+        <p>
+          Two recent examples of practical web work, kept secondary to the
+          research.
+        </p>
+      </div>
+
+      <div class="work-grid">
+        <a class="work-card" href="https://yoliscleanandtidy.com/">
+          <span class="work-card__mark" aria-hidden="true">Y</span>
+          <h3>Yoli's Clean and Tidy</h3>
+          <p>
+            A house and office cleaning service in Mesa and the Phoenix East
+            Valley. The site organizes services, locations, and a free estimate
+            request around a simple local-business path.
+          </p>
+          <span class="work-card__url">yoliscleanandtidy.com ↗</span>
+        </a>
+
+        <a class="work-card" href="https://noemiparralesbeautystudio.com/">
+          <span class="work-card__mark" aria-hidden="true">N</span>
+          <h3>Noemi Parrales Beauty Studio</h3>
+          <p>
+            A Spanish-language site for a beauty studio in Castilla, Piura,
+            Peru. Services, a visual portfolio, and WhatsApp booking are
+            arranged around a personal, appointment-led practice.
+          </p>
+          <span class="work-card__url">noemiparralesbeautystudio.com ↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="about-title">
+    <div class="shell about-strip">
+      <div>
+        <p class="eyebrow">About</p>
+        <h2 id="about-title">Research with a use in mind.</h2>
+      </div>
+      <div class="about-strip__body">
+        <p>
+          Peter Mains builds tools for civic reporting, voice-first
+          communication, and local AI. The through-line is practical: make a
+          system legible enough that a person can check it, correct it, and
+          decide what happens next.
+        </p>
+        <p>
+          <a class="text-link" href="/about/">More about the work</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

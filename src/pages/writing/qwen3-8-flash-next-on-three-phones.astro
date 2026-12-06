@@ -1,0 +1,160 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import ModelCard from "../../components/ModelCard.astro";
+import ProjectNote from "../../components/ProjectNote.astro";
+import { models } from "../../data/models";
+---
+
+<ArticleLayout
+  title="Qwen3.8 Flash-Next on three phones: exactness first"
+  dek="A mapped-reader change can improve decode and still make the request slower. The Flash-Next campaign kept exact outputs as the gate and treated latency as a separate claim."
+  date="28 Nov 2026"
+  reading="8 min read"
+  kind="Model study"
+  sources={[
+    { label: "Qwen, Qwen3.8-Flash-Next model card", href: "https://huggingface.co/Qwen/Qwen3.8-Flash-Next" },
+    { label: "Qualcomm AI Engine Direct SDK", href: "https://www.qualcomm.com/developer/software/qualcomm-ai-engine-direct-sdk" },
+    { label: "Qualcomm AI Engine Direct documentation", href: "https://docs.qualcomm.com/bundle/publicresource/topics/80-63442-50/overview.html" },
+    { label: "Android Neural Networks API", href: "https://developer.android.com/ndk/guides/neuralnetworks" },
+    { label: "llama.cpp repository", href: "https://github.com/ggml-org/llama.cpp" }
+  ]}
+  prev={{ href: "/writing/kimi-linear-48b-on-a-24gb-mac/", label: "Kimi Linear 48B on a 24 GB Mac" }}
+  next={{ href: "/writing/inkling-2-mini-on-four-phones/", label: "Inkling 2 Mini on four phones" }}
+>
+  <ProjectNote href="/research/" linkText="Distributed AI research">
+    This three-phone campaign is part of the distributed AI research program;
+    the research page lists the other models and testbeds.
+  </ProjectNote>
+
+  <ModelCard model={models[1]} compact headingLevel={2} showLink={false} />
+
+  <p>
+    Flash-Next was a qualification campaign before it was a performance story.
+    The model ran across three OnePlus 11 phones using the Hexagon Tensor
+    Processor path, with exact native logits as the primary gate. A change that
+    improved a microbenchmark but altered the output was not a candidate. A
+    change that preserved the output but made the request slower was a
+    trade-off to state, not a win to celebrate.
+  </p>
+
+  <h2>Background: what the model is</h2>
+  <p>
+    Qwen3.8 Flash-Next is Qwen's experimental open-weight preview of the
+    architecture that will underpin Qwen4. It introduces hybrid attention with
+    Qwen Sparse Attention (block-level sparse attention), a gated residual (a
+    learned gate on the residual stream), and an n-gram embedding (a lookup-based
+    input feature). Before
+    Inkling 2 Mini, it was the default local model for this kind of work. That
+    is background, not a result from the three-phone campaign.
+  </p>
+
+  <h2>What we tested</h2>
+  <p>
+    The testbed was three phones connected through an Ethernet switch, with
+    authenticated SSH and remote procedure calls (RPC), and the native Hexagon Tensor Processor (HTP) path executing all 48 expert
+    layers across all three devices.
+    The campaign preserved original routing, reduction, and model weights. The
+    qualification rows were compared as raw native logits, not just generated
+    text. Thermal v4 and the 60/55 plus 40/35 °C charging safeguards stayed in
+    place.
+  </p>
+  <p>
+    This three-phone configuration is one lane of the current two-lane setup:
+    two three-phone semi-clusters share one device across five phones, so both
+    lanes can run at once. The campaign below is the three-phone lane, not a
+    five-phone aggregate.
+  </p>
+  <p>
+    Prefill is prompt processing; decode is token-by-token generation; TTFT is
+    the time to the first token. This is a different platform from the Mac study
+    and from the four-phone Inkling 2 Mini work. The numbers below are not
+    interchangeable with either.
+  </p>
+
+  <h2>What passed</h2>
+  <p>
+    The immutable-admission candidate completed a full hour of real requests
+    with 597 of 597 exact native raw-logit captures (the model's output scores before sampling), all three HTPs, and all 48
+    expert layers. Aggregate decode was 0.343 tokens/s and prefill was 0.812
+    tokens/s. The preceding hour had observed 0.274 decode and 0.629 prefill,
+    but the request mixture and cache history differed. The closer A/B/B/A
+    comparison (control, candidate, candidate, control) still had warming confounds, so the 25%/29% observation is not
+    a clean causal speedup.
+  </p>
+  <p>
+    A separate memory-mapped reader comparison (mmap) was cleaner on decode: +6.51% median
+    paired decoding tokens/s, with 22 of 24 wins and both blocks faster. It
+    also increased time to first token by 8.04% on the document workload, with
+    a worst observed paired time-to-first-token (TTFT) increase of 20.60%. The whole-request gain was
+    1.89%. The original-reader rollback remained available.
+  </p>
+
+  <figure tabindex="0">
+    <table>
+      <thead>
+        <tr>
+          <th>Workload</th>
+          <th>TTFT, original → mapped</th>
+          <th>Decode, original → mapped</th>
+          <th>Request, original → mapped</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Document</td><td>91.66 → 99.15 s</td><td>0.3766 → 0.3970 tok/s</td><td>141.57 → 147.38 s</td></tr>
+        <tr><td>Code</td><td>63.39 → 62.82 s</td><td>0.3702 → 0.3935 tok/s</td><td>117.12 → 114.50 s</td></tr>
+        <tr><td>Email</td><td>91.97 → 93.97 s</td><td>0.3835 → 0.4095 tok/s</td><td>165.98 → 163.10 s</td></tr>
+        <tr><td>Long</td><td>292.57 → 280.76 s</td><td>0.3783 → 0.4108 tok/s</td><td>608.65 → 571.26 s</td></tr>
+      </tbody>
+    </table>
+    <figcaption>
+      Per-loader medians from existing full-model data. These absolute medians
+      do not define a combined-context speedup.
+    </figcaption>
+  </figure>
+
+  <h2>What failed</h2>
+  <p>
+    The width-2 speculative path (two proposed tokens at a time) failed exact
+    native-output equivalence. The normalized root-mean-square error (NRMSE) was 0.03876, the maximum absolute error was 0.4426, and all
+    248,320 floats differed. The first observed greedy token was unchanged,
+    which is exactly why token-level checks are not enough. A later batched
+    continuation row failed with NRMSE 0.06350 and max absolute error 1.19929.
+  </p>
+  <p>
+    The failure blocked dependent width-4 and multi-token prediction (MTP) performance claims until the
+    first divergent native intermediate could be isolated. That is the correct
+    order. A speculative path that changes the arithmetic is not a faster
+    version of the same model; it is a different model with an unmeasured
+    quality difference.
+  </p>
+
+  <h2>What “interactive” means here</h2>
+  <p>
+    At 0.343 tokens/s, the model is not conversational. A 500-token answer
+    would take roughly 24 minutes of decode before prefill and queueing. The
+    campaign called the latency inadequate, and it was right to. The useful
+    result is the exactness qualification and the shape of the trade-offs, not
+    a claim that the phone cluster is ready for a chat product.
+  </p>
+  <p>
+    The cancellation path is part of that story. Decode-to-idle took 2.48 s and
+    prefill-to-idle took 34.85 s. A user who changes their mind should not wait
+    for a queued prefill to finish. An owned cancellation that leaves subsequent
+    requests exact is a product requirement, not an optimization.
+  </p>
+
+  <h2>Takeaway</h2>
+  <p>
+    Flash-Next shows why “faster” is a weak adjective for local inference. The
+    mapped reader was faster in decode and slower to first token. The
+    immutable-admission path preserved exactness and improved a sustained hour,
+    but the comparison had warming confounds. The width-2 path was faster on
+    paper and wrong on the logits.
+  </p>
+  <p>
+    The campaign's discipline is the contribution: exact outputs first, a
+    rollback for every change, and a separate claim for decode, TTFT, and the
+    whole request. That is slower to write up. It is also the only way to know
+    what the phone actually did.
+  </p>
+</ArticleLayout>

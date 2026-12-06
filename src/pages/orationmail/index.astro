@@ -1,0 +1,169 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+
+<Base
+  title="OrationMail"
+  description="A research view of OrationMail, a voice-first iPhone email assistant: read, dictate, correct, and review, with background mailbox intelligence."
+  page="orationmail"
+>
+  <section class="page-hero">
+    <div class="shell page-hero__grid">
+      <div>
+        <p class="eyebrow">OrationMail · Voice-first iPhone assistant</p>
+        <h1>Email, without the screen getting in the way.</h1>
+        <p class="page-hero__lede lede">
+          Ask about the inbox. Hear the answer. Dictate a reply. Correct one
+          detail. Hear the whole thing read back before anything is sent.
+          OrationMail is built for that loop, with the screen optional.
+        </p>
+        <div class="page-hero__actions">
+          <a class="button" href="https://orationmail.com/">Visit orationmail.com</a>
+          <a class="button button--quiet" href="#flow">See the flow</a>
+        </div>
+      </div>
+      <aside class="page-hero__aside">
+        <dl>
+          <dt>Product</dt><dd>Voice-first email for iPhone</dd>
+          <dt>Stage</dt><dd>Eyes-free mock pilot</dd>
+          <dt>Public site</dt><dd><a href="https://orationmail.com/">orationmail.com</a></dd>
+          <dt>Rule</dt><dd>Nothing sends without a fresh confirmation</dd>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="flow" aria-labelledby="flow-title">
+    <div class="shell">
+      <div class="section__head">
+        <p class="eyebrow">The loop</p>
+        <h2 id="flow-title">Read. Dictate. Correct. Review.</h2>
+        <p>
+          The interaction is deliberately narrow. Each step keeps the user's
+          words and the application's state visible to the next one.
+        </p>
+      </div>
+
+      <ol class="flow">
+        <li>
+          <span class="flow__step">01 · Read</span>
+          <h3>Find and hear</h3>
+          <p>Ask for the latest message from someone. If the sender is ambiguous, choose the address out loud. Interrupt a read or ask to hear it again.</p>
+        </li>
+        <li>
+          <span class="flow__step">02 · Dictate</span>
+          <h3>Keep the words</h3>
+          <p>Speak the reply. The dictated body is preserved verbatim unless a rewrite is explicitly requested. Local speech recognition keeps the loop usable without a cluster call.</p>
+        </li>
+        <li>
+          <span class="flow__step">03 · Correct</span>
+          <h3>Change one thing</h3>
+          <p>Replace a date, fix a name, try a different tone. An edit invalidates the old approval. If a phrase occurs twice, OrationMail asks which occurrence before touching the draft.</p>
+        </li>
+        <li>
+          <span class="flow__step">04 · Review</span>
+          <h3>Hear it before it goes</h3>
+          <p>Listen to the recipient, subject, and full body. Confirm once. A duplicate confirmation is suppressed, and a cancellation leaves Sent empty.</p>
+        </li>
+      </ol>
+
+      <div class="note">
+        <span class="note__label">Product boundary</span>
+        <p>
+          The public product page at <a href="https://orationmail.com/">orationmail.com</a>
+          is the canonical place for product details and support. This page is the research view:
+          what the voice loop is meant to do, what has been exercised, and what
+          remains a pilot.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--rule" aria-labelledby="background-title">
+    <div class="shell split">
+      <div>
+        <p class="eyebrow">Background intelligence</p>
+        <h2 id="background-title">Useful before you ask. Never in charge.</h2>
+      </div>
+      <div class="split__body">
+        <p>
+          A voice interface can answer quickly only if some work happens
+          earlier. OrationMail's background layer indexes mailbox evidence,
+          prepares scoped answers, and can run opt-in summaries or requested
+          rewrites when a local model is available.
+        </p>
+        <p>
+          The important word is <em>background</em>, not <em>autonomous</em>.
+          Background work may prepare a candidate answer or a draft. It cannot
+          send, forward, delete, or change a read flag. Those actions still pass
+          through the same account, message, revision, permission, and
+          confirmation checks as a typed request.
+        </p>
+        <ul>
+          <li><strong>Indexed answers:</strong> questions about bills, dates, and outstanding replies are scoped to source evidence and say when coverage is incomplete.</li>
+          <li><strong>Opt-in summaries:</strong> a selected message or thread can be summarized locally; the source and the draft remain attached for review.</li>
+          <li><strong>Requested rewrites:</strong> a tone change is a new draft, not an edit to the original. Names, dates, negations, and commitments are checked before the preview is offered.</li>
+          <li><strong>Foreground first:</strong> the ordinary read, dictate, correct, and review loop stays responsive when background work is busy or unavailable.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="status-title">
+    <div class="shell">
+      <div class="section__head">
+        <p class="eyebrow">Pilot status</p>
+        <h2 id="status-title">What has been exercised.</h2>
+        <p>
+          The evidence is from an isolated mock mailbox, synthetic recordings,
+          and a simulator. That is enough to test the loop; it is not a general
+          availability claim.
+        </p>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat">
+          <span class="stat__value">54/56</span>
+          <span class="stat__label">Guided-route checks in the archived diagnostic, versus 32/56 for the existing control</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value">1.24 s</span>
+          <span class="stat__label">Local automatic speech recognition (ASR) for the recorded dictated-reply clip on the test host</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value">5.32 ms</span>
+          <span class="stat__label">Median app-handler latency in the isolated indexed-answer pass</span>
+        </div>
+      </div>
+
+      <div class="split">
+        <div>
+          <p class="eyebrow">Still open</p>
+          <h2>The screen is not the only interface.</h2>
+        </div>
+        <div class="split__body">
+          <p>
+            The mock loop has been exercised through authenticated HTTP and
+            WebSocket sessions, including sender disambiguation, interruption,
+            repeat, a literal dictated body, a date correction, a fresh
+            preview, cancellation, and duplicate suppression. The iOS client
+            has passed ordered delivery, reconnect, and expired-session checks
+            in a simulator.
+          </p>
+          <p>
+            Physical-device microphone input, acoustic playback, VoiceOver
+            focus order, Dynamic Type, and the full eyes-free acceptance script
+            remain open. Those are the gates before calling the pilot usable,
+            not details to add after launch.
+          </p>
+          <p>
+            The research notes also separate a correct-sounding response from a
+            correct state change. A reply that reads well but targets the wrong
+            account, or a confirmation that arrives after the draft changed,
+            is a failure even if the audio sounds right.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

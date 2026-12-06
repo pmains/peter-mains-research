@@ -1,0 +1,218 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+
+<Base
+  title="Poliscopic"
+  description="Poliscopic is live at poliscopic.com. This research view covers the agenda-action pilot: sourcing local-government actions, separating proposed from decided, and grounding records in checkable evidence."
+  page="poliscopic"
+>
+  <section class="page-hero">
+    <div class="shell page-hero__grid">
+      <div>
+        <p class="eyebrow">Poliscopic · Live site + research pilot</p>
+        <h1>Civic records, made legible.</h1>
+        <p class="page-hero__lede lede">
+          Poliscopic is live at poliscopic.com, covering Arizona government
+          meetings, agendas, and development. This page is the research view: a
+          supervised pilot for finding agenda actions, quoting the evidence, and
+          keeping what is proposed separate from what was decided.
+        </p>
+        <div class="page-hero__actions">
+          <a class="button" href="https://poliscopic.com/">Visit poliscopic.com</a>
+          <a class="button button--quiet" href="#pilot">See the research pilot</a>
+        </div>
+        <p style="margin-block-start: 1rem;">
+          <a class="text-link" href="/writing/qwen4-35b-a3b-on-four-phones/">Read the model study</a>
+        </p>
+      </div>
+      <aside class="page-hero__aside">
+        <dl>
+          <dt>Stage</dt><dd>Live public site + research pilot</dd>
+          <dt>Public site</dt><dd><a href="https://poliscopic.com/">poliscopic.com</a></dd>
+          <dt>Scope</dt><dd>Agenda actions and source evidence</dd>
+          <dt>Output</dt><dd>Unreviewed candidates with quotes and offsets</dd>
+          <dt>Rule</dt><dd>Unresolved outcomes stay unresolved</dd>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="shell">
+      <div class="note">
+        <span class="note__label">Public site + research pilot</span>
+        <p>
+          Poliscopic is live at <a href="https://poliscopic.com/">poliscopic.com</a>.
+          The public site covers Arizona government meetings, agendas, articles, and development
+          tracking. The work below is a separate research pilot on agenda-action
+          extraction; it is not a replacement for the live product.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="shell split">
+      <div>
+        <p class="eyebrow">The problem</p>
+        <h2>An agenda is not a decision.</h2>
+      </div>
+      <div class="split__body">
+        <p>
+          A single meeting packet can contain a request to schedule a hearing,
+          a recommendation from an earlier planning commission, a conditional
+          implementation step, and a proposed approval that has not yet been
+          voted on. The text often uses the same verbs for all of them.
+        </p>
+        <p>
+          A useful civic record has to preserve that difference. It also has to
+          show its work: the exact agenda item, the quoted language, the
+          position in the source, and the review state. A summary that sounds
+          confident but loses those attachments is worse than a slower one that
+          keeps them.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--rule" aria-labelledby="how-title">
+    <div class="shell">
+      <div class="section__head">
+        <p class="eyebrow">How the pilot works</p>
+        <h2 id="how-title">Source first, summary second.</h2>
+        <p>
+          The pipeline treats the agenda as the authority and the model as a
+          candidate generator. Every candidate has to survive a source check.
+        </p>
+      </div>
+
+      <ol class="flow">
+        <li>
+          <span class="flow__step">01 · Ingest</span>
+          <h3>Preserve the source</h3>
+          <p>Acquire the agenda, keep a local snapshot, and retain native item boundaries and headings.</p>
+        </li>
+        <li>
+          <span class="flow__step">02 · Extract</span>
+          <h3>Find candidate actions</h3>
+          <p>Ask for one classification per item and the action language that supports it, not a free-form meeting summary.</p>
+        </li>
+        <li>
+          <span class="flow__step">03 · Ground</span>
+          <h3>Verify every quote</h3>
+          <p>Match each quote against the item text, store character offsets, and reject paraphrases that cannot be located.</p>
+        </li>
+        <li>
+          <span class="flow__step">04 · Review</span>
+          <h3>Keep a human in the loop</h3>
+          <p>Store candidates as unreviewed, preserve dependencies, and leave the Board's eventual decision open.</p>
+        </li>
+      </ol>
+
+      <div class="note">
+        <span class="note__label">A deliberate limit</span>
+        <p>
+          The pipeline does not try to resolve who attended, how the Board
+          voted, or what happened after the meeting. Those are separate records,
+          and guessing them from an agenda would erase the distinction the tool
+          is meant to protect.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pilot" aria-labelledby="pilot-title">
+    <div class="shell">
+      <div class="section__head">
+        <p class="eyebrow">Current pilot</p>
+        <h2 id="pilot-title">One agenda, read end to end.</h2>
+        <p>
+          The first full-document trial used the April 22, 2026 Maricopa County
+          Board of Supervisors formal agenda. These are results from that single
+          fixture, not a production accuracy claim.
+        </p>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat">
+          <span class="stat__value">86</span>
+          <span class="stat__label">Numbered agenda items processed in full</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value">100</span>
+          <span class="stat__label">Source-validated action quotes with unique offsets</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value">80/86</span>
+          <span class="stat__label">Items passing every frozen review check</span>
+        </div>
+      </div>
+
+      <div class="split">
+        <div>
+          <p class="eyebrow">What held</p>
+          <h2>Coverage was not the hard part.</h2>
+        </div>
+        <div class="split__body">
+          <p>
+            The model found an action or recommendation on 79 of the 80 items
+            where the frozen review expected one, and kept all six procedural or
+            informational items free of invented actions. Classification
+            agreement was 85 of 86. Multi-action items were the strongest case:
+            all 12 met every required anchor.
+          </p>
+          <p>
+            The failures are more instructive. Generic approval language
+            sometimes dropped the object of the approval, so five records were
+            grounded but not specific enough. One item asked only to schedule a
+            hearing; the model returned the request as a procedural cue and left
+            the actionable field empty. A duplicate phrase in another item
+            required a targeted retry with a more specific citation.
+          </p>
+          <p>
+            The run took 2 hours 19 minutes across 17 requests, including 1 hour
+            51 minutes of prefill. That is a supervised background workflow on
+            the tested configuration, not an interactive service.
+          </p>
+        </div>
+      </div>
+
+      <div class="note">
+        <span class="note__label">How to read the numbers</span>
+        <p>
+          These figures describe one agenda with a frozen review rubric. They
+          show that a complete, cited candidate set is possible. They do not
+          establish accuracy across jurisdictions, meeting types, or document
+          layouts. The next evaluation has to widen the fixture before any
+          public claim.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--rule" aria-labelledby="principles-title">
+    <div class="shell split">
+      <div>
+        <p class="eyebrow">Design commitments</p>
+        <h2 id="principles-title">What the tool refuses to do.</h2>
+      </div>
+      <div class="split__body">
+        <ul>
+          <li><strong>It does not turn an agenda into a decision.</strong> A proposed action stays proposed until a separate record establishes the outcome.</li>
+          <li><strong>It does not count a paraphrase as evidence.</strong> A quote either resolves to the source or it is rejected.</li>
+          <li><strong>It does not hide a dependency.</strong> A future hearing, a conditional recording step, or an earlier recommendation stays attached to the action it qualifies.</li>
+          <li><strong>It does not present model output as reviewed fact.</strong> Candidates are marked unreviewed until a person checks them.</li>
+        </ul>
+        <p>
+          The near-term work is a reviewer interface, a wider multi-agenda
+          evaluation, and better calibration of when a candidate should be
+          withheld. The model study behind the pilot is written up separately,
+          including the cases where Qwen4 added unsupported procedure and where
+          historical Inkling 2 Mini controls made the same kind of mistake.
+        </p>
+        <p><a class="text-link" href="/writing/qwen4-35b-a3b-on-four-phones/">Read the Qwen4 agenda study</a></p>
+      </div>
+    </div>
+  </section>
+</Base>

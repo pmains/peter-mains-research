@@ -1,0 +1,127 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import ProjectNote from "../../components/ProjectNote.astro";
+---
+
+<ArticleLayout
+  title="How a 45-second model can still be useful in a voice app"
+  dek="The foreground loop has to feel immediate. The background lane can take 45 seconds if it is doing work ahead of the conversation."
+  date="06 Dec 2026"
+  reading="8 min read"
+  kind="Product note"
+  sources={[
+    { label: "OrationMail, voice-first email for iPhone", href: "https://orationmail.com/" },
+    { label: "Nielsen Norman Group, Response Times: The 3 Important Limits", href: "https://www.nngroup.com/articles/response-times-3-important-limits/" },
+    { label: "llama.cpp server documentation", href: "https://github.com/ggml-org/llama.cpp" }
+  ]}
+  prev={{ href: "/writing/hexagon-and-adreno-accelerator-paths/", label: "Hexagon and Adreno" }}
+  next={{ href: "/writing/what-should-an-accelerator-agree-with/", label: "What should an accelerator agree with?" }}
+>
+  <ProjectNote href="/orationmail/" linkText="OrationMail project page">
+    OrationMail is a voice-first iPhone email assistant: the user asks about
+    mail, hears it read, dictates a reply, corrects a detail, and confirms
+    before anything sends.
+  </ProjectNote>
+
+  <p>
+    A 45-second model sounds unusable in a voice app. If the user says “read the
+    latest message from Sarah” and the app spends 45 seconds thinking, the
+    conversation is over. But a voice app does not have to put every model call
+    in the same turn. The useful design question is not “how fast is the model?”
+    It is “which work has to finish before the user hears a response, and which
+    work can finish before the user asks?”
+  </p>
+  <p>
+    OrationMail's mock pilot separated those two clocks. The foreground loop
+    handled sender selection, dictation, correction, and review without calling
+    the phone cluster at all. A separate background worker took 44.9 seconds to
+    extract a provisional deadline cue. That is too slow for a turn and useful
+    for preparation.
+  </p>
+
+  <h2>Two clocks</h2>
+  <p>
+    The foreground path is a bounded conversation. The user asks for a message,
+    the app resolves the sender, reads the message, accepts a dictated reply,
+    applies a correction, and reads the revised draft back. The operations are
+    small, local, and stateful. The app can interrupt a read, repeat it, reject
+    an ambiguous sender, or ask which date occurrence the user meant. None of
+    that requires a cluster call.
+  </p>
+  <p>
+    The background path is allowed to be slower. It indexes mailbox evidence,
+    prepares scoped answers, or runs an opt-in summary/rewrite. It can take tens
+    of seconds because it is not the thing the user is waiting on. The result is
+    a candidate, not an action. The foreground still has to check the source,
+    the account, the revision, and the confirmation.
+  </p>
+
+  <figure tabindex="0">
+    <table>
+      <thead>
+        <tr>
+          <th>Path</th>
+          <th>Observed work</th>
+          <th>Observed time</th>
+          <th>What the user sees</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Foreground: dictated reply</td><td>Local speech recognition</td><td>1.243 s</td><td>Transcript appears; useful app text about 2 ms later</td></tr>
+        <tr><td>Foreground: date correction</td><td>Local speech recognition</td><td>0.555 s</td><td>Revised draft; useful app text about 5 ms later</td></tr>
+        <tr><td>Foreground: review</td><td>Local PCM preview</td><td>1.632 s to first non-silent PCM</td><td>Spoken preview begins; complete buffer at 1.745 s</td></tr>
+        <tr><td>Background: deadline cue</td><td>Inkling 2 Mini on the wired lane</td><td>44.9 s</td><td>Provisional cue, marked for review</td></tr>
+        <tr><td>Background: withdrawn request</td><td>Same lane, no cue</td><td>9.62 s</td><td>No cue; the app does not invent one</td></tr>
+      </tbody>
+    </table>
+    <figcaption>
+      The foreground numbers are per-turn observations from the local mock,
+      not service percentiles. The background worker used the 272-token public
+      policy prefix and a 60-second request budget.
+    </figcaption>
+  </figure>
+
+  <h2>What the foreground cannot wait for</h2>
+  <p>
+    A voice interface has a much tighter budget than a chat window. The user is
+    listening, not scanning. A long silence feels like failure even if the
+    system is working. The mock's foreground path kept the ordinary turns in
+    the low seconds: local recognition, a few milliseconds of app handling, and
+    a local spoken preview. That is still not a claim of p95 service quality,
+    but it is enough to preserve the loop.
+  </p>
+  <p>
+    The background worker is the opposite. A 44.9-second deadline extraction is
+    a reasonable batch job and a bad conversational turn. It is useful only if
+    it has already run, or if the interface can say “I am still checking” without
+    blocking the next step. The app should not pretend the work is instantaneous
+    just because the model is warm.
+  </p>
+
+  <h2>How to make the slow path useful</h2>
+  <ul>
+    <li><strong>Precompute before the turn.</strong> Index the mailbox, prepare the scoped answer, or cache the public prefix before the user asks.</li>
+    <li><strong>Keep the result provisional.</strong> A background cue is evidence for review, not a fact the app asserts.</li>
+    <li><strong>Never block a confirmation.</strong> The foreground can read, correct, cancel, or confirm while background work is still running.</li>
+    <li><strong>Invalidate stale work.</strong> A changed message, a different account, or a new draft revision invalidates the old cue and the old approval.</li>
+    <li><strong>Bound the queue.</strong> A 45-second job that is no longer relevant should be cancellable, not allowed to finish and surprise the user.</li>
+    <li><strong>Keep the authority local.</strong> The model can propose a cue, a summary, or a rewrite. The app still owns identity, permissions, revision, and send.</li>
+  </ul>
+
+  <h2>What the pilot established</h2>
+  <p>
+    The mock handled sender selection, literal dictation, a date correction, a
+    revised preview, cancellation, and a single confirmed send without calling
+    the cluster. The guided route scored 54/56 on the archived diagnostic
+    against 32/56 for the existing control, and 8/8 on the follow-up checks. The
+    background worker produced one evidence-linked provisional deadline cue in
+    44.9 seconds and returned no cue for the withdrawn fixture in 9.62 seconds.
+    Both requests confirmed 272 cached public tokens.
+  </p>
+  <p>
+    That is the design story: the slow model is useful because it is not in the
+    conversation. It is preparing the ground for a turn that stays fast, local,
+    and reviewable. The 45-second number is not a failure of the voice app; it
+    is a boundary between two different jobs.
+  </p>
+</ArticleLayout>

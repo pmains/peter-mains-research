@@ -1,0 +1,142 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import ProjectNote from "../../components/ProjectNote.astro";
+---
+
+<ArticleLayout
+  title="What should an accelerator agree with?"
+  dek="A parity test is only as good as its reference. Fused HMX and ARM both matched 25/25 top tokens against independent FP32—but changing the attention and KV defaults moved the target more than the accelerator did."
+  date="06 Dec 2026"
+  reading="8 min read"
+  kind="Platform note"
+  sources={[
+    { label: "Thinking Machines Lab, Inkling 2 Mini model card", href: "https://huggingface.co/thinkingmachines/Inkling-2-Mini" },
+    { label: "Goldberg, What Every Computer Scientist Should Know About Floating-Point Arithmetic", href: "https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html" },
+    { label: "llama.cpp repository", href: "https://github.com/ggml-org/llama.cpp" }
+  ]}
+  prev={{ href: "/writing/how-a-45-second-model-can-still-be-useful/", label: "A 45-second model in a voice app" }}
+  next={{ href: "/writing/how-a-20-ms-pause-changes-a-gpu-benchmark/", label: "How a 20 ms pause changes a GPU benchmark" }}
+>
+  <ProjectNote href="/writing/inkling-2-mini-on-four-phones/" linkText="Inkling 2 Mini study">
+    Inkling 2 Mini is a 26.4B mixture-of-experts model from Thinking Machines
+    Lab, tested on four OnePlus 11 phones. Hexagon Matrix Extensions (HMX) is
+    the DSP matrix path; ARM is the CPU control.
+  </ProjectNote>
+
+  <p>
+    The easy parity test is backend-to-backend: run the same prompt on the
+    phone's ARM path and on the accelerator, compare the top token, and call it
+    done. That test can be useful, but it answers a narrow question. It says the
+    two backends agree with each other. It does not say either one agrees with
+    the model's arithmetic.
+  </p>
+  <p>
+    The Inkling 2 Mini HMX work made that distinction concrete. A fused HMX
+    prefill arm and the production ARM arm had nearly the same aggregate error
+    against an independent FP32 calculation, and both matched all 25 top-token
+    choices in one fixture. That sounds like parity. The interesting part is
+    what “reference” meant, and how much the answer moved when the reference
+    changed.
+  </p>
+
+  <h2>The reference we built</h2>
+  <p>
+    The independent host calculation used the same verified publisher IQ4_NL
+    checkpoint and the pinned Inkling graph. It dequantized the packed weights
+    into FP32 row tiles on demand, used FP32 products and accumulation, and did
+    not apply Q8_0 activation quantization. The graph used FP32 KV storage and
+    explicit attention. It kept the original 51 rendered input IDs, 24 serial
+    forced tokens, a 2,048-token context, batch 64, and microbatch 32.
+  </p>
+  <p>
+    That is a deliberately different implementation from the phone. The phone
+    uses F16 KV and Flash Attention. Those choices are part of the measured
+    phone run, not an accident to be subtracted away. The reference is a
+    numerical target, not a claim that the host is the only correct model.
+  </p>
+
+  <figure tabindex="0">
+    <table>
+      <thead>
+        <tr>
+          <th>Saved phone arm</th>
+          <th>Aggregate logit NRMSE vs FP32</th>
+          <th>Worst row</th>
+          <th>Top-1 match</th>
+          <th>Mean shared top-five tokens</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Six-thread wired ARM</td><td>7.450%</td><td>20.155%</td><td>25/25</td><td>4.64</td></tr>
+        <tr><td>HMX SiTU, separate weighting</td><td>9.291%</td><td>29.361%</td><td>24/25</td><td>4.52</td></tr>
+        <tr><td>HMX SiTU, fused weighted sum</td><td>7.470%</td><td>25.200%</td><td>25/25</td><td>4.80</td></tr>
+        <tr><td>ARM gate/SiTU and mix, HMX down</td><td>7.247%</td><td>19.563%</td><td>25/25</td><td>4.56</td></tr>
+      </tbody>
+    </table>
+    <figcaption>
+      Aggregate logit NRMSE against the independent FP32 reference. Lower is
+      closer. The fused HMX arm is near ARM on aggregate error; the separate
+      weighting arm changes one top choice and has a worse worst row.
+    </figcaption>
+  </figure>
+
+  <h2>What the numbers say</h2>
+  <p>
+    The fused HMX arm was close to ARM: 7.470% aggregate versus 7.450%, both
+    25/25 on top-1. The hybrid arm was slightly better on aggregate (7.247%) and
+    worst row (19.563%). The separate-weighting arm was worse on aggregate
+    (9.291%), worst row (29.361%), and top-1 (24/25); it chose the FP32 runner-up
+    on row 22 at a reference margin of 0.117 logits.
+  </p>
+  <p>
+    Two cautions follow. First, “near ARM” is not “near FP32.” Both phone arms
+    are several percent away from the independent reference in aggregate, and
+    their worst rows are much further away. Second, top-1 agreement is a weak
+    gate on its own. The separate-weighting arm matched 24 of 25 top choices
+    and still had a materially worse aggregate and worst-row error.
+  </p>
+
+  <h2>The target moved more than the accelerator</h2>
+  <p>
+    The most useful control was not another accelerator arm. It was the
+    implementation around the arithmetic. On the same Mac, with exact-weight
+    FP32 projections, changing only the KV and attention defaults to the
+    production phone settings produced 9.96% aggregate and 46.61% worst-row
+    difference from the full FP32 result, with 24/25 top-token agreement. A
+    second Mac control using standard CPU projection kernels plus production
+    attention differed from the wired ARM logits by 6.26% aggregate, with 24/25
+    agreement.
+  </p>
+  <p>
+    Those controls show the scale of implementation sensitivity. A parity test
+    that treats the production phone as the reference can attribute differences
+    to HMX that are really coming from KV precision, attention implementation,
+    or the surrounding graph. The accelerator is not the only thing changing the
+    answer.
+  </p>
+
+  <h2>What a parity test should state</h2>
+  <ul>
+    <li><strong>The reference:</strong> independent FP32, production ARM, another backend, or a stated mix.</li>
+    <li><strong>The checkpoint and input IDs:</strong> the exact weights, tokenizer, and rendered prompt.</li>
+    <li><strong>The arithmetic:</strong> quantization, activation rounding, KV precision, attention implementation, and accumulation type.</li>
+    <li><strong>The graph and placement:</strong> context, batch, microbatch, layer split, and which backend ran which operator.</li>
+    <li><strong>The metric:</strong> aggregate NRMSE, worst row, top-1, top-five overlap, and top-token margins.</li>
+    <li><strong>The gate:</strong> what counts as a pass, and what the test does not establish.</li>
+  </ul>
+
+  <h2>The request result</h2>
+  <p>
+    The served comparison used the 6/12/6/0 placement, with the repeated core on
+    Achilles, sampling on Athena, and eligible layer-three prefill blocks on
+    Ajax. Decode stayed on ARM. In the reverse-order pair, HMX saved 116 ms of
+    TTFT per prompt, about 0.7%. Completion was mixed: 195 ms slower on the
+    handoff prompt and 332 ms faster on the summary. The first pair had a
+    different Ajax CPU ceiling, which limits attribution.
+  </p>
+  <p>
+    Fused HMX remains an experimental prefill candidate. Wired ARM remains the
+    serving control. That is the correct status for a backend that is close on
+    aggregate fidelity but not yet a full-request win.
+  </p>
+</ArticleLayout>

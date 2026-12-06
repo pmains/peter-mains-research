@@ -1,0 +1,116 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import ProjectNote from "../../components/ProjectNote.astro";
+---
+
+<ArticleLayout
+  title="How a 20 ms pause changes a GPU benchmark"
+  dek="A tight loop kept the Adreno GPU at 680 MHz. A 20 ms gap let it fall to 220 MHz and roughly tripled the measured latency—without changing the kernel."
+  date="06 Dec 2026"
+  reading="7 min read"
+  kind="Platform note"
+  sources={[
+    { label: "Qualcomm Adreno GPU Toolkit", href: "https://developer.qualcomm.com/software/adreno-gpu-toolkit" },
+    { label: "Linux kernel CPU frequency and power management documentation", href: "https://docs.kernel.org/admin-guide/pm/cpufreq.html" },
+    { label: "llama.cpp repository and Vulkan backend", href: "https://github.com/ggml-org/llama.cpp" }
+  ]}
+  prev={{ href: "/writing/what-should-an-accelerator-agree-with/", label: "What should an accelerator agree with?" }}
+  next={{ href: "/writing/hexagon-and-adreno-accelerator-paths/", label: "Hexagon and Adreno" }}
+>
+  <ProjectNote href="/writing/inkling-2-mini-on-four-phones/" linkText="Inkling 2 Mini study">
+    Inkling 2 Mini is a 26.4B mixture-of-experts model from Thinking Machines
+    Lab, tested on four OnePlus 11 phones. IQ4_NL is the four-bit weight format;
+    Adreno is Qualcomm's GPU.
+  </ProjectNote>
+
+  <p>
+    A GPU benchmark is a workload, not just a kernel. If the loop keeps the
+    device busy, the device may stay at a high clock. If the loop pauses between
+    submissions, the clock may fall. The same kernel then measures differently,
+    and the difference is not in the kernel.
+  </p>
+  <p>
+    The Inkling IQ4_NL Adreno work ran into this directly. A resident gate/up
+    projection measured 6.52–6.91 ms with a 20 ms pause between calls and
+    2.04–2.60 ms when the calls were submitted back-to-back. The kernel and the
+    data were the same. The clock policy was not.
+  </p>
+
+  <h2>The clock follows the loop</h2>
+  <p>
+    With 20 ms gaps, the Adreno 740 spent 98.5–99.3% of the measured time at
+    220 MHz. Back-to-back submissions held the 680 MHz operating point for
+    roughly 98% of each pass. The first upward request came 6.28–7.00 ms into
+    the continuous run, so even the continuous pass had a short ramp.
+  </p>
+  <p>
+    The pause was deliberate and excluded from per-call latency; it was included
+    in the GPU duty cycle. That is the right way to run the experiment. The
+    mistake would be to compare a gapped measurement from one loop to a
+    saturated measurement from another and call the difference a kernel result.
+  </p>
+
+  <figure tabindex="0">
+    <table>
+      <thead>
+        <tr>
+          <th>Phone</th>
+          <th>Gap</th>
+          <th>GPU busy</th>
+          <th>Median</th>
+          <th>p95</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Athena</td><td>20 ms</td><td>20.0%</td><td>6.74 ms</td><td>7.07 ms</td></tr>
+        <tr><td>Athena</td><td>0 ms</td><td>70.4%</td><td>2.55 ms</td><td>2.68 ms</td></tr>
+        <tr><td>Achilles</td><td>20 ms</td><td>20.0%</td><td>6.91 ms</td><td>7.40 ms</td></tr>
+        <tr><td>Achilles</td><td>0 ms</td><td>74.0%</td><td>2.43 ms</td><td>2.71 ms</td></tr>
+        <tr><td>Aeneas</td><td>20 ms</td><td>20.0%</td><td>6.52 ms</td><td>7.03 ms</td></tr>
+        <tr><td>Aeneas</td><td>0 ms</td><td>83.6%</td><td>2.05 ms</td><td>2.45 ms</td></tr>
+        <tr><td>Ajax</td><td>20 ms</td><td>19.8%</td><td>6.71 ms</td><td>7.20 ms</td></tr>
+        <tr><td>Ajax</td><td>0 ms</td><td>71.8%</td><td>2.58 ms</td><td>2.64 ms</td></tr>
+      </tbody>
+    </table>
+    <figcaption>
+      Same resident layer-9, token-0, eight-expert gate/up projection. The
+      pass order was 20 ms gap, continuous, continuous, 20 ms gap. The gap is
+      excluded from per-call latency and included in GPU duty.
+    </figcaption>
+  </figure>
+
+  <h2>The full block still favored ARM</h2>
+  <p>
+    The full expert block made the same point with a second layer of context.
+    The GPU held all 128 experts in four resident partitions. At a 20 ms gap,
+    the complete block took 12.01 / 11.69 ms on Vulkan; at 5 ms, 7.57 / 7.51 ms;
+    continuous, 4.98 / 5.51 ms. ARM took 5.53, 4.42, and 1.96 ms in the same
+    three cadences.
+  </p>
+  <p>
+    The GPU got faster as the cadence tightened, but ARM stayed faster at every
+    tested spacing. The GPU's software operating point rose from 220 MHz to
+    401 MHz to 615 MHz as the gaps closed. The reported GPU ceiling also fell
+    from 680 to 615 MHz during the third pass, so part of the later comparison
+    ran under a lower ceiling. The experiment preserved the existing clock
+    policy; it did not pin a frequency to force a result.
+  </p>
+
+  <h2>What a GPU benchmark should report</h2>
+  <ul>
+    <li><strong>Cadence:</strong> the gap between submissions, and whether the loop is saturated or gated.</li>
+    <li><strong>Clock residency:</strong> how much time the device spent at each operating point, not just the peak clock.</li>
+    <li><strong>Duty cycle:</strong> busy time over wall time, with the deliberate gaps excluded from per-call latency but included in duty.</li>
+    <li><strong>Ramp:</strong> the first call after idle, which is often slower than the steady state.</li>
+    <li><strong>Thermal ceiling:</strong> a falling ceiling can change the later arms even when the kernel is unchanged.</li>
+    <li><strong>Reference:</strong> the CPU or GPU arm that would actually serve the request, measured at a realistic cadence.</li>
+  </ul>
+
+  <p>
+    The 20 ms pause is not a bug in the kernel. It is a different clock regime.
+    A benchmark that ignores the regime can produce a clean-looking number that
+    does not describe the request. The useful result is the one that says which
+    loop it measured, which clock it held, and what the serving path would do
+    instead.
+  </p>
+</ArticleLayout>

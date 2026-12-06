@@ -1,0 +1,231 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import ModelCard from "../../components/ModelCard.astro";
+import ProjectNote from "../../components/ProjectNote.astro";
+import { models } from "../../data/models";
+---
+
+<ArticleLayout
+  title="Qwen4-35B-A3B on four phones: capability and its limits"
+  dek="The model can finish a civic passage. That is not the same as grounding every claim, or making the request fast enough to feel conversational."
+  date="26 Nov 2026"
+  reading="9 min read"
+  kind="Model study"
+  sources={[
+    { label: "Qwen4-35B-A3B model card (LiteRT community)", href: "https://huggingface.co/litert-community/Qwen4-35B-A3B" },
+    { label: "Google, LiteRT-LM CLI documentation", href: "https://developers.google.com/edge/litert-lm/cli" },
+    { label: "llama.cpp repository", href: "https://github.com/ggml-org/llama.cpp" }
+  ]}
+  prev={{ href: "/writing/inkling-2-mini-on-four-phones/", label: "Inkling 2 Mini on four phones" }}
+  next={{ href: "/writing/", label: "All writing" }}
+>
+  <ProjectNote href="/research/" linkText="Distributed AI research">
+    The four-phone study is part of the distributed AI research program; the
+    research page lists the models and testbeds.
+  </ProjectNote>
+
+  <ModelCard model={models[3]} compact headingLevel={2} showLink={false} />
+
+  <p>
+    Qwen4-35B-A3B is the largest model in the four-phone study and the one with
+    the most obvious product temptation. It can produce a complete, readable
+    answer to a real civic passage. It can identify the applicant, the deciding
+    body, and the requested action. It can also add procedure that the source
+    does not establish, omit a docket number, or infer the direction of a
+    recommendation from a title that does not state it.
+  </p>
+  <p>
+    The study separates capability from groundedness and both from speed. Those
+    are three different questions, and a single “it works” verdict would hide
+    the interesting part.
+  </p>
+
+  <h2>Background: what the model is</h2>
+  <p>
+    Qwen4-35B-A3B is Qwen's 35B-total, 3B-active mixture-of-experts (MoE) model. The
+    LiteRT community packages it as a single .litertlm file for Google's LiteRT
+    local runtime; the published package calls for at least 32 GB of RAM on CPU and
+    a separate runtime. The test below did not use that path. It used a four-bit Q4_K_M
+    conversion on four phones with CPU and remote procedure calls (RPC). That distinction is background, not
+    a measured result.
+  </p>
+
+  <h2>What we tested</h2>
+  <p>
+    The four phones are named Ajax, Achilles, Aeneas, and Athena; the names
+    identify devices, not models. The model ran in four-bit Q4_K_M on four
+    OnePlus 11 phones connected through an
+    Ethernet switch, with an Aeneas-led 10/10/10/10 placement. Aeneas executed layers 0–9 and gathered
+    the n-gram table locally; Achilles ran 10–19, Ajax 20–29, and Athena 30–39
+    plus the output projection. The n-gram table was a 10.73 GiB lookup table,
+    lazy-mapped and separate from about 19.90 GiB of ordinary logical weights
+    split across the cluster.
+  </p>
+  <p>
+    These are historical four-phone measurements. The current rig uses two
+    three-phone semi-clusters sharing one device across five phones.
+  </p>
+  <p>
+    Aeneas coordinated the experiment because Ajax had only about 8 GiB of disk
+    free against a 32.9 GB model. The unmodified CPU/RPC build reached ready
+    after 410 seconds. Loading is outside the request timing. All original
+    conversion shards matched their published SHA-256 hashes, and the
+    authenticated path was verified.
+  </p>
+
+  <h2>The three passages</h2>
+  <p>
+    The evaluation used three short excerpts from public meeting records. The
+    first is a utility docket from Sahuarita Water Company. The second is a
+    Surprise City Council excerpt covering minutes, a public hearing for a
+    business called Brake Masters, and a battery-storage zoning discussion. The
+    third is a Coolidge docket about a Union Pacific railroad crossing. The names
+    identify the source documents, not model features. Prefill is prompt
+    processing; decode is token-by-token generation.
+  </p>
+
+  <h2>The first utility request</h2>
+  <p>
+    The phones generated a complete answer to the unchanged Sahuarita Water
+    Company passage. Qwen4 named both requests in the docket, the applicant, and the Arizona
+    Corporation Commission (ACC) as the deciding body. It described both requests as
+    pending. It omitted the docket ID and added unverified background and
+    speculation about rates, supporting documents, and possible procedure. The
+    output was therefore unsuitable as a strictly source-supported answer
+    without editing.
+  </p>
+
+  <figure tabindex="0">
+    <table>
+      <thead>
+        <tr>
+          <th>Deployment</th>
+          <th>First visible answer</th>
+          <th>Completion</th>
+          <th>Prompt / generated tokens</th>
+          <th>Prefill</th>
+          <th>Decode</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Qwen4 Q4_K_M, Ethernet 10/10/10/10</td><td>27.16 s</td><td>222.30 s</td><td>164 / 557</td><td>6.04 tok/s</td><td>2.85 tok/s</td></tr>
+        <tr><td>Historical Inkling 2 Mini IQ4_NL, balanced</td><td>27.68 s</td><td>128.49 s</td><td>161 / 199</td><td>5.83</td><td>1.96</td></tr>
+        <tr><td>Historical Inkling 2 Mini Q8_0, balanced</td><td>23.04 s</td><td>128.82 s</td><td>161 / 212</td><td>7.00</td><td>1.99</td></tr>
+        <tr><td>Historical Inkling 2 Mini IQ4_NL, tail-local</td><td>29.73 s</td><td>100.59 s</td><td>161 / 199</td><td>see receipt</td><td>2.79</td></tr>
+      </tbody>
+    </table>
+    <figcaption>
+      Qwen4 produced 2.8 times as many generated tokens as the balanced IQ4
+      run, with a 73% longer completion. The historical Inkling runs used
+      four-bit IQ4_NL or eight-bit Q8_0 quantization. "Tail-local" is a
+      placement variant that keeps the model's final layers on the coordinator;
+      it is not a different model. These are different models, tokenizers, and
+      placements; the comparison is historical, not matched.
+    </figcaption>
+  </figure>
+
+  <p>
+    Qwen4 spent 195.11 seconds generating. The cold request evaluated all 164
+    prompt tokens, reused zero prefix tokens, and delivered 3.24 prompt-plus-
+    generated tokens per request second. The 2.85 decode tokens/s rate is short
+    of the 5 and 6 tokens/s targets on this request. It is not a full-panel
+    result.
+  </p>
+
+  <h2>Groundedness is a separate gate</h2>
+  <p>
+    The Surprise and Coolidge passages made the pattern clearer. On Surprise,
+    Qwen4 described approval or rejection of minutes (the official record of the prior meeting) and the Brake Masters
+    public hearing (a business named in the excerpt). It correctly treated the
+    battery-storage zoning discussion item as discussion. It moved May 7 from
+    the date of the prior minutes to the date of this meeting, stated that Brake
+    Masters was the applicant when the excerpt identifies the facility, left out
+    case FS25-1012 (the permit case number), and added a possible council step.
+  </p>
+  <p>
+    On Coolidge, Qwen4 correctly identified the City of Coolidge as applicant,
+    Union Pacific as the railroad, the ACC as the authority, and 741-696P as
+    the existing crossing identifier. It then speculated about several types of upgrades
+    and inferred a staff recommendation (a recommendation from city staff) of
+    likely approval. The docket title
+    identifies a recommended opinion and order without stating which direction
+    it recommends.
+  </p>
+  <p>
+    The historical balanced Inkling 2 Mini casts made some of the same mistakes: they
+    misdated the Surprise meeting and inferred the direction of the Coolidge
+    recommendation. The direct utility answer was better grounded in both
+    Inkling 2 Mini controls. This is not a clean model ranking. It is a reminder that
+    source validation has to be part of the product, not a post-hoc review.
+  </p>
+
+  <h2>More reasoning did not automatically mean more grounding</h2>
+  <p>
+    The publisher-settings campaign (using Qwen's recommended sampling settings)
+    ran the same passages at off, low, and high effort. Every cell reached end-of-sequence (EOS) at seed 613, with one run
+    per cell. The results measured completed answers under those settings; they
+    have limited power to estimate typical quality.
+  </p>
+
+  <figure tabindex="0">
+    <table>
+      <thead>
+        <tr>
+          <th>Case</th>
+          <th>Off: visible / complete</th>
+          <th>Low: visible / complete</th>
+          <th>High: visible / complete</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Utility</td><td>24.71 / 140.02 s</td><td>206.94 / 438.72 s</td><td>472.78 / 719.84 s</td></tr>
+        <tr><td>Surprise</td><td>38.08 / 174.97 s</td><td>188.53 / 417.25 s</td><td>310.62 / 586.81 s</td></tr>
+        <tr><td>Coolidge</td><td>23.45 / 144.13 s</td><td>192.62 / 368.94 s</td><td>484.26 / 671.81 s</td></tr>
+      </tbody>
+    </table>
+    <figcaption>
+      Publisher-settings comparison on the first three passages. These are
+      single-seed runs; the settings change both reasoning mode and sampler.
+    </figcaption>
+  </figure>
+
+  <p>
+    High effort on the utility request used 1,288 reasoning tokens and 706
+    visible tokens, with first visible text at 472.78 s. It still inferred a
+    staff agreement, suggested the vote was usually a formality, and invented
+    source-unsupported 20-day procedural periods. More reasoning produced a
+    longer answer, not a more grounded one.
+  </p>
+  <p>
+    The off mode completed the utility passage in 140.02 s, with 322 visible
+    tokens. It recovered both requests and distinguished the proposed order
+    from an actual Commission decision. It also added background about the
+    utility and fee and speculated about a staff recommendation. The ordering
+    supports evaluating a selective escalation rule before charging higher
+    effort by default. All three settings need source validation.
+  </p>
+
+  <h2>The native utility request hit the cap</h2>
+  <p>
+    "Native" here means Qwen4's built-in reasoning mode, not a different model.
+    The native utility request used 1,728 reasoning tokens (tokens in its
+    internal reasoning channel), emitted a valid thinking-channel close, and showed 271 visible tokens before hitting the
+    matched 2,000-token cap. The answer cut off mid-sentence. That is a
+    completion failure, not a quality result. The direct-mode answer finished,
+    but added unsupported claims.
+  </p>
+
+  <h2>What the study establishes</h2>
+  <ul>
+    <li><strong>Capability:</strong> the model can produce a complete civic answer on this cluster.</li>
+    <li><strong>Grounding:</strong> completion does not guarantee source adherence; every claim needs a source check.</li>
+    <li><strong>Latency:</strong> 2.85 decode tokens/s is not conversational, and high effort is much slower.</li>
+    <li><strong>Escalation:</strong> higher effort can help completeness and still add unsupported procedure; a selective rule is worth testing.</li>
+  </ul>
+  <p>
+    The practical next step is not a bigger model or a higher default effort.
+    It is a source-scoped workflow that extracts candidate actions, validates
+    each quote, marks unsupported claims, and lets a reviewer decide. The model
+    can generate the candidate. It should not be the authority.
+  </p>
+</ArticleLayout>
