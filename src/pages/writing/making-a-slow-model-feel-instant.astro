@@ -1,0 +1,107 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import ProjectNote from "../../components/ProjectNote.astro";
+---
+
+<ArticleLayout
+  title="Making a slow model feel instant"
+  dek="Your users do not care how fast the model is. They care which work has to finish before they hear a reply."
+  date="11 Dec 2026"
+  reading="6 min read"
+  kind="Client brief"
+  sources={[
+    { label: "OrationMail", href: "https://orationmail.com/" },
+    { label: "Nielsen Norman Group, response time limits", href: "https://www.nngroup.com/articles/response-times-3-important-limits/" }
+  ]}
+  prev={{ href: "/writing/", label: "All writing" }}
+  next={{ href: "/writing/trusting-extracted-data/", label: "Trusting extracted data" }}
+>
+  <ProjectNote href="/orationmail/" linkText="OrationMail project page">
+    OrationMail is a voice-first iPhone email assistant: you ask about mail,
+    hear it read, dictate a reply, correct a detail, and confirm before
+    anything sends.
+  </ProjectNote>
+
+  <p>
+    A voice product has an uncomfortable constraint: the user is holding a
+    conversation, and conversations do not wait. If a request takes 45 seconds,
+    the product is broken no matter how good the answer is.
+  </p>
+  <p>
+    But that framing hides the useful question. Not all of the work has to
+    happen inside the turn. Some of it can happen before the user asks. The
+    design decision that matters is not "how fast is the model" — it is "which
+    work must finish before the user hears a response, and which work can
+    finish first and wait."
+  </p>
+
+  <h2>What we measured</h2>
+  <p>
+    In a pilot for OrationMail, the foreground loop handled sender selection,
+    dictation, correction, and review without calling the model cluster at all.
+    Those steps are local: 1.243 seconds to produce a spoken reply and 0.555
+    seconds for a date correction. The first audio for a review began at 1.632
+    seconds, with the full buffer complete at 1.745.
+  </p>
+  <p>
+    A separate background worker took 44.9 seconds to extract a provisional
+    deadline cue from a mailbox. That number would be fatal in a turn. It is
+    perfectly acceptable as preparation, because it ran while the user was
+    doing something else and the result was waiting when it was needed.
+  </p>
+
+  <h2>The design that follows</h2>
+  <p>
+    Two clocks, not one. The foreground clock is measured in the user's
+    patience: acknowledge immediately, keep the exchange local where possible,
+    and never block a turn on work that can be deferred. The background clock
+    is measured in the gap between turns: read the mailbox, classify what
+    arrived, prepare the next likely request.
+  </p>
+  <p>
+    This is not a trick to hide latency. It is an admission that a voice
+    assistant is mostly not generating text. It is deciding what to say, what
+    to read, what to confirm, and what can wait — and only some of that
+    requires a large model.
+  </p>
+
+  <h2>What this means for your team</h2>
+  <p>
+    Before you benchmark anything, write down the interaction budget: how long
+    a user will wait at each point, and what they should see while they wait.
+    Then sort every model call into "must be synchronous" and "can be
+    prepared." In most products, the second list is longer than the team
+    expects.
+  </p>
+  <p>
+    Two questions are worth answering early:
+  </p>
+  <ul>
+    <li>
+      <strong>What can be precomputed?</strong> Anything that depends on state
+      the user has not changed yet — inbox contents, document metadata, prior
+      conversations — can usually be prepared ahead of the request.
+    </li>
+    <li>
+      <strong>What does the user need to hear first?</strong> Often it is an
+      acknowledgement or a short read, not a full answer. That can be local
+      even when the answer is not.
+    </li>
+  </ul>
+
+  <h2>What this does not solve</h2>
+  <p>
+    Splitting the work does not make a slow model fast, and it does not
+    establish service quality. The pilot measured specific steps under
+    specific conditions, not a production p95. If your product needs a
+    complete answer inside one turn, this architecture will not rescue it —
+    you need a smaller model, better hardware, or a different interaction.
+  </p>
+  <p>
+    The value is in knowing which of those problems you actually have before
+    you buy hardware or sign a contract.
+  </p>
+  <p>
+    <a class="text-link" href="/writing/how-a-45-second-model-can-still-be-useful/">Technical note: the full foreground/background measurements</a>
+  </p>
+</ArticleLayout>

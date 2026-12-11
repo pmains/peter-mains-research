@@ -31,6 +31,10 @@
       },
       {
         "level": 2,
+        "text": "Need this on your product?"
+      },
+      {
+        "level": 2,
         "text": "Notes from the bench."
       },
       {
@@ -267,7 +271,27 @@
     "headings": [
       {
         "level": 1,
-        "text": "Notes from the bench."
+        "text": "What the work changed."
+      },
+      {
+        "level": 2,
+        "text": "Client briefs"
+      },
+      {
+        "level": 3,
+        "text": "What on-device inference actually costs"
+      },
+      {
+        "level": 3,
+        "text": "Scheduled AI jobs that tell the truth"
+      },
+      {
+        "level": 3,
+        "text": "Trusting extracted data"
+      },
+      {
+        "level": 3,
+        "text": "Making a slow model feel instant"
       },
       {
         "level": 2,
@@ -356,6 +380,222 @@
       {
         "level": 3,
         "text": "Mainline Linux 7.2 on a OnePlus 12: a bring-up log"
+      }
+    ]
+  },
+  {
+    "path": "/consulting/",
+    "viewport": "1440",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "AI that has to work under real constraints."
+      },
+      {
+        "level": 2,
+        "text": "The demo worked. Production is a different question."
+      },
+      {
+        "level": 2,
+        "text": "Three problems I can take off your plate."
+      },
+      {
+        "level": 3,
+        "text": "Local and on-device inference"
+      },
+      {
+        "level": 3,
+        "text": "Documents where wrong is expensive"
+      },
+      {
+        "level": 3,
+        "text": "AI workflows that run unattended"
+      },
+      {
+        "level": 3,
+        "text": "Claims you can check"
+      },
+      {
+        "level": 2,
+        "text": "Start with a question, not a retainer."
+      },
+      {
+        "level": 2,
+        "text": "How I work."
+      },
+      {
+        "level": 2,
+        "text": "Client briefs, written from the work."
+      },
+      {
+        "level": 3,
+        "text": "Making a slow model feel instant"
+      },
+      {
+        "level": 3,
+        "text": "Trusting extracted data"
+      },
+      {
+        "level": 3,
+        "text": "Scheduled AI jobs that tell the truth"
+      },
+      {
+        "level": 3,
+        "text": "What on-device inference actually costs"
+      },
+      {
+        "level": 2,
+        "text": "Tell me the question you cannot answer."
+      }
+    ]
+  },
+  {
+    "path": "/writing/making-a-slow-model-feel-instant/",
+    "viewport": "1440",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "Making a slow model feel instant"
+      },
+      {
+        "level": 2,
+        "text": "What we measured"
+      },
+      {
+        "level": 2,
+        "text": "The design that follows"
+      },
+      {
+        "level": 2,
+        "text": "What this means for your team"
+      },
+      {
+        "level": 2,
+        "text": "What this does not solve"
+      },
+      {
+        "level": 2,
+        "text": "Sources & notes"
+      }
+    ]
+  },
+  {
+    "path": "/writing/trusting-extracted-data/",
+    "viewport": "1440",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "Trusting extracted data"
+      },
+      {
+        "level": 2,
+        "text": "One setting, two different answers"
+      },
+      {
+        "level": 2,
+        "text": "Three things the experiments showed"
+      },
+      {
+        "level": 2,
+        "text": "What this means for your team"
+      },
+      {
+        "level": 2,
+        "text": "The business case"
+      },
+      {
+        "level": 2,
+        "text": "Sources & notes"
+      }
+    ]
+  },
+  {
+    "path": "/writing/scheduled-ai-jobs-that-tell-the-truth/",
+    "viewport": "1440",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "Scheduled AI jobs that tell the truth"
+      },
+      {
+        "level": 2,
+        "text": "How the failure happened"
+      },
+      {
+        "level": 2,
+        "text": "What replaced it"
+      },
+      {
+        "level": 2,
+        "text": "What this means for your team"
+      },
+      {
+        "level": 2,
+        "text": "Why a client should care"
+      },
+      {
+        "level": 2,
+        "text": "Sources & notes"
+      }
+    ]
+  },
+  {
+    "path": "/writing/what-on-device-inference-costs/",
+    "viewport": "1440",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "What on-device inference actually costs"
+      },
+      {
+        "level": 2,
+        "text": "Four budgets, not one"
+      },
+      {
+        "level": 2,
+        "text": "What the numbers looked like"
+      },
+      {
+        "level": 2,
+        "text": "When local wins"
+      },
+      {
+        "level": 2,
+        "text": "What a feasibility sprint answers"
+      },
+      {
+        "level": 2,
+        "text": "Sources & notes"
       }
     ]
   },
@@ -911,6 +1151,10 @@
       },
       {
         "level": 2,
+        "text": "Need this on your product?"
+      },
+      {
+        "level": 2,
         "text": "Notes from the bench."
       },
       {
@@ -1147,7 +1391,27 @@
     "headings": [
       {
         "level": 1,
-        "text": "Notes from the bench."
+        "text": "What the work changed."
+      },
+      {
+        "level": 2,
+        "text": "Client briefs"
+      },
+      {
+        "level": 3,
+        "text": "What on-device inference actually costs"
+      },
+      {
+        "level": 3,
+        "text": "Scheduled AI jobs that tell the truth"
+      },
+      {
+        "level": 3,
+        "text": "Trusting extracted data"
+      },
+      {
+        "level": 3,
+        "text": "Making a slow model feel instant"
       },
       {
         "level": 2,
@@ -1236,6 +1500,222 @@
       {
         "level": 3,
         "text": "Mainline Linux 7.2 on a OnePlus 12: a bring-up log"
+      }
+    ]
+  },
+  {
+    "path": "/consulting/",
+    "viewport": "390",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "AI that has to work under real constraints."
+      },
+      {
+        "level": 2,
+        "text": "The demo worked. Production is a different question."
+      },
+      {
+        "level": 2,
+        "text": "Three problems I can take off your plate."
+      },
+      {
+        "level": 3,
+        "text": "Local and on-device inference"
+      },
+      {
+        "level": 3,
+        "text": "Documents where wrong is expensive"
+      },
+      {
+        "level": 3,
+        "text": "AI workflows that run unattended"
+      },
+      {
+        "level": 3,
+        "text": "Claims you can check"
+      },
+      {
+        "level": 2,
+        "text": "Start with a question, not a retainer."
+      },
+      {
+        "level": 2,
+        "text": "How I work."
+      },
+      {
+        "level": 2,
+        "text": "Client briefs, written from the work."
+      },
+      {
+        "level": 3,
+        "text": "Making a slow model feel instant"
+      },
+      {
+        "level": 3,
+        "text": "Trusting extracted data"
+      },
+      {
+        "level": 3,
+        "text": "Scheduled AI jobs that tell the truth"
+      },
+      {
+        "level": 3,
+        "text": "What on-device inference actually costs"
+      },
+      {
+        "level": 2,
+        "text": "Tell me the question you cannot answer."
+      }
+    ]
+  },
+  {
+    "path": "/writing/making-a-slow-model-feel-instant/",
+    "viewport": "390",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "Making a slow model feel instant"
+      },
+      {
+        "level": 2,
+        "text": "What we measured"
+      },
+      {
+        "level": 2,
+        "text": "The design that follows"
+      },
+      {
+        "level": 2,
+        "text": "What this means for your team"
+      },
+      {
+        "level": 2,
+        "text": "What this does not solve"
+      },
+      {
+        "level": 2,
+        "text": "Sources & notes"
+      }
+    ]
+  },
+  {
+    "path": "/writing/trusting-extracted-data/",
+    "viewport": "390",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "Trusting extracted data"
+      },
+      {
+        "level": 2,
+        "text": "One setting, two different answers"
+      },
+      {
+        "level": 2,
+        "text": "Three things the experiments showed"
+      },
+      {
+        "level": 2,
+        "text": "What this means for your team"
+      },
+      {
+        "level": 2,
+        "text": "The business case"
+      },
+      {
+        "level": 2,
+        "text": "Sources & notes"
+      }
+    ]
+  },
+  {
+    "path": "/writing/scheduled-ai-jobs-that-tell-the-truth/",
+    "viewport": "390",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "Scheduled AI jobs that tell the truth"
+      },
+      {
+        "level": 2,
+        "text": "How the failure happened"
+      },
+      {
+        "level": 2,
+        "text": "What replaced it"
+      },
+      {
+        "level": 2,
+        "text": "What this means for your team"
+      },
+      {
+        "level": 2,
+        "text": "Why a client should care"
+      },
+      {
+        "level": 2,
+        "text": "Sources & notes"
+      }
+    ]
+  },
+  {
+    "path": "/writing/what-on-device-inference-costs/",
+    "viewport": "390",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "What on-device inference actually costs"
+      },
+      {
+        "level": 2,
+        "text": "Four budgets, not one"
+      },
+      {
+        "level": 2,
+        "text": "What the numbers looked like"
+      },
+      {
+        "level": 2,
+        "text": "When local wins"
+      },
+      {
+        "level": 2,
+        "text": "What a feasibility sprint answers"
+      },
+      {
+        "level": 2,
+        "text": "Sources & notes"
       }
     ]
   },

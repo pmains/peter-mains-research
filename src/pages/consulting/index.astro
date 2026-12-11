@@ -1,0 +1,268 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+
+<Base
+  title="Consulting"
+  description="Applied inference engineering for teams shipping AI under real constraints: on-device and edge deployment, document extraction with provenance, and verification that holds before anything ships."
+  page="consulting"
+>
+  <section class="page-hero">
+    <div class="shell page-hero__grid">
+      <div>
+        <p class="eyebrow">Consulting</p>
+        <h1>AI that has to work under real constraints.</h1>
+        <p class="page-hero__lede lede">
+          I help product teams answer the expensive question honestly: can this
+          model do this job, on this hardware, at a cost and latency your users
+          will accept — and what has to be true before you ship it?
+        </p>
+        <div class="page-hero__actions">
+          <a class="button" href="mailto:peter@petemains.com?subject=Consulting%20inquiry">Start a conversation</a>
+          <a class="button button--quiet" href="#engagements">How engagements work</a>
+        </div>
+      </div>
+      <aside class="page-hero__aside">
+        <dl>
+          <dt>Focus</dt><dd>Applied inference engineering</dd>
+          <dt>Where</dt><dd>On-device, edge, and self-hosted systems</dd>
+          <dt>Also</dt><dd>Document extraction, verification, and workflow reliability</dd>
+          <dt>Method</dt><dd>Measure first; separate what you observed from what you hope</dd>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="shell split">
+      <div>
+        <p class="eyebrow">The problem</p>
+        <h2>The demo worked. Production is a different question.</h2>
+      </div>
+      <div class="split__body">
+        <p>
+          Most teams can get a model to produce an impressive answer once. The
+          hard part is the second thousand times: on a phone at 40 °C, on a
+          laptop with 24 GB of memory, inside a two-second conversation, on a
+          document that was scanned crooked, at a cost that still makes sense.
+        </p>
+        <p>
+          That gap is where I work. I build the measurement that tells you
+          whether the thing actually works, and then I build the system around
+          it — including the parts that catch it when it is wrong.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--rule" aria-labelledby="fit-title">
+    <div class="shell">
+      <div class="section__head">
+        <p class="eyebrow">Where I'm useful</p>
+        <h2 id="fit-title">Three problems I can take off your plate.</h2>
+      </div>
+      <div class="model-grid">
+        <article class="model-card">
+          <p class="model-card__publisher">01 · Feasibility</p>
+          <h3>Local and on-device inference</h3>
+          <p class="muted">
+            Whether a model fits on the hardware you have — phones, laptops,
+            edge boxes — and what it costs in latency, memory, and heat. I
+            quantize, profile, and tell you where the time actually goes,
+            including when the answer is no.
+          </p>
+        </article>
+        <article class="model-card">
+          <p class="model-card__publisher">02 · Trust</p>
+          <h3>Documents where wrong is expensive</h3>
+          <p class="muted">
+            Extraction from scanned and born-digital records with provenance
+            attached: every claim traceable to a page, a cell, a span. Plus the
+            verification and review gates that keep a plausible-looking
+            pipeline from silently changing a number.
+          </p>
+        </article>
+        <article class="model-card">
+          <p class="model-card__publisher">03 · Reliability</p>
+          <h3>AI workflows that run unattended</h3>
+          <p class="muted">
+            Scheduled pipelines that report the truth, retry within bounds,
+            verify before they send, and stay visible when they stall. The
+            unglamorous engineering that decides whether an AI feature survives
+            its first bad week.
+          </p>
+        </article>
+        <article class="model-card">
+          <p class="model-card__publisher">04 · Judgment</p>
+          <h3>Claims you can check</h3>
+          <p class="muted">
+            Second opinions on benchmarks, vendor numbers, and evaluation
+            design. If a result cannot be reproduced from your workload, it is
+            not yet a reason to buy hardware, change models, or promise a
+            launch date.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--rule" id="engagements" aria-labelledby="engagements-title">
+    <div class="shell">
+      <div class="section__head">
+        <p class="eyebrow">Engagements</p>
+        <h2 id="engagements-title">Start with a question, not a retainer.</h2>
+        <p>
+          Every engagement begins with a fixed scope and a written question.
+          You get the answer and the harness that produced it, whether or not
+          we continue.
+        </p>
+      </div>
+
+      <div class="writing-list">
+        <div class="writing-row">
+          <span class="writing-row__date">2 weeks</span>
+          <span class="writing-row__title">Feasibility sprint</span>
+          <span class="writing-row__kind">Go / no-go</span>
+        </div>
+        <p class="muted" style="margin-block: 0.5rem 1.75rem;">
+          A measured answer to one question: can this model meet this latency,
+          cost, and accuracy bar on this hardware? You get the benchmarks, the
+          bottleneck list, the failure modes, and a clear recommendation.
+        </p>
+
+        <div class="writing-row">
+          <span class="writing-row__date">4–8 weeks</span>
+          <span class="writing-row__title">Production slice</span>
+          <span class="writing-row__kind">Build</span>
+        </div>
+        <p class="muted" style="margin-block: 0.5rem 1.75rem;">
+          One end-to-end path — input, model, verification, delivery — running
+          unattended with real failure handling. Not a platform rewrite; the
+          smallest vertical slice that proves the product can work.
+        </p>
+
+        <div class="writing-row">
+          <span class="writing-row__date">Monthly</span>
+          <span class="writing-row__title">Advisory</span>
+          <span class="writing-row__kind">Retainer</span>
+        </div>
+        <p class="muted" style="margin-block: 0.5rem 1.75rem;">
+          Architecture and benchmark review for teams building without a
+          specialist: is this vendor claim real, is this evaluation measuring
+          the right thing, what will break at ten times the volume. Includes
+          interview support when you are hiring for it.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--rule" aria-labelledby="method-title">
+    <div class="shell split">
+      <div>
+        <p class="eyebrow">Method</p>
+        <h2 id="method-title">How I work.</h2>
+      </div>
+      <div class="split__body">
+        <p>
+          <strong>Measure before promising.</strong> A number from your
+          workload beats a number from a model card. I would rather spend the
+          first week instrumenting than the last week explaining a shortfall.
+        </p>
+        <p>
+          <strong>Name the reference.</strong> "Faster" and "accurate" are
+          meaningless without a baseline. Every claim I hand you comes with
+          what it was compared against and what changed between the runs.
+        </p>
+        <p>
+          <strong>Ship the verification, not just the model.</strong> The
+          difference between a demo and a product is usually the part that
+          checks the output before a customer sees it.
+        </p>
+        <p>
+          <strong>Leave the harness behind.</strong> You should be able to
+          rerun the experiment without me. If you cannot, I have not finished.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--rule" aria-labelledby="proof-title">
+    <div class="shell">
+      <div class="section__head">
+        <p class="eyebrow">Evidence</p>
+        <h2 id="proof-title">Client briefs, written from the work.</h2>
+        <p>
+          Each brief describes a real system, what was measured, and what it
+          meant for the product. The underlying technical notes are linked for
+          anyone who wants the raw numbers.
+        </p>
+      </div>
+      <ul class="post-list">
+        <li>
+          <a class="post-card" href="/writing/making-a-slow-model-feel-instant/">
+            <span class="post-card__date">11 Dec 2026</span>
+            <div>
+              <h3>Making a slow model feel instant</h3>
+              <p>Your users do not care how fast the model is. They care which work has to finish before they hear a reply.</p>
+            </div>
+            <span class="post-card__arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="post-card" href="/writing/trusting-extracted-data/">
+            <span class="post-card__date">11 Dec 2026</span>
+            <div>
+              <h3>Trusting extracted data</h3>
+              <p>A pipeline can look more complete while the record it produces gets worse. Provenance is the difference.</p>
+            </div>
+            <span class="post-card__arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="post-card" href="/writing/scheduled-ai-jobs-that-tell-the-truth/">
+            <span class="post-card__date">11 Dec 2026</span>
+            <div>
+              <h3>Scheduled AI jobs that tell the truth</h3>
+              <p>If your morning job reports failure while the work finishes, you are measuring the wrapper, not the pipeline.</p>
+            </div>
+            <span class="post-card__arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="post-card" href="/writing/what-on-device-inference-costs/">
+            <span class="post-card__date">11 Dec 2026</span>
+            <div>
+              <h3>What on-device inference actually costs</h3>
+              <p>A 26B model across four phones is a budget question before it is a benchmark question.</p>
+            </div>
+            <span class="post-card__arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--rule" aria-labelledby="cta-title">
+    <div class="shell split">
+      <div>
+        <p class="eyebrow">Next step</p>
+        <h2 id="cta-title">Tell me the question you cannot answer.</h2>
+      </div>
+      <div class="split__body">
+        <p>
+          The most useful first email is short: what you are building, the
+          hardware or budget you are working within, and the decision you are
+          stuck on. I will tell you whether I can help and what a first sprint
+          would look like.
+        </p>
+        <p>
+          <a class="button" href="mailto:peter@petemains.com?subject=Consulting%20inquiry">peter@petemains.com</a>
+        </p>
+        <p class="muted">
+          Based in Arizona, working remotely. Fixed-scope engagements; scope and
+          price agreed before work starts.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

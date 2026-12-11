@@ -46,7 +46,8 @@ seconds). To see the new build locally, run `npm run build` and reload
 - `src/pages/poliscopic/` — Poliscopic research/pilot page
 - `src/pages/orationmail/` — OrationMail research view, linked to the separate public product site
 - `src/pages/research/` — distributed AI research hub and publisher cards
-- `src/pages/writing/` — blog index plus eighteen working drafts
+- `src/pages/writing/` — writing index plus twenty-two pieces (client briefs and technical notes)
+- `src/pages/consulting/` — consulting offer, engagement models, and contact
 - `src/pages/about/` — about, selected projects, web work, colophon
 - `src/components/ModelCard.astro` — publisher/architecture card
 - `src/data/posts.ts` — blog metadata
@@ -77,6 +78,13 @@ Blog drafts cover:
 16. a newsletter pipeline that reported timeouts while it worked
 17. verifying a newsletter that synthesizes the week
 18. low-contrast OCR, table layout, and generative OCR routing
+
+Client briefs (written for prospective clients):
+
+19. making a slow model feel instant
+20. trusting extracted data
+21. scheduled AI jobs that tell the truth
+22. what on-device inference actually costs
 
 The writing separates block replays from full requests, observed results from
 targets, and historical controls from matched measurements. The Inkling
@@ -111,5 +119,5 @@ node scripts/audit.mjs
 ```
 
 The audit runs axe WCAG 2.2 AA checks and a horizontal-overflow check at 1440 px
-and 390 px across 18 pages × 2 viewports (36 checks): homepage, project pages,
-writing index, eleven full articles, about page, and 404 page.
+and 390 px across 23 pages × 2 viewports (46 checks): homepage, project pages,
+consulting, writing index, fifteen full articles, about page, and 404 page.

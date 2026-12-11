@@ -5,11 +5,51 @@ export interface Post {
   date: string;
   displayDate: string;
   reading: string;
-  group: "systems" | "models" | "platform" | "civic";
+  group: "systems" | "models" | "platform" | "civic" | "briefs";
   kind: string;
 }
 
 export const posts: Post[] = [
+  {
+    slug: "what-on-device-inference-costs",
+    title: "What on-device inference actually costs",
+    dek: "A 26B model across four phones is a budget question before it is a benchmark question.",
+    date: "2026-12-11",
+    displayDate: "11 Dec 2026",
+    reading: "7 min read",
+    group: "briefs",
+    kind: "Client brief",
+  },
+  {
+    slug: "scheduled-ai-jobs-that-tell-the-truth",
+    title: "Scheduled AI jobs that tell the truth",
+    dek: "If your morning job reports failure while the work finishes, you are measuring the wrapper, not the pipeline.",
+    date: "2026-12-11",
+    displayDate: "11 Dec 2026",
+    reading: "6 min read",
+    group: "briefs",
+    kind: "Client brief",
+  },
+  {
+    slug: "trusting-extracted-data",
+    title: "Trusting extracted data",
+    dek: "A pipeline can look more complete while the record it produces gets worse. Provenance is the difference.",
+    date: "2026-12-11",
+    displayDate: "11 Dec 2026",
+    reading: "7 min read",
+    group: "briefs",
+    kind: "Client brief",
+  },
+  {
+    slug: "making-a-slow-model-feel-instant",
+    title: "Making a slow model feel instant",
+    dek: "Your users do not care how fast the model is. They care which work has to finish before they hear a reply.",
+    date: "2026-12-11",
+    displayDate: "11 Dec 2026",
+    reading: "6 min read",
+    group: "briefs",
+    kind: "Client brief",
+  },
   {
     slug: "hexagon-and-adreno-accelerator-paths",
     title: "Hexagon and Adreno: what the accelerator paths actually bought",
@@ -196,3 +236,4 @@ export const systemsPosts = posts.filter((post) => post.group === "systems");
 export const modelPosts = posts.filter((post) => post.group === "models");
 export const platformPosts = posts.filter((post) => post.group === "platform");
 export const civicPosts = posts.filter((post) => post.group === "civic");
+export const briefPosts = posts.filter((post) => post.group === "briefs");

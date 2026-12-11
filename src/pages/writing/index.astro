@@ -1,26 +1,27 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { systemsPosts, modelPosts, platformPosts, civicPosts } from "../../data/posts";
+import { systemsPosts, modelPosts, platformPosts, civicPosts, briefPosts } from "../../data/posts";
 ---
 
 <Base
   title="Writing"
-  description="Notes on speculative decoding, operation fusion, placement, prefix caching, thermal policy, voice latency, communication speed, accelerator parity and cadence, mainline Linux, newsletter pipelines, document extraction, and four model studies."
+  description="Client briefs on inference latency, trusted document extraction, reliable AI workflows, and on-device cost — plus the technical notes behind them."
   page="writing"
 >
   <section class="page-hero">
     <div class="shell page-hero__grid">
       <div>
         <p class="eyebrow">Writing</p>
-        <h1>Notes from the bench.</h1>
+        <h1>What the work changed.</h1>
         <p class="page-hero__lede lede">
-          Notes on inference systems, local hardware, and the gap between a
-          promising result and a usable one.
+          Short briefs on the decisions that made a system usable — and the
+          technical notes behind each one.
         </p>
       </div>
       <nav class="toc" aria-label="Writing sections">
         <p class="toc__label">Contents</p>
         <ol>
+          <li><a href="#briefs">Client briefs <span>{briefPosts.length}</span></a></li>
           <li><a href="#inference">Inference systems <span>{systemsPosts.length}</span></a></li>
           <li><a href="#model-studies">Model studies <span>{modelPosts.length}</span></a></li>
           <li><a href="#civic">Civic software <span>{civicPosts.length}</span></a></li>
@@ -32,6 +33,27 @@ import { systemsPosts, modelPosts, platformPosts, civicPosts } from "../../data/
 
   <section class="section section--tight">
     <div class="shell">
+      <div class="blog-group" id="briefs">
+        <div class="blog-group__head">
+          <h2>Client briefs</h2>
+          <span>{briefPosts.length} briefs</span>
+        </div>
+        <ul class="post-list">
+          {briefPosts.map((post) => (
+            <li>
+              <a class="post-card" href={`/writing/${post.slug}/`}>
+                <span class="post-card__date">{post.displayDate}</span>
+                <div>
+                  <h3>{post.title}</h3>
+                  <p>{post.dek}</p>
+                </div>
+                <span class="post-card__arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
       <div class="blog-group" id="inference">
         <div class="blog-group__head">
           <h2>Inference systems</h2>

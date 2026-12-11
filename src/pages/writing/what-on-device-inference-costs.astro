@@ -1,0 +1,113 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import ProjectNote from "../../components/ProjectNote.astro";
+---
+
+<ArticleLayout
+  title="What on-device inference actually costs"
+  dek="A 26B model across four phones is a budget question before it is a benchmark question."
+  date="11 Dec 2026"
+  reading="7 min read"
+  kind="Client brief"
+  sources={[
+    { label: "Inkling 2 Mini model card", href: "https://huggingface.co/thinkingmachines/Inkling-2-Mini" },
+    { label: "llama.cpp", href: "https://github.com/ggml-org/llama.cpp" }
+  ]}
+  prev={{ href: "/writing/scheduled-ai-jobs-that-tell-the-truth/", label: "Scheduled AI jobs that tell the truth" }}
+  next={{ href: "/writing/", label: "All writing" }}
+>
+  <ProjectNote href="/research/" linkText="Distributed AI research">
+    The research program runs the same models across four OnePlus 11 phones
+    connected by an Ethernet switch, and on a 24 GB Mac, measuring latency,
+    memory, and thermal behavior.
+  </ProjectNote>
+
+  <p>
+    "Can we run this locally?" is the wrong first question. Every model can run
+    somewhere. The useful question is what it costs — in memory, in latency, in
+    heat, and in the engineering time to make it behave.
+  </p>
+
+  <h2>Four budgets, not one</h2>
+  <p>
+    <strong>Memory.</strong> A model that does not fit has to stream from
+    storage or split across devices, and both change the latency profile.
+    Fitting is necessary; it is not sufficient.
+  </p>
+  <p>
+    <strong>Compute.</strong> The advertised size of a model says little about
+    token time. A sparse model activates a fraction of its parameters per
+    token, so the number that matters is the active path, not the parameter
+    count.
+  </p>
+  <p>
+    <strong>Communication.</strong> Once work spans devices, the cost of moving
+    state between them can dominate. In our cluster work, the biggest wins came
+    from removing copies and waits, not from a faster cable.
+  </p>
+  <p>
+    <strong>Heat.</strong> Sustained inference is a thermal problem. A phone
+    that runs fast for ten seconds and throttles is not the same product as one
+    that runs slower indefinitely. The policy — admission, banding, hysteresis
+    — is part of the architecture.
+  </p>
+
+  <h2>What the numbers looked like</h2>
+  <p>
+    A 26.4B-parameter mixture-of-experts model with 3.4B active parameters ran
+    across four phones. That is a real capability on hardware a customer
+    already owns. It is also nowhere near a chat experience: the interesting
+    results were about where the time went, not a headline tokens-per-second
+    figure.
+  </p>
+  <p>
+    On the GPU path, a tight loop held the Adreno at 680 MHz; a 20 ms gap let
+    it fall to 220 MHz and roughly tripled measured latency — without changing
+    the kernel. Benchmark numbers that ignore scheduling are measuring the
+    clock, not the model.
+  </p>
+  <p>
+    Parity work told a similar story. A fused accelerator path and the
+    production ARM path both matched all 25 top token choices against an
+    independent FP32 reference. But changing the attention and KV defaults
+    moved the target more than the accelerator did. Before you optimize, you
+    have to know what you are agreeing with.
+  </p>
+
+  <h2>When local wins</h2>
+  <ul>
+    <li>
+      <strong>Privacy or residency.</strong> Data that cannot leave the device
+      or the building.
+    </li>
+    <li>
+      <strong>Offline operation.</strong> The product has to work without a
+      network.
+    </li>
+    <li>
+      <strong>Cost per request.</strong> High-volume, small-model work where a
+      per-call API bill dominates.
+    </li>
+    <li>
+      <strong>Latency that a network round trip breaks.</strong> Small models
+      answering immediately, with no queue behind them.
+    </li>
+  </ul>
+  <p>
+    It usually loses when the task needs frontier reasoning, when the hardware
+    is not already there, or when the team cannot maintain a deployment
+    pipeline. Those are legitimate reasons to stay hosted.
+  </p>
+
+  <h2>What a feasibility sprint answers</h2>
+  <p>
+    Two weeks, one workload, and a straight answer: does this model meet your
+    latency and accuracy bar on this hardware, what is the bottleneck, and what
+    would have to change to make it production-viable. You keep the harness,
+    so you can rerun it when the model or the hardware changes.
+  </p>
+  <p>
+    <a class="text-link" href="/writing/inkling-2-mini-on-four-phones/">Technical note: the four-phone model study</a> ·
+    <a class="text-link" href="/writing/inference-speed-is-communication-speed/">Technical note: communication costs</a>
+  </p>
+</ArticleLayout>

@@ -1,0 +1,108 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import ProjectNote from "../../components/ProjectNote.astro";
+---
+
+<ArticleLayout
+  title="Trusting extracted data"
+  dek="A pipeline can look more complete while the record it produces gets worse. Provenance is the difference."
+  date="11 Dec 2026"
+  reading="7 min read"
+  kind="Client brief"
+  sources={[
+    { label: "Poliscopic", href: "https://poliscopic.com/" },
+    { label: "Tesseract OCR documentation", href: "https://tesseract-ocr.github.io/" },
+    { label: "Poppler utilities", href: "https://poppler.freedesktop.org/" }
+  ]}
+  prev={{ href: "/writing/making-a-slow-model-feel-instant/", label: "Making a slow model feel instant" }}
+  next={{ href: "/writing/scheduled-ai-jobs-that-tell-the-truth/", label: "Scheduled AI jobs that tell the truth" }}
+>
+  <ProjectNote href="/poliscopic/" linkText="Poliscopic project page">
+    Poliscopic turns local government agendas and supporting documents into a
+    weekly record, with every claim traceable to the page it came from.
+  </ProjectNote>
+
+  <p>
+    If your business runs on documents — permits, licenses, contracts, claims,
+    filings — you have probably been told that extraction is solved. Point a
+    model at the PDF, get structured data out.
+  </p>
+  <p>
+    The failure mode is not that it returns nothing. It is that it returns
+    something plausible, and nobody notices it is wrong until the number has
+    already been used.
+  </p>
+
+  <h2>One setting, two different answers</h2>
+  <p>
+    In a Mesa liquor-license report, the default OCR configuration dropped a
+    faint issuer line. A different threshold setting recovered it exactly —
+    and changed a business name from <em>CIRCLE K 5401</em> to
+    <em>CIRCLE K 5407</em>. Same source file, same engine. The page looked
+    more complete and the record became less reliable.
+  </p>
+  <p>
+    No accuracy score would have caught that. Both runs produced fluent text.
+    Only an identifier check, or a provenance trail back to the page, exposes
+    the difference.
+  </p>
+
+  <h2>Three things the experiments showed</h2>
+  <p>
+    <strong>Sometimes the answer is already in the file.</strong> Seven
+    born-digital Phoenix attachments contained every visible value, but the
+    text came out serialized vertically, so column relationships were lost.
+    A layout-preserving pass recovered all four tables without any OCR. The
+    cheapest correct extractor is the one that reads what the document
+    actually contains.
+  </p>
+  <p>
+    <strong>Different models fail differently.</strong> On a ten-page
+    comparison, one model recovered a low-contrast table best, another handled
+    rotated diagrams, a third was fast until it repeated a parcel number 64
+    times and hit the output cap. All three invented plausible names for
+    illegible signatures — and the names disagreed. A confident transcription
+    of an unreadable mark is not evidence.
+  </p>
+  <p>
+    <strong>Routing beats replacement.</strong> The useful outcome was not
+    "switch to model X." It was a policy: keep native text as the authority,
+    use classical OCR for scans, and send only reviewed hard pages to a
+    generative model — as a candidate attached to the original page, never as
+    a silent replacement.
+  </p>
+
+  <h2>What this means for your team</h2>
+  <ul>
+    <li>
+      <strong>Attach provenance to every field.</strong> Page, box, cell, and
+      the text version it came from. If you cannot answer "where did this
+      number come from," you do not have a record; you have a guess.
+    </li>
+    <li>
+      <strong>Test identifiers, not just prose.</strong> License numbers,
+      dates, amounts, and names are where silent corruption lives. A
+      readability check will pass on a wrong number.
+    </li>
+    <li>
+      <strong>Keep candidates as candidates.</strong> A model output that
+      passes syntax checks is not truth. Route it to review; do not write it
+      into the system of record.
+    </li>
+    <li>
+      <strong>Separate completeness from correctness.</strong> A page can be
+      fully extracted and wrong. Track those as different statuses.
+    </li>
+  </ul>
+
+  <h2>The business case</h2>
+  <p>
+    This is the difference between an extraction project that survives an
+    audit and one that quietly poisons a database. The cost is not the model
+    call; it is the review gate, the versioning, and the willingness to say
+    "this page is unresolved" instead of filling it in.
+  </p>
+  <p>
+    <a class="text-link" href="/writing/when-a-page-looks-more-complete-than-it-is/">Technical note: thresholds, layout, and model comparison</a>
+  </p>
+</ArticleLayout>
