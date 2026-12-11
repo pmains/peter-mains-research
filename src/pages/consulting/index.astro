@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import { CONTACT_FORM_URL } from "../../data/site";
 ---
 
 <Base
@@ -307,7 +308,7 @@ import Base from "../../layouts/Base.astro";
           <a class="button" href="https://calendly.com/peter-mains/discovery-call">Book a discovery call</a>
         </p>
         <p class="muted">
-          Prefer email? <a href="mailto:peter@petemains.com">peter@petemains.com</a>
+          Prefer a form? <a href={CONTACT_FORM_URL}>Send a message</a>
         </p>
       </div>
     </div>

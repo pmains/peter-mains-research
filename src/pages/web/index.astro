@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import { CONTACT_FORM_URL } from "../../data/site";
 ---
 
 <Base
@@ -18,7 +19,7 @@ import Base from "../../layouts/Base.astro";
           maintained by one person.
         </p>
         <div class="page-hero__actions">
-          <a class="button" href="mailto:peter@petemains.com?subject=Website%20project">Talk about a site</a>
+          <a class="button" href={CONTACT_FORM_URL}>Talk about a site</a>
           <a class="button button--quiet" href="#work">See recent work</a>
         </div>
       </div>
@@ -186,7 +187,7 @@ import Base from "../../layouts/Base.astro";
           rebuild would involve.
         </p>
         <p>
-          <a class="button" href="mailto:peter@petemains.com?subject=Website%20project">peter@petemains.com</a>
+          <a class="button" href={CONTACT_FORM_URL}>Send the details</a>
         </p>
         <p class="muted">
           Based in Arizona. Working with clients locally and remotely.

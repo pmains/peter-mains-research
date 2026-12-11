@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import { CONTACT_FORM_URL } from "../data/site";
 
 interface Props {
   title: string;
@@ -89,6 +90,7 @@ const navItems = [
             <a href="/orationmail/">OrationMail</a>
             <a href="/writing/">Writing</a>
             <a href="/about/">About</a>
+            <a href={CONTACT_FORM_URL}>Contact</a>
           </nav>
         </div>
         <div class="footer__legal">
