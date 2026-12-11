@@ -70,6 +70,10 @@
         "text": "Noemi Parrales Beauty Studio"
       },
       {
+        "level": 3,
+        "text": "Wes Leeper for Indiana"
+      },
+      {
         "level": 2,
         "text": "Research with a use in mind."
       }
@@ -455,7 +459,75 @@
       },
       {
         "level": 2,
+        "text": "Web design and marketing."
+      },
+      {
+        "level": 2,
         "text": "Tell me how your team works today."
+      }
+    ]
+  },
+  {
+    "path": "/web/",
+    "viewport": "1440",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "Sites that do a job."
+      },
+      {
+        "level": 2,
+        "text": "No handoff between the design and the build."
+      },
+      {
+        "level": 2,
+        "text": "Everything a small site needs, and nothing it doesn't."
+      },
+      {
+        "level": 3,
+        "text": "A layout built around one decision"
+      },
+      {
+        "level": 3,
+        "text": "Copy that sounds like the owner"
+      },
+      {
+        "level": 3,
+        "text": "Static, fast, and easy to keep"
+      },
+      {
+        "level": 3,
+        "text": "Local search and booking"
+      },
+      {
+        "level": 2,
+        "text": "Three sites, three different problems."
+      },
+      {
+        "level": 3,
+        "text": "Yoli's Clean and Tidy"
+      },
+      {
+        "level": 3,
+        "text": "Noemi Parrales Beauty Studio"
+      },
+      {
+        "level": 3,
+        "text": "Wes Leeper for Indiana"
+      },
+      {
+        "level": 2,
+        "text": "Short, and mostly about your customers."
+      },
+      {
+        "level": 2,
+        "text": "Tell me what your customers ask first."
       }
     ]
   },
@@ -1091,7 +1163,7 @@
       },
       {
         "level": 2,
-        "text": "Two small-business sites."
+        "text": "Sites for small businesses and campaigns."
       },
       {
         "level": 3,
@@ -1100,6 +1172,10 @@
       {
         "level": 3,
         "text": "Noemi Parrales Beauty Studio"
+      },
+      {
+        "level": 3,
+        "text": "Wes Leeper for Indiana"
       },
       {
         "level": 2,
@@ -1194,6 +1270,10 @@
         "text": "Noemi Parrales Beauty Studio"
       },
       {
+        "level": 3,
+        "text": "Wes Leeper for Indiana"
+      },
+      {
         "level": 2,
         "text": "Research with a use in mind."
       }
@@ -1579,7 +1659,75 @@
       },
       {
         "level": 2,
+        "text": "Web design and marketing."
+      },
+      {
+        "level": 2,
         "text": "Tell me how your team works today."
+      }
+    ]
+  },
+  {
+    "path": "/web/",
+    "viewport": "390",
+    "status": 200,
+    "violations": [],
+    "overflow": {
+      "scrollWidth": 390,
+      "innerWidth": 390
+    },
+    "headings": [
+      {
+        "level": 1,
+        "text": "Sites that do a job."
+      },
+      {
+        "level": 2,
+        "text": "No handoff between the design and the build."
+      },
+      {
+        "level": 2,
+        "text": "Everything a small site needs, and nothing it doesn't."
+      },
+      {
+        "level": 3,
+        "text": "A layout built around one decision"
+      },
+      {
+        "level": 3,
+        "text": "Copy that sounds like the owner"
+      },
+      {
+        "level": 3,
+        "text": "Static, fast, and easy to keep"
+      },
+      {
+        "level": 3,
+        "text": "Local search and booking"
+      },
+      {
+        "level": 2,
+        "text": "Three sites, three different problems."
+      },
+      {
+        "level": 3,
+        "text": "Yoli's Clean and Tidy"
+      },
+      {
+        "level": 3,
+        "text": "Noemi Parrales Beauty Studio"
+      },
+      {
+        "level": 3,
+        "text": "Wes Leeper for Indiana"
+      },
+      {
+        "level": 2,
+        "text": "Short, and mostly about your customers."
+      },
+      {
+        "level": 2,
+        "text": "Tell me what your customers ask first."
       }
     ]
   },
@@ -2215,7 +2363,7 @@
       },
       {
         "level": 2,
-        "text": "Two small-business sites."
+        "text": "Sites for small businesses and campaigns."
       },
       {
         "level": 3,
@@ -2224,6 +2372,10 @@
       {
         "level": 3,
         "text": "Noemi Parrales Beauty Studio"
+      },
+      {
+        "level": 3,
+        "text": "Wes Leeper for Indiana"
       },
       {
         "level": 2,

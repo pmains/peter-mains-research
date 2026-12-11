@@ -10,6 +10,7 @@ const pages = [
   "/orationmail/",
   "/writing/",
   "/consulting/",
+  "/web/",
   "/writing/making-a-slow-model-feel-instant/",
   "/writing/trusting-extracted-data/",
   "/writing/scheduled-ai-jobs-that-tell-the-truth/",
