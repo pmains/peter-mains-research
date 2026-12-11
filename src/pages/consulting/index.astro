@@ -4,30 +4,30 @@ import Base from "../../layouts/Base.astro";
 
 <Base
   title="Consulting"
-  description="Applied inference engineering for teams shipping AI under real constraints: on-device and edge deployment, document extraction with provenance, and verification that holds before anything ships."
+  description="Peter Mains helps organizations choose the right AI tools, implement them in real workflows, and train the people who use them — with local systems that keep working when token prices move."
   page="consulting"
 >
   <section class="page-hero">
     <div class="shell page-hero__grid">
       <div>
         <p class="eyebrow">Consulting</p>
-        <h1>AI that has to work under real constraints.</h1>
+        <h1>AI your team can own.</h1>
         <p class="page-hero__lede lede">
-          I help product teams answer the expensive question honestly: can this
-          model do this job, on this hardware, at a cost and latency your users
-          will accept — and what has to be true before you ship it?
+          I help organizations find the right tools, put them into real
+          workflows, and train the people who will use them — including local
+          systems that keep working when token prices move.
         </p>
         <div class="page-hero__actions">
-          <a class="button" href="mailto:peter@petemains.com?subject=Consulting%20inquiry">Start a conversation</a>
-          <a class="button button--quiet" href="#engagements">How engagements work</a>
+          <a class="button" href="mailto:peter@petemains.com?subject=Discovery%20call">Book a discovery call</a>
+          <a class="button button--quiet" href="#engagements">How it works</a>
         </div>
       </div>
       <aside class="page-hero__aside">
         <dl>
-          <dt>Focus</dt><dd>Applied inference engineering</dd>
-          <dt>Where</dt><dd>On-device, edge, and self-hosted systems</dd>
-          <dt>Also</dt><dd>Document extraction, verification, and workflow reliability</dd>
-          <dt>Method</dt><dd>Measure first; separate what you observed from what you hope</dd>
+          <dt>Starts with</dt><dd>A discovery call, at no charge</dd>
+          <dt>Engagement</dt><dd>Monthly retainer, $5,000</dd>
+          <dt>Rate</dt><dd>$150 per hour</dd>
+          <dt>Focus</dt><dd>Tool selection, implementation, training</dd>
         </dl>
       </aside>
     </div>
@@ -37,150 +37,173 @@ import Base from "../../layouts/Base.astro";
     <div class="shell split">
       <div>
         <p class="eyebrow">The problem</p>
-        <h2>The demo worked. Production is a different question.</h2>
+        <h2>Most AI adoption stops at a subscription.</h2>
       </div>
       <div class="split__body">
         <p>
-          Most teams can get a model to produce an impressive answer once. The
-          hard part is the second thousand times: on a phone at 40 °C, on a
-          laptop with 24 GB of memory, inside a two-second conversation, on a
-          document that was scanned crooked, at a cost that still makes sense.
+          A team buys licenses, shares a folder of prompts, and waits for
+          something to change. A few people become power users. Everyone else
+          quietly goes back to the spreadsheet. The bill arrives whether or not
+          the work got better.
         </p>
         <p>
-          That gap is where I work. I build the measurement that tells you
-          whether the thing actually works, and then I build the system around
-          it — including the parts that catch it when it is wrong.
+          The gap is not model quality. It is that nobody connected the tool to
+          the actual work, and nobody taught the people doing that work how to
+          use it. That is the part I do.
         </p>
       </div>
     </div>
   </section>
 
-  <section class="section section--rule" aria-labelledby="fit-title">
+  <section class="section section--rule" aria-labelledby="work-title">
     <div class="shell">
       <div class="section__head">
-        <p class="eyebrow">Where I'm useful</p>
-        <h2 id="fit-title">Three problems I can take off your plate.</h2>
+        <p class="eyebrow">What I do</p>
+        <h2 id="work-title">Find it, build it, teach it.</h2>
+        <p>
+          The same three moves, whether you are a five-person office or a
+          product team with a dozen engineers.
+        </p>
       </div>
       <div class="model-grid">
         <article class="model-card">
-          <p class="model-card__publisher">01 · Feasibility</p>
-          <h3>Local and on-device inference</h3>
+          <p class="model-card__publisher">01 · Select</p>
+          <h3>The right tools for your work</h3>
           <p class="muted">
-            Whether a model fits on the hardware you have — phones, laptops,
-            edge boxes — and what it costs in latency, memory, and heat. I
-            quantize, profile, and tell you where the time actually goes,
-            including when the answer is no.
+            Not the loudest product at the conference. I look at your data, your
+            workflows, and your constraints, test the candidates against your
+            own material, and tell you what to buy, what to build, and what to
+            ignore.
           </p>
         </article>
         <article class="model-card">
-          <p class="model-card__publisher">02 · Trust</p>
-          <h3>Documents where wrong is expensive</h3>
+          <p class="model-card__publisher">02 · Implement</p>
+          <h3>From scattered files to usable systems</h3>
           <p class="muted">
-            Extraction from scanned and born-digital records with provenance
-            attached: every claim traceable to a page, a cell, a span. Plus the
-            verification and review gates that keep a plausible-looking
-            pipeline from silently changing a number.
+            Organizing data into databases, a knowledge graph, or whatever the
+            problem actually calls for. Wiring tools into the work. Running
+            models locally where privacy or cost makes that the better answer.
           </p>
         </article>
         <article class="model-card">
-          <p class="model-card__publisher">03 · Reliability</p>
-          <h3>AI workflows that run unattended</h3>
+          <p class="model-card__publisher">03 · Train</p>
+          <h3>People, at their level</h3>
           <p class="muted">
-            Scheduled pipelines that report the truth, retry within bounds,
-            verify before they send, and stay visible when they stall. The
-            unglamorous engineering that decides whether an AI feature survives
-            its first bad week.
+            Office staff building dashboards and automating repetitive work.
+            Developers shipping production software instead of AI slop.
+            Leadership reading a projection without being sold a fantasy.
           </p>
         </article>
         <article class="model-card">
-          <p class="model-card__publisher">04 · Judgment</p>
-          <h3>Claims you can check</h3>
+          <p class="model-card__publisher">04 · Hand over</p>
+          <h3>So it keeps working without me</h3>
           <p class="muted">
-            Second opinions on benchmarks, vendor numbers, and evaluation
-            design. If a result cannot be reproduced from your workload, it is
-            not yet a reason to buy hardware, change models, or promise a
-            launch date.
+            Documentation, runbooks, and a team that can maintain what we built.
+            A consultant who is still required forever is a subscription, not a
+            capability.
           </p>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--rule" aria-labelledby="audience-title">
+    <div class="shell">
+      <div class="section__head">
+        <p class="eyebrow">Who I teach</p>
+        <h2 id="audience-title">Different jobs, different lessons.</h2>
+      </div>
+      <div class="writing-list">
+        <div class="writing-row">
+          <span class="writing-row__date">Office</span>
+          <span class="writing-row__title">Non-technical staff</span>
+          <span class="writing-row__kind">Dashboards &amp; automation</span>
+        </div>
+        <p class="muted" style="margin-block: 0.5rem 1.75rem;">
+          Building dashboards and visualizations that support decisions, and
+          automating the repetitive work that eats a week. No programming
+          background required; the goal is confidence with the tools, not
+          dependence on a specialist.
+        </p>
+
+        <div class="writing-row">
+          <span class="writing-row__date">Engineering</span>
+          <span class="writing-row__title">Developers</span>
+          <span class="writing-row__kind">Production, not slop</span>
+        </div>
+        <p class="muted" style="margin-block: 0.5rem 1.75rem;">
+          How to use AI to build software that survives review: scoped changes,
+          tests that mean something, verification before merge. The difference
+          between a tool that accelerates a good engineer and a machine that
+          produces plausible garbage faster.
+        </p>
+
+        <div class="writing-row">
+          <span class="writing-row__date">Leadership</span>
+          <span class="writing-row__title">Executives</span>
+          <span class="writing-row__kind">Judgment &amp; budget</span>
+        </div>
+        <p class="muted" style="margin-block: 0.5rem 1.75rem;">
+          What AI actually changes about financial projections, capacity
+          planning, and risk — and what it does not. How to avoid AI psychosis
+          in the boardroom and token-maxing in the budget, and how to tell a
+          real capability from a demo.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--rule" aria-labelledby="framing-title">
+    <div class="shell split">
+      <div>
+        <p class="eyebrow">The longer view</p>
+        <h2 id="framing-title">The model is the wrapper. The tool is the meal.</h2>
+      </div>
+      <div class="split__body">
+        <p>
+          Pedro Domingos called the unifying idea behind machine learning the
+          Master Algorithm: one framework that learns from data, whatever the
+          data and whatever the question. Large language models are a remarkable
+          interface to that idea. They are not the idea itself.
+        </p>
+        <p>
+          The durable value is the analytical tool underneath — the query, the
+          model, the dashboard, the projection that answers a decision question
+          and can be checked. When the interface improves next quarter, the tool
+          still works. When token prices spike, a system you own still runs.
+        </p>
+        <p>
+          That is the bet I make with clients: build the capability, not the
+          dependency. Used well, this raises the ceiling for the people you
+          already have. It is upskilling and throughput, not a reason to cut the
+          team that knows how the business works.
+        </p>
       </div>
     </div>
   </section>
 
   <section class="section section--rule" id="engagements" aria-labelledby="engagements-title">
-    <div class="shell">
-      <div class="section__head">
-        <p class="eyebrow">Engagements</p>
-        <h2 id="engagements-title">Start with a question, not a retainer.</h2>
-        <p>
-          Every engagement begins with a fixed scope and a written question.
-          You get the answer and the harness that produced it, whether or not
-          we continue.
-        </p>
-      </div>
-
-      <div class="writing-list">
-        <div class="writing-row">
-          <span class="writing-row__date">2 weeks</span>
-          <span class="writing-row__title">Feasibility sprint</span>
-          <span class="writing-row__kind">Go / no-go</span>
-        </div>
-        <p class="muted" style="margin-block: 0.5rem 1.75rem;">
-          A measured answer to one question: can this model meet this latency,
-          cost, and accuracy bar on this hardware? You get the benchmarks, the
-          bottleneck list, the failure modes, and a clear recommendation.
-        </p>
-
-        <div class="writing-row">
-          <span class="writing-row__date">4–8 weeks</span>
-          <span class="writing-row__title">Production slice</span>
-          <span class="writing-row__kind">Build</span>
-        </div>
-        <p class="muted" style="margin-block: 0.5rem 1.75rem;">
-          One end-to-end path — input, model, verification, delivery — running
-          unattended with real failure handling. Not a platform rewrite; the
-          smallest vertical slice that proves the product can work.
-        </p>
-
-        <div class="writing-row">
-          <span class="writing-row__date">Monthly</span>
-          <span class="writing-row__title">Advisory</span>
-          <span class="writing-row__kind">Retainer</span>
-        </div>
-        <p class="muted" style="margin-block: 0.5rem 1.75rem;">
-          Architecture and benchmark review for teams building without a
-          specialist: is this vendor claim real, is this evaluation measuring
-          the right thing, what will break at ten times the volume. Includes
-          interview support when you are hiring for it.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--rule" aria-labelledby="method-title">
     <div class="shell split">
       <div>
-        <p class="eyebrow">Method</p>
-        <h2 id="method-title">How I work.</h2>
+        <p class="eyebrow">Engagements</p>
+        <h2 id="engagements-title">Start with a conversation, not a contract.</h2>
       </div>
       <div class="split__body">
         <p>
-          <strong>Measure before promising.</strong> A number from your
-          workload beats a number from a model card. I would rather spend the
-          first week instrumenting than the last week explaining a shortfall.
+          <strong>Discovery call.</strong> Thirty minutes, no charge. You
+          describe the work; I tell you whether I can help and what the first
+          ninety days would look like. No paid discovery sprint before we have
+          talked.
         </p>
         <p>
-          <strong>Name the reference.</strong> "Faster" and "accurate" are
-          meaningless without a baseline. Every claim I hand you comes with
-          what it was compared against and what changed between the runs.
+          <strong>Monthly retainer.</strong> $5,000 per month, with time billed
+          at $150 per hour. That covers tool selection, implementation,
+          training, and the support that keeps it running. We review what
+          changed each month and adjust.
         </p>
-        <p>
-          <strong>Ship the verification, not just the model.</strong> The
-          difference between a demo and a product is usually the part that
-          checks the output before a customer sees it.
-        </p>
-        <p>
-          <strong>Leave the harness behind.</strong> You should be able to
-          rerun the experiment without me. If you cannot, I have not finished.
+        <p class="muted">
+          Based in Arizona, working remotely. If the honest answer is that you
+          do not need me yet, I will say so on the call.
         </p>
       </div>
     </div>
@@ -190,11 +213,11 @@ import Base from "../../layouts/Base.astro";
     <div class="shell">
       <div class="section__head">
         <p class="eyebrow">Evidence</p>
-        <h2 id="proof-title">Client briefs, written from the work.</h2>
+        <h2 id="proof-title">Work I have written up.</h2>
         <p>
-          Each brief describes a real system, what was measured, and what it
-          meant for the product. The underlying technical notes are linked for
-          anyone who wants the raw numbers.
+          Short briefs on systems I built, what was measured, and what it meant
+          for the product. The technical notes behind them are linked for anyone
+          who wants the raw numbers.
         </p>
       </div>
       <ul class="post-list">
@@ -246,21 +269,16 @@ import Base from "../../layouts/Base.astro";
     <div class="shell split">
       <div>
         <p class="eyebrow">Next step</p>
-        <h2 id="cta-title">Tell me the question you cannot answer.</h2>
+        <h2 id="cta-title">Tell me how your team works today.</h2>
       </div>
       <div class="split__body">
         <p>
-          The most useful first email is short: what you are building, the
-          hardware or budget you are working within, and the decision you are
-          stuck on. I will tell you whether I can help and what a first sprint
-          would look like.
+          The most useful first email is short: what your team does, where the
+          repetitive work piles up, and what you have already tried. I will tell
+          you whether a discovery call makes sense.
         </p>
         <p>
-          <a class="button" href="mailto:peter@petemains.com?subject=Consulting%20inquiry">peter@petemains.com</a>
-        </p>
-        <p class="muted">
-          Based in Arizona, working remotely. Fixed-scope engagements; scope and
-          price agreed before work starts.
+          <a class="button" href="mailto:peter@petemains.com?subject=Discovery%20call">peter@petemains.com</a>
         </p>
       </div>
     </div>

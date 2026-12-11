@@ -395,43 +395,47 @@
     "headings": [
       {
         "level": 1,
-        "text": "AI that has to work under real constraints."
+        "text": "AI your team can own."
       },
       {
         "level": 2,
-        "text": "The demo worked. Production is a different question."
+        "text": "Most AI adoption stops at a subscription."
       },
       {
         "level": 2,
-        "text": "Three problems I can take off your plate."
+        "text": "Find it, build it, teach it."
       },
       {
         "level": 3,
-        "text": "Local and on-device inference"
+        "text": "The right tools for your work"
       },
       {
         "level": 3,
-        "text": "Documents where wrong is expensive"
+        "text": "From scattered files to usable systems"
       },
       {
         "level": 3,
-        "text": "AI workflows that run unattended"
+        "text": "People, at their level"
       },
       {
         "level": 3,
-        "text": "Claims you can check"
+        "text": "So it keeps working without me"
       },
       {
         "level": 2,
-        "text": "Start with a question, not a retainer."
+        "text": "Different jobs, different lessons."
       },
       {
         "level": 2,
-        "text": "How I work."
+        "text": "The model is the wrapper. The tool is the meal."
       },
       {
         "level": 2,
-        "text": "Client briefs, written from the work."
+        "text": "Start with a conversation, not a contract."
+      },
+      {
+        "level": 2,
+        "text": "Work I have written up."
       },
       {
         "level": 3,
@@ -451,7 +455,7 @@
       },
       {
         "level": 2,
-        "text": "Tell me the question you cannot answer."
+        "text": "Tell me how your team works today."
       }
     ]
   },
@@ -1515,43 +1519,47 @@
     "headings": [
       {
         "level": 1,
-        "text": "AI that has to work under real constraints."
+        "text": "AI your team can own."
       },
       {
         "level": 2,
-        "text": "The demo worked. Production is a different question."
+        "text": "Most AI adoption stops at a subscription."
       },
       {
         "level": 2,
-        "text": "Three problems I can take off your plate."
+        "text": "Find it, build it, teach it."
       },
       {
         "level": 3,
-        "text": "Local and on-device inference"
+        "text": "The right tools for your work"
       },
       {
         "level": 3,
-        "text": "Documents where wrong is expensive"
+        "text": "From scattered files to usable systems"
       },
       {
         "level": 3,
-        "text": "AI workflows that run unattended"
+        "text": "People, at their level"
       },
       {
         "level": 3,
-        "text": "Claims you can check"
+        "text": "So it keeps working without me"
       },
       {
         "level": 2,
-        "text": "Start with a question, not a retainer."
+        "text": "Different jobs, different lessons."
       },
       {
         "level": 2,
-        "text": "How I work."
+        "text": "The model is the wrapper. The tool is the meal."
       },
       {
         "level": 2,
-        "text": "Client briefs, written from the work."
+        "text": "Start with a conversation, not a contract."
+      },
+      {
+        "level": 2,
+        "text": "Work I have written up."
       },
       {
         "level": 3,
@@ -1571,7 +1579,7 @@
       },
       {
         "level": 2,
-        "text": "Tell me the question you cannot answer."
+        "text": "Tell me how your team works today."
       }
     ]
   },
